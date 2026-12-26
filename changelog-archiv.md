@@ -13,6 +13,26 @@
 
 ---
 
+- **v5.83.0 · 2026-09-03** — **2,3 MB toter Ballast in den Platzdaten — das Werkzeug dagegen gibt es
+  seit v5.06.**
+  **Gemessen:** Die Platzdaten wiegen zusammen **3146 kB**, Brodauer Mühle allein **2158 kB**.
+  `geoAbspecken()` bringt sie auf **878 kB**, die Brodauer Mühle auf **120 kB**.
+  **Nachgemessen — und das ist der entscheidende Teil:** Auf allen neun geprüften Löchern bleibt die
+  Empfehlung **identisch**. Es geht nichts verloren.
+  **Was da liegt:** 99.453 der 102.005 Stützpunkte sind `other` — Objekte, die weder in die Lage noch
+  in die Sichtlinie noch in den Kartenrahmen einfließen und seit v5.61 über dem Luftbild nicht einmal
+  gezeichnet werden. Reiner Ballast: Speicher, Abgleichzeit, Übertragung.
+  **Die Funktion gibt es seit v5.06 — sie wurde nur nie ausgeführt. Ein Werkzeug, auf das nichts
+  hinweist, wird nicht benutzt.** Derselbe Grund, aus dem die 39 falschen Grüns seit v5.58
+  liegenblieben: nicht die Korrektur fehlte, sondern der Hinweis darauf. Die Selbstprüfung meldet
+  jetzt jeden Platz über 400 kB — **als Hinweis, nicht als Automatik:** Verschlanken ändert
+  Kartendaten, und das gehört dem Nutzer.
+  **Dabei ein zweiter Befund:** v5.34 leert beim Verschlanken den Rasterspeicher — richtig und
+  ausdrücklich begründet. **`_aimCache` blieb aber stehen**, obwohl er Bewertungen hält, die auf genau
+  diesem Raster beruhen; die fertige `PLAY.aimChain` ebenso. Nach dem Verschlanken zeigte die Karte
+  weiter die alte Zielkette. **Dieselbe Klasse wie die fünf Fassungs-Schlüssel: Wer eine Grundlage
+  ändert, muss alle Speicher leeren, die darauf beruhen — nicht nur den, an den man gerade denkt.**
+
 - **v5.82.0 · 2026-09-03** — **Kartendaten und Grün-Korrektur ziehen in den Platzeditor.** Gewünscht:
   „Entferne diese Korrektur und Hinweise aus dem Platzbericht und integriere sie dort, wo die Plätze
   bearbeitet werden."

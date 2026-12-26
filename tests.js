@@ -1948,7 +1948,7 @@ group("Warum Korrekturen wirkungslos SCHIENEN");
     }
     ok("Netz zuerst, mit Zeitlimit", /Promise\.race/.test(sw) && /1500/.test(sw));
     ok("Cache bleibt als Rückfall (Startgarantie im Funkloch)",
-       /return cached \|\|/.test(sw));
+       /if \(cached\) \{[\s\S]{0,200}?return cached;/.test(sw));
   }
 }
 
@@ -15969,6 +15969,88 @@ group("Doku — der Service Worker hat ein Kapitel");
        für diesen Fall gebaut. */
     ok("beides wird gemeldet",
        /melde\("huelle-kaputt"/.test(sw2) && /melde\("abbruch"/.test(sw2));
+  }
+}
+
+/* ============ 24eq2. Leerer Speicher ist kein Ausfall (sw.js v5) ============ */
+group("Service Worker — im Lauf geprüft, nicht am Quelltext");
+{
+  /* ====================================================================
+     GEMELDET am 26.12.2026: „Leider kann ich die PWA nicht mehr starten."
+     --------------------------------------------------------------------
+     Die Gahlendorf-App liegt unter derselben Adresse und löschte bei jedem
+     Fassungswechsel auch unsere Hülle. Danach wartete der Worker auf das letzte
+     von 3,3 MB, bevor er irgendetwas zeigte.
+     HIER WIRD DER WORKER AUSGEFÜHRT. Muster im Quelltext hätten den Fehler nie
+     gefunden: Jede Zeile war richtig, nur die Reihenfolge nicht. Der Prüfstand
+     ist synchron, der Worker nicht — deshalb ein eigener Prozess, der sein
+     Ergebnis als JSON zurückgibt. */
+  const swPfad = path.join(__dirname, "sw.js");
+  if (fs.existsSync(swPfad)) {
+    const lauf = `
+const fs=require("fs"),vm=require("vm");
+const GANZ='APP_VERSION="9.9.9" '+"x".repeat(600000)+"</html>", ALT=GANZ.replace("9.9.9","9.9.8"), HALB="x".repeat(600000);
+const antw=t=>new Response(t,{headers:{"Content-Type":"text/html"}});
+function welt(vorrat, netz){
+  const lager=new Map(Object.entries(vorrat||{}).map(([k,v])=>[k,new Map(Object.entries(v))]));
+  const auf=k=>{ if(!lager.has(k)) lager.set(k,new Map()); const m=lager.get(k);
+    const key=x=>typeof x==="string"?x:x.url;
+    return { match:async x=>m.has(key(x))?antw(m.get(key(x))):undefined,
+      put:async(x,r)=>{ m.set(key(x),await r.text()); }, delete:async x=>m.delete(key(x)),
+      keys:async()=>[...m.keys()] }; };
+  const on={};
+  const self={addEventListener:(t,f)=>on[t]=f, skipWaiting:async()=>{}, location:{origin:"https://a.b"},
+    clients:{claim:async()=>{}, matchAll:async()=>[]}};
+  const caches={open:async k=>auf(k), keys:async()=>[...lager.keys()], delete:async k=>lager.delete(k)};
+  vm.runInNewContext(fs.readFileSync(${JSON.stringify(swPfad)},"utf8"),
+    {self,caches,fetch:netz,Response,URL,setTimeout,Promise,Date,JSON,console});
+  const los=async(t,ev)=>{ const w=[]; let r=null;
+    on[t](Object.assign({waitUntil:p=>w.push(p), respondWith:p=>{r=p;}},ev||{}));
+    const a=r?await r:null; return {a, fertig:()=>Promise.all(w)}; };
+  return {lager, los, start:()=>los("fetch",{request:{method:"GET",mode:"navigate",url:"https://a.b/Golftraining/index.html"}})};
+}
+const huelle=w=>{ for(const [k,m] of w.lager) if(k.startsWith("golf-shell-")&&m.has("./index.html")) return m.get("./index.html"); return null; };
+(async()=>{
+  const o={};
+  /* 1. Leerer Speicher, zäher Rumpf: Die Antwort muss da sein, BEVOR er zu Ende ist. */
+  { let zu; const rumpf=new ReadableStream({start(c){ c.enqueue(new TextEncoder().encode(GANZ.slice(0,1000)));
+      zu=()=>{ c.enqueue(new TextEncoder().encode(GANZ.slice(1000))); c.close(); }; }});
+    const w=welt({}, async()=>new Response(rumpf));
+    const p=w.start(); const erst=await Promise.race([p,new Promise(r=>setTimeout(()=>r("zu spät"),400))]);
+    o.sofort = erst!=="zu spät"; zu(); const x=await p; const t=await x.a.text(); await x.fertig();
+    o.ganzAngekommen = t===GANZ; o.danachGespeichert = huelle(w)===GANZ; }
+  /* 2. Kein Netz: aus dem Speicher, wenn etwas da ist — sonst eine Auskunft. */
+  { const w=welt({"golf-shell-v5":{"./index.html":GANZ}}, async()=>{throw new Error("offline");});
+    o.offlineStart = (await (await w.start()).a.text())===GANZ; }
+  { const w=welt({}, async()=>{throw new Error("offline");}); const x=await w.start();
+    o.auskunft = x.a.status===503 && /Runden/.test(await x.a.text()); }
+  /* 3. Abgebrochene Antwort: nicht ablegen, nicht zeigen, solange eine ganze da ist. */
+  { const w=welt({"golf-shell-v5":{"./index.html":GANZ}}, async()=>antw(HALB)); const x=await w.start();
+    o.halbNichtGezeigt = (await x.a.text())===GANZ; await x.fertig(); o.halbNichtGespeichert = huelle(w)===GANZ; }
+  /* 4. Fassungswechsel des Workers ohne Netz: Die alte Hülle zieht um. */
+  { const w=welt({"golf-shell-v4":{"./index.html":ALT},"golf-tiles-v4":{"k":"bild"},"g10-app-1":{"x":"y"}},
+      async()=>{throw new Error("offline");});
+    await (await w.los("install")).fertig(); await (await w.los("activate")).fertig();
+    o.gerettet = huelle(w)===ALT; o.altWeg = !w.lager.has("golf-shell-v4");
+    o.kachelnBleiben = w.lager.has("golf-tiles-v4"); o.nachbarBleibt = w.lager.has("g10-app-1"); }
+  console.log(JSON.stringify(o)); process.exit(0);
+})().catch(e=>{ console.log(JSON.stringify({fehler:String(e&&e.stack||e)})); process.exit(0); });`;
+    let o = {};
+    try {
+      o = JSON.parse(require("child_process").execFileSync(process.execPath, ["-e", lauf],
+        { encoding: "utf8", timeout: 30000 }).trim().split("\n").pop());
+    } catch (e) { o = { fehler: String(e && e.message || e).slice(0, 300) }; }
+    ok("der Worker läuft im Prüfstand", !o.fehler, o.fehler || "");
+    ok("leerer Speicher: die Antwort geht sofort hinaus", o.sofort === true);
+    ok("und kommt vollständig an", o.ganzAngekommen === true);
+    ok("und liegt danach im Speicher", o.danachGespeichert === true);
+    ok("ohne Netz startet die gespeicherte Fassung", o.offlineStart === true);
+    ok("ohne beides kommt eine Auskunft statt nichts", o.auskunft === true);
+    ok("eine halbe Antwort verdrängt keine ganze", o.halbNichtGezeigt === true && o.halbNichtGespeichert === true);
+    ok("beim Fassungswechsel zieht die alte Hülle um", o.gerettet === true && o.altWeg === true);
+    ok("die Kartenkacheln überleben ihn", o.kachelnBleiben === true);
+    /* Die Gegenrichtung des Fehlers: Auch WIR räumen nur unsere Sachen weg. */
+    ok("und die Caches der Nachbar-App auch", o.nachbarBleibt === true);
   }
 }
 

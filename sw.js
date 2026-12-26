@@ -32,9 +32,15 @@
    ABGESCHNITTENE Huelle liegen, die sich von Start zu Start selbst
    weiterreicht; die Pruefung unten wirft sie zwar weg, aber ein sauberer
    Schnitt ist verlaesslicher als eine Reparatur im Betrieb. */
-const CACHE_VERSION = "v4";
+/* v5 (26.12.2026): Die Huelle wird bei leerem Speicher DURCHGEREICHT statt
+   erst vollstaendig gelesen, und ein Fassungswechsel dieses Workers nimmt die
+   alte Huelle mit, statt sie ungueltig zu machen (siehe `huelleRetten`). */
+const CACHE_VERSION = "v5";
 const SHELL_CACHE = "golf-shell-" + CACHE_VERSION;
-const TILE_CACHE  = "golf-tiles-" + CACHE_VERSION;
+/* DIE KACHELN HAENGEN NICHT AN DER FASSUNG DES WORKERS (v5). Ein Luftbild ist
+   nach einer Aenderung an dieser Datei dasselbe Luftbild. Mit der Kopplung
+   kostete jede Erhoehung alle offline gesicherten Karten. */
+const TILE_CACHE  = "golf-tiles-v4";
 const TILE_MAX    = 400;          // ca. 20–40 MB, reicht fuer mehrere Plaetze
 
 // Hosts, deren Antworten NIEMALS aus dem Cache kommen duerfen
@@ -89,6 +95,24 @@ async function istGanz(r){
   return textIstGanz(t);
 }
 
+/* ==========================================================================
+   DIE ALTE HUELLE MITNEHMEN (v5, 26.12.2026)
+   --------------------------------------------------------------------------
+   Misslang das Vorwaermen (schwacher Funk), raeumte `activate` trotzdem den
+   alten Huellen-Cache ab — danach gab es WEDER alt NOCH neu. Dieselbe Regel wie
+   ueberall: erst den Ersatz sichern, dann das Alte wegwerfen. Fehlt der Ersatz,
+   zieht die alte Huelle um. Sie ist eine Fassung alt, aber sie startet. */
+async function huelleRetten(){
+  const neu = await caches.open(SHELL_CACHE);
+  if (await neu.match("./index.html")) return true;
+  for (const k of await caches.keys()) {
+    if (!k.startsWith("golf-shell-") || k === SHELL_CACHE) continue;
+    const r = await (await caches.open(k)).match("./index.html");
+    if (r && await istGanz(r)) { await neu.put("./index.html", r); return true; }
+  }
+  return false;
+}
+
 self.addEventListener("install", ev => {
   /* ==========================================================================
      AUCH DAS VORWAERMEN PRUEFT (v3.1, 29.08.2026)
@@ -118,7 +142,10 @@ self.addEventListener("install", ev => {
 
 self.addEventListener("activate", ev => {
   ev.waitUntil(
-    caches.keys()
+    huelleRetten().catch(() => false)
+      .then(() => caches.keys())
+      /* NUR EIGENE NAMEN (`golf-`): Unter derselben Adresse liegt auch die
+         Gahlendorf-App. `caches` gilt fuer die ganze Adresse, nicht je App. */
       .then(ks => Promise.all(
         ks.filter(k => k.startsWith("golf-") && k !== SHELL_CACHE && k !== TILE_CACHE)
           .map(k => caches.delete(k))
@@ -228,26 +255,57 @@ self.addEventListener("fetch", ev => {
         return m ? m[1] : null;
       };
       const altFassung = cachedText ? fassungAus(cachedText) : null;
-      const net = fetch(req)
+      const antwort = fetch(req).catch(() => null);
+      /* `huelleLesen` klont die Antwort SOFORT — dieser Zweig muss deshalb vor
+         jeder Auslieferung von `antwort` angemeldet sein. Danach ist ihr Inhalt
+         verbraucht und laesst sich nicht mehr klonen; abgelegt wird darum der
+         gelesene Text, nicht die Antwort. */
+      const net = antwort
         .then(async r => {
+          if (!r) return null;
           /* AUCH HIER EINMAL LESEN (v3.2): `istGanz` und `fassungAus` fragten
-             denselben Puffer zweimal ab. Dieser Zweig laeuft zwar im
-             Hintergrund und blockiert nichts — aber zwei Lesevorgaenge ueber
-             2,7 MB kosten auch dort Zeit und Akku, und die Regel ist dieselbe:
-             zwei Pruefungen an derselben Datei sind ein Lesevorgang. */
+             denselben Puffer zweimal ab. Zwei Pruefungen an derselben Datei
+             sind ein Lesevorgang. */
           const txt = await huelleLesen(r);
           if (textIstGanz(txt)) {
-            c.put("./index.html", r.clone());
+            await c.put("./index.html", new Response(txt,
+              { headers: { "Content-Type": "text/html; charset=utf-8" } }));
             const neu = fassungAus(txt);
             if (neu && altFassung && neu !== altFassung)
               melde("neue-fassung", "Neue Fassung " + neu + " liegt bereit (läuft: "
                 + altFassung + ") — Neuladen genügt");
           }
-          else if (r && r.ok) melde("abbruch",
-            "Unvollständige Antwort NICHT gespeichert — die bisherige Hülle bleibt");
+          else if (r.ok) {
+            melde("abbruch",
+              "Unvollständige Antwort NICHT gespeichert — die bisherige Hülle bleibt");
+            return null;   // auch nicht AUSLIEFERN, solange eine ganze da ist
+          }
           return r;
         })
         .catch(() => null);
+      /* Der Abruf laeuft nach der Auslieferung weiter. Ohne `waitUntil` darf der
+         Browser den Worker vorher beenden — die Huelle waere dann nie da. */
+      ev.waitUntil(net);
+
+      /* ==================================================================
+         LEERER SPEICHER: SOFORT DURCHREICHEN (v5, 26.12.2026)
+         --------------------------------------------------------------------
+         GEMELDET: „Leider kann ich die PWA nicht mehr starten."
+         DIE URSACHE LAG NEBENAN: Die Gahlendorf-App liegt unter derselben
+         Adresse und loeschte bei jeder neuen Fassung ALLE fremden Caches —
+         auch diese Huelle, rund fuenfzigmal seit dem 24.11. (dort behoben mit
+         1.25.1).
+         WAS DARAUS HIER WURDE: Ohne Netz kam die Offline-Seite. MIT Netz blieb
+         der Bildschirm LEER, bis das letzte von 3,3 MB gelesen war, denn die
+         Vollstaendigkeitspruefung lief VOR der Auslieferung. Nachgestellt mit
+         800 kbit/s: 35 Sekunden nichts, nicht einmal der Ladeschirm.
+         DIE PRUEFUNG SCHUETZT DEN SPEICHER, NICHT DEN BILDSCHIRM. Gibt es
+         nichts Gespeichertes, gibt es auch nichts Besseres zu zeigen. Also geht
+         die Antwort gleich hinaus; abgelegt wird weiterhin nur, was ganz ist. */
+      if (!cached) {
+        const r = await antwort;
+        if (r) return r;
+      }
 
       /* NETZ ZUERST, ABER MIT KURZEM ZEITLIMIT (v2).
          Reines stale-while-revalidate lieferte immer die gespeicherte Fassung —
@@ -276,14 +334,20 @@ self.addEventListener("fetch", ev => {
          davon nichts im Log".
          KEIN NETZ ZU IHM NOETIG, kein Fernprotokoll — die Nachricht bleibt auf
          dem Geraet. */
-      if(!frisch) melde("huelle-aus-speicher",
-        cached ? "Netz zu langsam oder nicht da — gespeicherte Fassung geliefert"
-               : "Netz nicht erreichbar UND nichts gespeichert");
-      if(!cached && !(await net)) melde("huelle-fehlt",
+      if (cached) {
+        melde("huelle-aus-speicher",
+          "Netz zu langsam oder nicht da — gespeicherte Fassung geliefert");
+        return cached;
+      }
+      melde("huelle-fehlt",
         "Weder Netz noch Speicher — die App kann nicht starten");
-      return cached || (await net) || new Response(
-        "<h1>Offline</h1><p>Die App wurde noch nicht für den Offline-Betrieb " +
-        "gespeichert. Einmal mit Netz öffnen, danach geht es auch ohne.</p>",
+      return new Response(
+        "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'>" +
+        "<body style='font:18px/1.5 system-ui;padding:24px'>" +
+        "<h1>Kein Netz</h1><p>Die App ist auf diesem Gerät gerade nicht gespeichert " +
+        "und muss einmal mit Internet geladen werden. Danach startet sie auch ohne.</p>" +
+        "<p><b>Deine Runden sind davon nicht betroffen</b> — sie liegen getrennt im Gerät.</p>" +
+        "<p><a href='./index.html'>Noch einmal versuchen</a></p>",
         { headers: { "Content-Type": "text/html; charset=utf-8" }, status: 503 }
       );
     })());
