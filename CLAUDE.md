@@ -17,6 +17,9 @@ Zuerst die gesamte Doku lesen, erst dann ändern:
 - Versionskennungen hochzählen: `APP_VERSION` in `index.html` (nicht `SEED.version`),
   `WATCH_APP` in `MainActivity.kt`, wenn die Uhr betroffen ist.
 - **Commit-Gate:** `node tests.js` muss mit Exitcode 0 enden. Ohne grüne Tests kein Commit, kein Push.
+- **Bei Änderungen am Caddy** (STRAT, SPIELWEISE, LEITPLANKEN, Zielkette, Lageraster) zusätzlich
+  `node caddy-pruefung.js` und `node caddy-pruefung.js --turnier` (beide Exitcode 0), Unterschiede
+  durchsehen, dann `node caddy-pruefung.js --merken`. Näheres: devdocs Kapitel 7c.
 - Die Prüfstand-Sperrklinken (Abdeckung, „keine Funktion ohne Doku“, Fassungs-Gates) nicht aushebeln.
 
 ## Fachliche Grundregeln Handy ↔ Uhr

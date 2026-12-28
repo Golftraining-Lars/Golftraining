@@ -13,6 +13,25 @@
 
 ---
 
+- **v5.88.0 · 2026-09-03** — **Der Annäherungs-Zweig sah anders aus, weil er die Umstellung von
+  v5.20 nie mitgemacht hat.** Gefragt: „Warum unterscheidet sich diese Caddy-Anzeige so stark im
+  Aufbau von der üblichen?"
+  **Der Caddy hat drei Rechenwege** — Abschlag, Kette und Annäherung (8–200 m ans Grün). v5.20 führte
+  die Drei-Zeilen-Form ein (*was* / *weil* / *statt*) mit der Begründung: „Die dritte Zeile ist die
+  wichtigste; sie beantwortet, warum die Zahl, die schlechter aussieht, gewinnt." **Abschlag und Kette
+  bekamen sie, der Annäherungs-Zweig nicht.** Dort stand bis heute die Form, die v5.20 selbst als
+  „nicht gelöscht — nicht mehr im Weg" beschrieb. Sie war doch noch im Weg, an einer Stelle.
+  **Zum zweiten Mal an derselben Stelle:** v4.2 hält wörtlich fest „Es gibt **drei** Zweige, nicht
+  zwei — der Annäherungs-Zweig wurde übersehen."
+  **Für die „statt"-Zeile fehlte die Alternative:** `approach` merkte sich nur den Besten. **Ein
+  Vergleich ohne Vergleichspartner ist keiner.** Sie läuft jetzt mit — und zwar als bester **anderer**
+  Schläger: Die Schleife geht über Schläger *und* Zielpunkte, der Zweitbeste war deshalb fast immer
+  derselbe Schläger ein paar Meter daneben und beschrieb gar keine Wahl.
+  Die dritte Zeile ist hier dünner, und das ist ehrlich so: Beim Annäherungsschlag endet die Kette auf
+  dem Grün, es gibt kein „über zwei Schläge". **Dünner ist besser als anders** — wer die Form kennt,
+  findet sich sofort zurecht. Das Streubild bleibt: Es ist die Begründung dieses Zweigs, so wie
+  „Fairway 55 %" die des Abschlags.
+
 - **v5.87.0 · 2026-09-03** — **Zwei Zahlenreihen auf einem Bildschirm.** Gemeldet mit
   Bildschirmfoto: Oben steht „F **102** · M **111** · B **120**", in der aufgeklappten Karte darunter
   „**99** · **108** · **117**" — beides gleichzeitig sichtbar, drei Meter auseinander.

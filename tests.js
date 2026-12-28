@@ -21907,7 +21907,18 @@ group("Caddy — Ziele, Abschlagslage und erreichbare Grüns");
       const V = loch(300, 4, [gruen(300), { kind: "fairway", ring: box(80, 285, 25) }, { kind: "wood", ring: box(38, 48, 6) }]);
       ["safe", "bal", "aggr"].forEach(m => {
         const t = S.tee(V.geo, V.nm, 1, m, 20);
-        ok("keine Linie mitten durch Bäume (" + m + ")", t.best.blk < S.LINIE_TABU, t.best.club.name + " " + t.best.blk.toFixed(2));
+        const meter = S.linieDurchBaeume(S.grid(V.geo, V.nm, 1), at(0), t.best.brg, t.best.carryEff, t.best.club);
+        ok("keine Linie mitten durch Bäume (" + m + ")", meter < S.LINIE_TABU, t.best.club.name + " " + meter + " m");
+      });
+      /* v6.31, gefunden von caddy-pruefung.js (Travemünde 1): Zwei Baumgruppen
+         NEBEN der Linie sperrten die ganze Bahn, der Caddy wich zwölf Grad
+         neben das Fairway aus. Vorbeispielen ist erlaubt. */
+      const N = loch(340, 4, [gruen(340), { kind: "fairway", ring: box(110, 325, 20) },
+        { kind: "wood", ring: box(40, 70, 4, 7) }, { kind: "wood", ring: box(40, 70, 4, -7) }]);
+      ["safe", "bal", "aggr"].forEach(m => {
+        const t = S.tee(N.geo, N.nm, 1, m, 20);
+        ok("Bäume neben der Linie sperren die Bahn nicht (" + m + ")", Math.abs(t.best.lineDeg) <= 4 && lage(S.grid(N.geo, N.nm, 1), t.target) === S.LIE.fairway,
+          t.best.club.name + " " + t.best.lineDeg + "°");
       });
       /* Ist ALLES tabu, bleibt die Rechnung trotzdem nicht stumm. */
       const W = loch(400, 4, [gruen(400), { kind: "wood", ring: box(60, 380, 150) }]);
@@ -22080,6 +22091,37 @@ group("Spielweise — sicher, normal und offensiv sind drei Antworten");
     DB0.clubDistances = sich.cd; DB0.courses = sich.co; DB0.wedgeMatrix = sich.wm;
     DB0.gpsShots = sich.g; DB0.lmSessions = sich.l; P0.course = sich.pc;
   }
+}
+
+/* ============ 24ca. Die Caddy-Prüfung (v6.31) ============ */
+group("Caddy-Prüfung — der virtuelle Spieler rechnet selbst");
+{
+  const da = f => fs.existsSync(path.join(__dirname, f)), lies = f => da(f) ? fs.readFileSync(path.join(__dirname, f), "utf8") : "";
+  ["caddy-pruefung.js", "caddy-spieler.js", "caddy-bericht.js", "caddy-stand.json"].forEach(f => ok(f + " liegt im Repo", da(f)));
+  const sp = lies("caddy-spieler.js"), spCode = sp.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  /* DER KERN: Benutzt der Spieler die Rechnung der App, bestätigt der Caddy
+     sich selbst. */
+  ok("er benutzt nichts aus der App", sp.length > 0 && !/\bSTRAT\b|index\.html|require\(|geoDist|lieCode/.test(spCode));
+  if (sp) {
+    const C = require("./caddy-spieler.js"), mLat = 110540;
+    const at = (n, e = 0) => [54 + n / mLat, 10 + e / (111320 * Math.cos(54 * Math.PI / 180))];
+    const box = (a, b, h, e = 0) => [at(a, e - h), at(a, e + h), at(b, e + h), at(b, e - h)];
+    const B = C.bahn({ tee: at(0), green: at(150), line: [at(0), at(150)], par: 3, hole: 1, features: [
+      { kind: "green", ring: box(138, 162, 12) }, { kind: "water", ring: box(80, 120, 10, 40) }, { kind: "wood", ring: box(30, 60, 10, -40) },
+      { kind: "ob", line: [at(-50, 70), at(250, 70)] }, { kind: "ob", line: [at(-50, -20), at(250, -20)], nur: [7] }] });
+    eq("Grün, Wasser, Wald und Rough erkannt", [B.lage(0, 150), B.lage(40, 100), B.lage(-40, 45), B.lage(0, 60)].join(), [C.L.GRUEN, C.L.WASSER, C.L.WALD, C.L.ROUGH].join());
+    ok("Aus hinter der Linie, fremdes Aus zählt nicht", B.aus(80, 100) && !B.aus(60, 100) && !B.aus(-30, 100));
+    const club = { name: "7 Iron", carry: 146, total: 150, sigL: 9, sigD: 8 }, rat = z => () => ({ club, ziel: z });
+    const mittel = z => { let s = 0; for (let i = 1; i <= 800; i++) s += C.spiele(B, rat(z), i).n; return s / 800; };
+    const gut = mittel([0, 150]), schlecht = mittel([40, 112]);
+    ok("Par 3 aus 150 m: plausibel für Vorgabe 20", gut > 3.2 && gut < 4.2, gut.toFixed(2));
+    ok("ins Wasser zielen kostet", schlecht > gut + 0.4, schlecht.toFixed(2));
+    eq("gleicher Same, gleiche Runde", JSON.stringify(C.spiele(B, rat([0, 150]), 5)), JSON.stringify(C.spiele(B, rat([0, 150]), 5)));
+  }
+  const pr = lies("caddy-pruefung.js");
+  ok("jede Regel hat eine Grenze", /const GRENZEN=\{/.test(pr) && /const TURNIER_GRENZE=0\.\d+/.test(pr));
+  ok("der gemerkte Stand gehört zu dieser Fassung", da("caddy-stand.json") && JSON.parse(lies("caddy-stand.json")).version === (/const APP_VERSION="([^"]+)"/.exec(fs.readFileSync(FILE, "utf8")) || [])[1],
+    "nach Caddy-Änderungen: node caddy-pruefung.js, dann --merken");
 }
 
 /* ============ 24bv. Audit-Behebungen N1–N3, K6, ohne Viertel (v6.23) ============ */
