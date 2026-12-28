@@ -13,6 +13,20 @@
 
 ---
 
+- **v5.84.0 · 2026-09-03** — **Den Knopf, den ich empfohlen habe, gab es nie.** Gemeldet: „Ich finde
+  Daten → Karten nicht."
+  **Zu Recht.** `geoAbspeckenLauf()` ist seit **v5.06** fertig, die Doku beschreibt ihn wörtlich
+  („🗜 Platzdaten verschlanken") — **und aufgerufen wurde er von nirgends.** Ich habe den Ort in v5.83
+  aus der Doku abgeschrieben, statt nachzusehen, und damit einen Weg empfohlen, den es nicht gibt.
+  **Eine Doku, die einen Knopf beschreibt, ist kein Knopf.**
+  Jetzt steht er in der Kartentafel unter **Platz bearbeiten → 🗺️ Platz-Karte & OSM-Geodaten** — dort,
+  wo auch die Größe steht, und **nur bei Karten über 400 kB**. Ein Knopf gehört dorthin, wo die Zahl
+  steht, die er verändert.
+  **Warum der Prüfstand das nicht fangen konnte:** Er prüft, dass Funktionen **dokumentiert** sind —
+  nicht, dass dokumentierte **Bedienwege** existieren. Neue Sperrklinke: Jede Funktion, die die Doku
+  als Knopf beschreibt, muss im Code auch aufgerufen werden. Nachgemessen war `geoAbspeckenLauf` der
+  einzige Fall.
+
 - **v5.83.0 · 2026-09-03** — **2,3 MB toter Ballast in den Platzdaten — das Werkzeug dagegen gibt es
   seit v5.06.**
   **Gemessen:** Die Platzdaten wiegen zusammen **3146 kB**, Brodauer Mühle allein **2158 kB**.

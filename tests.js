@@ -371,7 +371,7 @@ try {
                  "unwetterUrteil","istGewitterCode","unwetterBannerHtml","wakeAppAn",
                  "neueFassungAnzeigen","watchFassungPruefen","watchFassung",
                  "renderComp","renderPlanung","$","rundeAlsTurnier","stampAltbestand","openTournamentEditor",
-                 "icsParse","kalHtml","kalLink","anmeldeFaellig","gpsAusreisser","gpsAlleHtml","gpsZuKlaeren","lmDispTag","lmRollTag","lmTage","lmDriverTag","lmEisenTag","kartePruefen","gruenVorschlag","gruenUebernehmen","karteDeckung","satTileRes","satTilePx","satSrcFor","satZoomFor","SAT_SRC","trainingLuecken","trainingsplan","trainingFenster","currentPhase","trainingErledigt","gpsGegenSoll","tombAll",
+                 "icsParse","kalHtml","kalLink","anmeldeFaellig","gpsAusreisser","gpsAlleHtml","gpsZuKlaeren","lmDispTag","lmRollTag","lmTage","lmDriverTag","lmEisenTag","kartePruefen","gruenVorschlag","gruenUebernehmen","karteDeckung","giltFuerLoch","naechsterBahnPunkt","bahnEnde","gruenBesitzer","gruenOrtPruefen","gruenPasstZurBahn","holeRef","geoDist","courseSVG","STRAT","satTileRes","satTilePx","satSrcFor","satZoomFor","SAT_SRC","trainingLuecken","trainingsplan","trainingFenster","currentPhase","trainingErledigt","gpsGegenSoll","tombAll",
                  "logInfo","_logZustand","ERRLOG",
                  "_restZumGruen","_spieltWieM",
                  "pruefeDaten","pruefeRechnung",
@@ -13269,6 +13269,83 @@ group("Platzkarte — die Scorekarte löst den Widerspruch auf");
      übernommen wird auf Tipp, mit Rückfrage. */
   ok("nur auf Tipp, mit Rückfrage", /if\(!confirm\("Grün von Loch "/.test(src));
   ok("der Knopf steht in der Warnung", /gruenFixTippen\(\$\{h\.hole\}\)/.test(src));
+}
+
+/* ============ 24fx. Grün am richtigen Ort, Aus auf der richtigen Seite ============ */
+group("Platzkarte — Ort statt nur Länge, und Aus nur dort, wo es gilt (v6.28)");
+{
+  const src = fs.readFileSync(FILE, "utf8");
+  const V = G("gruenVorschlag"), O = G("gruenOrtPruefen"), B = G("gruenBesitzer"),
+        E = G("bahnEnde"), P = G("gruenPasstZurBahn"), K = G("kartePruefen");
+  const la = m => 54 + m / 111195, lo = m => 10 + m / (111195 * Math.cos(54 * Math.PI / 180));
+  /* DER FALL VOM 28.12. NACHGEBAUT: Loch 1 mit richtigem Grün (440 m) und zu
+     weit hinten erfasstem Abschlag (Scorekarte 360); Grün 8 liegt zufällig
+     353 m vom selben Abschlag, nur in anderer Richtung. */
+  const bau = () => ({ name: "Prüfplatz",
+    tees: { Gelb: { holes: [{ hole: 1, par: 4, len: 360 }, { hole: 8, par: 5, len: 400 }] } },
+    geo: { holes: {
+        1: { tee: [la(0), lo(0)], green: [la(440), lo(0)], line: [[la(0), lo(0)], [la(440), lo(0)]] },
+        8: { tee: [la(0), lo(-753)], green: [la(0), lo(-353)], line: [[la(0), lo(-753)], [la(0), lo(-353)]] } },
+      features: [{ kind: "pin", pt: [la(440), lo(0)] }, { kind: "pin", pt: [la(0), lo(-353)] }] } });
+  const c = bau();
+  ok("die Länge fällt auf", K(c).some(x => x.hole === 1));
+  ok("das Grün eines anderen Lochs wird NICHT vorgeschlagen", V(c, 1) === null);
+  eq("denn es gehört Loch 8", B(c.geo, [la(0), lo(-353)], 1), 8);
+  eq("das eigene Loch zählt nicht als fremder Besitzer", B(c.geo, [la(440), lo(0)], 1), null);
+  ok("Grün am Bahnende: der Abschlag ist verdächtig", P(c.geo, 1) === true);
+  ok("bei sauberem Ort kein Befund", O(c).length === 0);
+  /* Und wenn der Fehler schon in den Daten steckt: Die Länge schweigt, der Ort nicht. */
+  const f = bau(); f.geo.holes[1].green = [la(0), lo(-353)];
+  ok("mit fremdem Grün schweigt die Längenprüfung", !K(f).some(x => x.hole === 1));
+  const bef = O(f);
+  ok("die Ortsprüfung meldet es", bef.length === 1 && bef[0].hole === 1 && bef[0].mit === 8,
+     JSON.stringify(bef));
+  /* Eine freie Fahne bleibt ein Vorschlag — die Hilfe aus v5.58 geht nicht verloren. */
+  const frei = bau(); frei.geo.features.push({ kind: "pin", pt: [la(355), lo(0)] });
+  const r = V(frei, 1);
+  ok("eine freie Fahne wird weiter angeboten", r && r.neu >= 350 && r.neu <= 360, r && String(r.neu));
+  ok("swap dreht das Bahnende", E({ holes: { 3: { swap: true, line: [[1, 1], [2, 2]] } } }, 3)[0] === 1);
+  ok("ohne Bahn kein Ende", E({ holes: { 3: {} } }, 3) === null);
+  {
+    const i = src.indexOf("function gruenUebernehmen("), j = src.indexOf("\nfunction ", i + 20);
+    ok("übernehmen stempelt die Karte", /c\.geoAt=new Date\(\)\.toISOString\(\)/.test(src.slice(i, j)));
+  }
+
+  /* ---- Gilt das Objekt auf diesem Loch? ---- */
+  const N = G("giltFuerLoch");
+  ok("ohne Angabe überall", N({ kind: "ob" }, 7) && N({ kind: "ob", nur: [] }, 7) && N(null, 1));
+  ok("mit Angabe nur dort", N({ nur: [6] }, 6) && N({ nur: [6] }, "6") && !N({ nur: [6] }, 7));
+
+  /* ---- Aussen und innen am Dogleg ----
+     Bahn erst 200 m nach Norden, dann 300 m nach Osten; die Ausgrenze läuft in
+     der INNENKURVE. Die Mitte Tee–Grün liegt jenseits der Grenze — nach der
+     alten Regel war das Fairway Aus (Nordplatz 6, Fehmarn 6 und 10). */
+  const NP = G("naechsterBahnPunkt"), GD = G("geoDist"), ST = G("STRAT");
+  const bahn = [[la(0), lo(0)], [la(200), lo(0)], [la(200), lo(300)]];
+  const ob = [[la(0), lo(40)], [la(160), lo(40)], [la(160), lo(300)]];
+  const np = NP(bahn, ob);
+  ok("der Bezugspunkt liegt auf der Bahn", GD(np, [la(200), np[1]]) < 6 || GD(np, [np[0], lo(0)]) < 6);
+  const geo = (nur) => ({ features: [], mine: [Object.assign({ kind: "ob", line: ob }, nur ? { nur } : {})],
+    holes: { 1: { tee: bahn[0], green: bahn[2], line: bahn }, 2: { tee: bahn[0], green: bahn[2], line: bahn } } });
+  const lie = (g, n, p) => { ST._grids.clear(); ST._gridsFast.clear();
+    return ST.lieCode(ST.grid(g, "Prüfplatz-OB", n), p[0], p[1]); };
+  ok("das Fairway am Knick ist nicht Aus", lie(geo(), 1, bahn[1]) !== ST.LIE.ob);
+  ok("das Grün ist nicht Aus", lie(geo(), 1, bahn[2]) !== ST.LIE.ob);
+  ok("hinter der Grenze ist Aus", lie(geo(), 1, [la(110), lo(200)]) === ST.LIE.ob);
+  ok("auf einem anderen Loch gilt sie nicht", lie(geo([1]), 2, [la(110), lo(200)]) !== ST.LIE.ob);
+  ST._grids.clear(); ST._gridsFast.clear();
+  /* Karte: dort nicht zeichnen, wo sie nicht gilt — im Editor aber immer. */
+  const CS = G("courseSVG");
+  const gr = [[la(190), lo(290)], [la(190), lo(310)], [la(210), lo(310)], [la(210), lo(290)], [la(190), lo(290)]];
+  const rot = o => /#d0433a/.test((CS(Object.assign(geo([1]), { center: bahn[1], features: [{ kind: "green", ring: gr }] }), o) || {}).svg || "");
+  ok("Lochkarte zeigt die eigene Ausgrenze", rot({ w: 400, hole: 1 }));
+  ok("und nicht die fremde", !rot({ w: 400, hole: 2 }));
+
+  /* ---- Deckung zählt eigene Zeichnungen ---- */
+  const D = G("karteDeckung"), k = bau();
+  const ring = [[la(430), lo(-10)], [la(430), lo(10)], [la(450), lo(10)], [la(450), lo(-10)], [la(430), lo(-10)]];
+  const vor = D(k).gruen; k.geo.mine = [{ kind: "green", ring }];
+  eq("ein selbst gezeichnetes Grün zählt als vorhanden", D(k).gruen, vor + 1);
 }
 
 /* ============ 24fv. Trainingsvorschlag aus dem Kalender ============ */
