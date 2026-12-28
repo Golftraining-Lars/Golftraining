@@ -397,6 +397,11 @@ try {
                  "holeGir","holeUpDown","holeSandSave","platzAnalyse","taskFortschritt",
                  "warmupSchedule","warmupKorrektiv","WARMUP_PLANS","medianSplit","pearson",
                  "rKrit","gpKey","gpLabel","gpTotalES","pickClub","_aimClub","_aimLerp",
+                 "FIT_UEB","FIT_ABLAUF","FIT_EINHEIT","FIT_KOERPER","FIT_PHASEN","fitFigur","_figKnick","_figLesen","_figHaltung",
+                 "fitIso","fitTag","fitMontag","fitGruppe","fitWoche","fitLetzte","fitSchmerz","fitErsatz","fitVorschlag","fitHalten","fitDauer",
+                 "fitEinheit","yogaAblauf","fitNaechsteKraft","fitNaechsterAblauf","fitWochenstand","fitHeute","fitNaechste","fitName",
+                 "fitPlanStart","fitTagUm","fitKarte","fitReihe","fitStartHtml","fitTageHtml","fitTestReihen","fitDriverTempo","fitSchnell",
+                 "fxStart","fxStand","fxModus","fxSag","fxTon","fxTonart","fitAchtenBind","fxAb","fxSatz","fxFrage","fxWeh","fxHalt","fxTick","fxUhr","fxZurueck","fxDatensatz","fxStell","fxStepper","computeTotal",
                  "geoEdSelHat","geoEdVertHandles","snapshot","_nearest","_reaching","heuteJetzt","dispOvalFrom","dispChipHtml","dispRingPath","pathTopPoint","dispHitShare","dispText","dispSchemaSvg","dispSigmaFor","_erf","gpClubFracs","measureOrigin","geoEdMinW","editMinW","vegMask","maskMorph","maskBlobs","blobRing","ringSimplify","detectVeg","gpFingerprint","gpStale","_hash32","vegOn","viewBoxFor","troubleFeatures","geoEdPunktVon","_mergeCourses","snapBehalten","playVecKey","syncFinger","courseSVG","mergeDB","mergeDraft","watchPayload","shotZaehlt","playTouchHole","watchGeo","probePlan","cardBlock","playCardHtml","playAutoView","playBegin","pfCaddyKurz","_mergeCourses","_mergeCourses","caddyPositionPlan","geoEdPunktVon","gpTotalN","geoEdKeinMenu","pinFuer","pinPunkt","pinZeile","pinSetz","greenDims","applyGeoOverrides","ringFlaecheM2","geoEdSelKey","geoEdSelParse","geoEdSelObj","hazOn","toggleHaz","simAktiv","simStart","simStop","simSetzePosition","modiZeile","SPIELWEISE","WEDGE_ZONE","playAimChain","holeRef","geoDist","playMapInitView","heuteTests","heuteSport","caddyFuerPunkt","_watchPos","istAchtzehn","equipSet","equipAll","equipHtml","deDatumZuIso","isoZuDeDatum","ensureSeedTests","SEED","logWarn","logWarnEinmal","ERRLOG","condZeile","caddyClubs","clubPick","gearHat","gearSeed","gearAll","progVerfuegbar","GOLF_PROG","dauerUebungHtml","fitplanIdx","fitplanAll","fitplanSet","fitplanHeute","fitplanWocheGeschafft","wikiRelated","wikiToc","wikiTocId","wikiForSG","wikiTagsShow","SAT_SRC","satSrcFor","satTileUrl","satTileKey","SAT_META_SH","satMetaUrl","satMetaPick","DB","STRAT","GEOED"];
   const epilog = "\n;globalThis.__T={" +
     namen.map(n => `${n}: (typeof ${n}!=="undefined"?${n}:undefined)`).join(",") + "};";
@@ -4739,8 +4744,9 @@ group("Fitness — Wirkung, Verlauf, Steigerung");
   ok("erst ab drei Messungen", /proUebung\[k\]\.length>=3/.test(src));
   ok("Wochenvolumen getrennt vom Kraftverlauf",
      /Belastungs<\/b>größe, keine Leistungsgröße/.test(src));
-  ok("Kraftverlauf steht vor den Yoga-Minuten",
-     src.indexOf("Kraft · wird es schwerer?") < src.indexOf("Yoga-Verlauf · Dauer"));
+  /* v6.33: Auf Wunsch entfallen — Minuten sind Fleiß, kein Fortschritt. */
+  ok("Kraftverlauf steht im Fortschritt", /kraftVerlaufHtml\(\)/.test(blockVon(src, "function renderFitfort(")));
+  ok("keine Kurve der Yoga-Minuten mehr", !/Yoga-Verlauf · Dauer/.test(src));
 
   if (typeof norm === "function") {
     eq("Namen werden normalisiert", norm("  Pallof   Press "), "pallof press");
@@ -4765,8 +4771,9 @@ group("Fitness — Wirkung, Verlauf, Steigerung");
   ok("und sie steht in der Ansicht", /Wie du steigerst/.test(src));
   ok("Wiederholungen sind Spannen, keine Fixwerte",
      /3 × 8–10 je Seite/.test(src) && /3 × 6–8/.test(src));
-  /* Bewusst KEINE Automatik: ob ein Satz sauber war, steht in keiner Zahl. */
-  ok("Steigerung wird nicht automatisch berechnet", /ABSICHTLICH KEINE AUTOMATIK/.test(src));
+  /* v6.33: Ein VORSCHLAG, keine Automatik — ob ein Satz sauber war, steht in
+     keiner Zahl. Deshalb wird nach der Reserve gefragt. */
+  ok("Steigerung ist ein Vorschlag nach Rückfrage", /VORSCHLAG STATT AUTOMATIK/.test(src) && /Wie viele hättest du noch sauber geschafft/.test(src));
   ok("Mobilität wird nicht gesteigert", /Bei Mobilität wird nicht gesteigert/.test(src));
 }
 
@@ -8049,7 +8056,7 @@ group("warmToggle — dieselbe Regel wie bei den Stretch-Blättern");
     ok("kein Verweis mehr auf „8 Minuten danach\"",
        nurCode.indexOf("8 Minuten danach")<0);
     /* Die Quote steht im Fitness-Reiter — der Nutzer muss sie finden. */
-    ok("Quote wird angezeigt", /h=prepQuoteHtml\(\)/.test(nurCode));
+    ok("Quote wird angezeigt", /prepQuoteHtml\(\)/.test(blockVon(nurCode, "function renderFitfort(")));
     ok("Blatt nennt den Fundort", /Training · Fitness/.test(src));
   }
 }
@@ -9705,8 +9712,8 @@ group("Fitness — eigener Reiter, Wochenplan, Erinnerungen");
   ok("Fitness in der Hauptnavigation", /data-g="fitness"><span class="ni">🏋<\/span>Fitness/.test(src));
   ok("kein Turnier-Knopf mehr", !/data-g="turnier"/.test(src));
   ok("Turnier unter Mehr", /\{g:"mehr", views:\[\["comp","Turnier"\]/.test(src));
-  ok("Fitness-Gruppe mit Plan, Programm und Geräten",
-    /\{g:"fitness", views:\[\["fitness","Fitness"\],\["fitplan","Plan"\],\["programm","Programm"\],\["gear","Geräte"\]\]\}/.test(src));
+  ok("Fitness-Gruppe: Heute, Plan, Fortschritt; Übungen und Geräte daneben",
+    /\{g:"fitness", views:\[\["fitness","Heute"\],\["fitplan","Plan"\],\["fitfort","Fortschritt"\]\], neben:\["programm","gear"\]\}/.test(src));
   ok("Plan-Ansicht angemeldet", /fitplan:renderFitplan/.test(src));
   ok("Abschnitt im Markup", /id="v-fitplan"/.test(src));
 
@@ -24498,6 +24505,147 @@ group("Streuungsprofil, Höhe und die Schlägerwahl-Hüllen");
     near("_aimLerp trifft die Distanz", gd2([54,10],p), 100, 1);
     ok("über das Ziel hinaus wird gekappt",
       gd2([54,10], lerp([54,10],[54.001,10], 9999)) <= gd2([54,10],[54.001,10]) + 0.5);
+  }
+}
+
+/* ========================= 15f. Fitness-Trainer (v6.33) ========================= */
+group("Fitness-Trainer — Übungen, Plan, Steigerung, geführtes Training");
+{
+  const DBx = live("DB"), U = G("FIT_UEB"), AB = G("FIT_ABLAUF"), KO = G("FIT_KOERPER").map(k => k[0]);
+  const E = G("fitEinheit"), Y = G("yogaAblauf"), H = G("fitHeute"), V = G("fitVorschlag"), D = G("fitDauer"), ERS = G("fitErsatz");
+  const sicher = JSON.stringify({ g: DBx.gear, p: DBx.fitPlan, s: DBx.fitnessSessions, r: DBx.rounds, t: DBx.tournaments, c: DBx.competitions, x: DBx.tests, l: DBx.lmSessions });
+  const tag = iso => G("fitTag")(iso);
+  const GER = ["Widerstandsband", "Loop-Band", "Thera-Band", "Kurzhantel", "Langhantel", "Klimmzugstange", "Faszienrolle", "Medizinball"].map((n, i) => ({ id: "g" + i, name: n, aktiv: true }));
+  const leer = () => { DBx.gear = JSON.parse(JSON.stringify(GER)); DBx.fitnessSessions = []; DBx.rounds = []; DBx.tournaments = []; DBx.competitions = []; DBx.tests = []; DBx.lmSessions = [];
+    DBx.fitPlan = { start: "2027-01-04", tage: { 0: { art: "Kraft" }, 2: { art: "Yoga" }, 4: { art: "Kraft" }, 6: { art: "Yoga" } } }; };
+  try {
+    leer();
+    /* (1) BESTAND — jeder Verweis muss auf eine vorhandene Übung zeigen. */
+    const ids = Object.keys(U);
+    ok("Verweise e und o zeigen auf vorhandene Übungen", ids.every(k => (!U[k].e || U[U[k].e]) && (!U[k].o || U[U[k].o])));
+    ok("wer eine Stelle belastet, hat einen Ersatz", ids.every(k => !U[k].b.length || U[k].e), ids.filter(k => U[k].b.length && !U[k].e).join());
+    ok("jede Übung mit Hinweisen und Begründung", ids.every(k => U[k].c.length >= 2 && U[k].w.length > 15));
+    ok("Abläufe nennen nur vorhandene Haltungen", Object.keys(AB).every(a => AB[a].l.every(x => U[x[0]] && U[x[0]].k === "yoga")));
+    /* Zeichnungen: keine NaN, alle Gelenke im Bild. */
+    ok("jede Zeichnung ist vollständig", ids.every(k => { const f = G("fitFigur")(k, true); return /^<svg/.test(f) && !/NaN|undefined/.test(f); }));
+    ok("alle Gelenke liegen im Bild", ids.every(k => U[k].f.every(f => { const h = G("_figHaltung")(f); return ["K", "S", "H", "n", "m", "a", "b", "A", "B", "L", "R"].every(p => h[p][0] > -6 && h[p][0] < 126 && h[p][1] > -8 && h[p][1] < 96); })));
+    ok("Bewegung nur auf Wunsch", /<animate/.test(G("fitFigur")("goblet")) && !/<animate/.test(G("fitFigur")("goblet", true)));
+    const kn = G("_figKnick")([0, 0], [20, 0], 20, 20, 1);
+    near("Knie: Oberschenkel behält seine Länge", Math.hypot(kn[0], kn[1]), 20, 0.01);
+    eq("Kurzschrift", G("_figLesen")("H60,-5 C4 u").H.join("|") + G("_figLesen")("H60,-5 C4 u").C + G("_figLesen")("u").u, "60|-541");
+
+    /* (2) WOCHEN. */
+    const W = G("fitWoche");
+    eq("Montag des Starts ist Woche 1", W(tag("2027-01-04")).nr, 1);
+    eq("Sonntag darauf auch", W(tag("2027-01-10")).nr, 1);
+    ok("Woche 4 ist leicht", W(tag("2027-01-25")).leicht && !W(tag("2027-01-18")).leicht);
+    eq("Woche 5 ist Kraft", W(tag("2027-02-01")).ph.id, "kraft");
+    eq("Woche 9 ist Schnellkraft", W(tag("2027-03-01")).ph.id, "schnell");
+    eq("Sommerzeit verschiebt nichts: Woche 13 ist Saison", W(tag("2027-03-29")).ph.id, "saison");
+    DBx.fitPlan.start = "2027-01-07"; eq("Start am Donnerstag: Woche 1 ist die folgende", W(tag("2027-01-11")).nr, 1);
+    DBx.fitPlan.start = "2027-01-04";
+    eq("Montag gefunden", G("fitIso")(G("fitMontag")(tag("2027-01-10"))), "2027-01-04");
+
+    /* (3) ZUSAGE: 20 bis 40 Minuten, kurz höchstens 17 — in JEDER Woche. */
+    const lang = [], kurz = [];
+    for (let w = 0; w < 14; w++) ["A", "B"].forEach(e => { const d = tag("2027-01-04"); d.setDate(d.getDate() + 7 * w); lang.push(E(e, false, d).min); kurz.push(E(e, true, d).min); });
+    ok("Kraft dauert 20 bis 40 Minuten", Math.min(...lang) >= 20 && Math.max(...lang) <= 40, lang.join(" "));
+    ok("Kurzfassung 12 bis 17 Minuten", Math.min(...kurz) >= 12 && Math.max(...kurz) <= 17, kurz.join(" "));
+    const yz = Object.keys(AB).map(a => [10, 20, 30].map(m => Y(a, m).min - m));
+    ok("Yoga trifft 10, 20 und 30 Minuten", yz.every(z => z.every(x => Math.abs(x) <= 1)), JSON.stringify(yz));
+    eq("fitDauer zählt Einrichten, Halten und Seitenwechsel", D([G("fitHalten")("ausfall", 30)]), 8 + 60 + 5);
+
+    /* (4) RÜCKSICHT UND GERÄTE — für jede Kombination eine volle Einheit. */
+    const mangel = [];
+    for (let m = 0; m < 16; m++) { DBx.fitPlan.achten = {}; KO.forEach((k, i) => { if (m >> i & 1) DBx.fitPlan.achten[k] = true; });
+      const weh = KO.filter((k, i) => m >> i & 1);
+      [GER, []].forEach(g => { DBx.gear = g;
+        [0, 5, 9, 13].forEach(w => ["A", "B"].forEach(e => { const d = tag("2027-01-04"); d.setDate(d.getDate() + 7 * w); const it = E(e, false, d).items, x = it.map(i => i.id);
+          if (it.filter(i => !i.warm).length < 3) mangel.push("wenig " + weh + e + w);
+          if (new Set(x).size !== x.length) mangel.push("doppelt " + weh + e + w);
+          if (x.some(i => U[i].b.some(b => weh.indexOf(b) >= 0))) mangel.push("belastet " + weh + x);
+          if (!g.length && x.some(i => U[i].g.length)) mangel.push("Gerät fehlt " + x); }));
+        Object.keys(AB).forEach(a => { const y = Y(a, 20); if (y.items.length < 4) mangel.push("Yoga " + a + weh); if (y.items.some(i => U[i.id].b.some(b => weh.indexOf(b) >= 0))) mangel.push("Yoga belastet " + a + weh); }); }); }
+    eq("jede Rücksicht, mit und ohne Geräte: volle Einheit ohne belastete Stelle", mangel.slice(0, 3).join(" / "), "");
+    leer();
+    DBx.fitnessSessions = [{ id: "1", type: "Kraft", date: "2027-01-04", weh: ["goblet"], exercises: [] }];
+    ok("„Tut weh“ tauscht zwei Wochen lang", ERS("goblet", tag("2027-01-11")) === "huefthebe" && ERS("goblet", tag("2027-01-25")) === "goblet");
+
+    /* (5) STEIGERUNG. */
+    const letzt = (satz, rpe, ziel, extra) => { DBx.fitnessSessions = [{ id: "1", type: "Kraft", date: "2027-01-04", einheit: "A", exercises: [Object.assign({ uid: "goblet", name: "x", sets: satz.length, reps: satz[0], weight: 20, rpe, ziel: ziel || [10, 12], satz: satz.map(w => ({ w, kg: 20 })) }, extra)] }]; };
+    DBx.fitnessSessions = []; ok("ohne Vorgeschichte kein erfundenes Gewicht", V("goblet", [10, 12]).kg === null);
+    letzt([12, 12, 12], 8.5); let v = V("goblet", [10, 12]); eq("alle Sätze oben: mehr Gewicht, unten anfangen", v.kg + "/" + v.wdh, "22.5/10");
+    letzt([12, 12, 12], 10); v = V("goblet", [10, 12]); eq("oben, aber ohne Reserve: noch nicht steigern", v.kg + "/" + v.wdh, "20/12");
+    letzt([12, 11, 10], 8.5); v = V("goblet", [10, 12]); eq("der SCHWÄCHSTE Satz zählt", v.kg + "/" + v.wdh, "20/11");
+    letzt([10, 8, 7], 10); v = V("goblet", [10, 12]); eq("unter der Grenze: zurück", v.kg + "/" + v.wdh, "17.5/10");
+    letzt([12, 12, 12], 8.5); v = V("goblet", [6, 8]); ok("neue Phase: schwerer, höchstens ein Viertel mehr", v.kg > 20 && v.kg <= 25 && v.wdh === 6, v.kg);
+    v = V("goblet", [10, 12], true); ok("leichte Woche: weniger", v.kg < 20 && v.wdh === 10, v.kg);
+    DBx.fitnessSessions.push({ id: "2", type: "Kraft", date: "2027-01-08", weh: ["goblet"], exercises: [] });
+    ok("nach Schmerzpause leichter zurück", V("goblet", [10, 12]).kg <= 17.5, V("goblet", [10, 12]).kg);
+
+    /* (6) DIE EINHEIT DES TAGES. */
+    leer();
+    eq("Montag: Kraft A", H(tag("2027-01-04")).titel, "Kraft A");
+    DBx.fitnessSessions = [{ id: "1", type: "Kraft", einheit: "A", date: "2027-01-04", exercises: [] }];
+    eq("nach dem Training: erledigt", H(tag("2027-01-04")).art, "fertig");
+    eq("Dienstag: Ruhetag", H(tag("2027-01-05")).art, "ruhe");
+    ok("und der nächste Termin steht da", /Morgen: Yoga/.test(H(tag("2027-01-05")).naechste));
+    eq("Mittwoch: Yoga Hüfte", H(tag("2027-01-06")).ablauf, "huefte");
+    ok("Donnerstag: verpasstes Yoga wird nachgeholt", H(tag("2027-01-07")).art === "yoga" && /nach/.test(H(tag("2027-01-07")).grund));
+    eq("Freitag: Kraft B", H(tag("2027-01-08")).titel, "Kraft B");
+    DBx.fitnessSessions.push({ id: "2", type: "Kraft", einheit: "B", date: "2027-01-10", exercises: [] });
+    ok("nie Kraft an zwei Tagen nacheinander", H(tag("2027-01-11")).art !== "kraft");
+    leer(); DBx.fitPlan.start = "2027-01-06"; eq("Tage vor dem Start gelten nicht als versäumt", H(tag("2027-01-07")).art, "yoga");
+    leer(); DBx.tournaments = [{ name: "T", date: "2027-01-05" }];
+    ok("geplantes Turnier morgen: Kraft pausiert", H(tag("2027-01-04")).art === "yoga" && /Turnier morgen/.test(H(tag("2027-01-04")).grund));
+    leer(); DBx.rounds = [{ id: "r", date: "2027-01-04" }]; eq("nach der Runde: Ablauf zum Lösen", H(tag("2027-01-04")).ablauf, "runde");
+    eq("Abläufe wechseln sich ab", (DBx.fitnessSessions = [{ id: "1", type: "Yoga", ablauf: "huefte", date: "2027-01-03" }], G("fitNaechsterAblauf")()), "bws");
+    eq("Name einer Einheit", G("fitName")({ type: "Yoga", source: "Down Dog" }), "Yoga · Down Dog");
+    ok("Karte zeigt Start und beide Längen", /ftStart/.test(G("fitKarte")(E("A"))) && /15 Minuten/.test(G("fitKarte")(E("A"))));
+    ok("Startkarte fragt nach Rücksicht und Tagen", /Worauf Rücksicht nehmen/.test(G("fitStartHtml")()) && /data-tag="kraft:0"/.test(G("fitStartHtml")()));
+    const tt = { kraft: [0, 4], yoga: [2] }; G("fitTagUm")(tt, "kraft", 2); eq("ein Tag trägt nur EINE Einheit", JSON.stringify(tt), '{"kraft":[0,2,4],"yoga":[]}');
+
+    /* (7) GEFÜHRTES TRAINING von Anfang bis Ende. */
+    leer(); const F = () => G("fxStand")(), ein = E("A", false, tag("2027-01-04"));
+    G("fxStart")(ein);
+    eq("beginnt mit Einrichten", F().modus, "vor");
+    G("fxAb")(); eq("dann Halten", F().modus, "halten");
+    G("fxHalt")(); ok("anhalten friert die Restzeit ein", F().halt > 0 && !F().bis); G("fxHalt")(); ok("und läuft weiter", F().bis > Date.now());
+    for (let n = 0; n < 20 && F().modus !== "bereit"; n++) G("fxAb")();
+    eq("erste Kraftübung", F().items[F().i].id, "goblet");
+    G("fxStell")("kg", 1); G("fxStell")("kg", 1); G("fxStell")("wdh", 1);
+    G("fxSatz")(); eq("nach dem Satz: Pause", F().modus, "pause"); G("fxAb")(); G("fxSatz")(); G("fxAb")(); G("fxSatz")();
+    eq("nach dem letzten Satz: Rückfrage", F().modus, "frage"); G("fxFrage")(8.5);
+    eq("weiter mit der nächsten Übung", F().items[F().i].id, "rudern");
+    G("fxAb")(); G("fxWeh")(); eq("„Tut weh“ überspringt", F().items[F().i].id, "huefthebe");
+    F().aktiv = 1500000; const d1 = G("fxDatensatz")(F());
+    eq("Datensatz: Sätze, Wiederholungen, Gewicht", [d1.exercises[0].sets, d1.exercises[0].reps, d1.exercises[0].weight].join("/"), "3/11/5");
+    ok("Datensatz: Einheit, Dauer, Schmerz", d1.einheit === "A" && d1.duration === 25 && d1.weh[0] === "rudern");
+    ok("noch nichts in der Datenbank", DBx.fitnessSessions.length === 0);
+    for (let n = 0; n < 300 && F().modus !== "fertig"; n++) { const m = F().modus; if (m === "frage") G("fxFrage")(7); else if (m === "bereit" && !F().items[F().i].zeit) G("fxSatz")(); else if (m === "bereit") { F().modus = "halten"; } else G("fxAb")(); }
+    eq("am Ende genau EIN Datensatz", DBx.fitnessSessions.length, 1);
+    eq("und der nächste Kraft-Tag ist B", G("fitNaechsteKraft")(), "B");
+    G("fxStart")(ein); const vor = Date.now(); G("fxModus")("pause", 60);
+    ok("Zeiten sind Zeitpunkte, keine Zähler", F().modus === "pause" && F().bis >= vor + 60000 && F().bis < vor + 61000);
+    F().bis = Date.now() - 1; G("fxTick")(); ok("abgelaufene Pause geht weiter, auch nach gedrosseltem Takt", F().modus !== "pause");
+    DBx.fitPlan.ton = "aus"; G("fxSag")("x"); G("fxTon")(440, 0.1); eq("stumm bleibt stumm", G("fxTonart")(), "aus");
+    { const b = { dataset: { acht: "knie" } }, vorher = !!(DBx.fitPlan.achten || {}).knie; let neu = 0; G("fitAchtenBind")({ querySelectorAll: () => [b] }, () => neu++); b.onclick();
+      ok("Rücksicht lässt sich antippen", !!DBx.fitPlan.achten.knie !== vorher && neu === 1); }
+    eq("Uhr", G("fxUhr")(9) + " " + G("fxUhr")(75), "9 1:15");
+
+    /* (8) SCHNELLEINTRAG, TESTS UND DIE DREI ALTFEHLER. */
+    leer(); DBx.fitnessSessions = [{ id: "1", type: "Yoga", source: "Down Dog", style: "Yin", duration: 25, date: "2026-08-26" }];
+    const dog = G("fitSchnell")("dog"); eq("Down Dog übernimmt Dauer und Stil vom letzten Mal", dog.duration + dog.style, "25Yin");
+    eq("Summe ohne Höchstwert ist nicht mehr 0", G("computeTotal")("mobRotation", { inputs: [{ key: "l" }, { key: "r" }] }, { l: 40, r: 45 }), 85);
+    eq("mit Höchstwert unverändert", G("computeTotal")("x", { inputs: [{ key: "a", max: 9 }, { key: "b" }] }, { a: 4, b: 30 }), 4);
+    DBx.lmSessions = [{ id: "a", date: "2026-07-28", shots: [90, 93, 95].map(s => ({ club: "Driver", clubSpeed: s })) }, { id: "b", date: "2026-08-01", shots: [{ club: "Driver", clubSpeed: 99 }] }];
+    eq("Driver-Tempo: Mitte der Sitzung, erst ab drei Schlägen", JSON.stringify(G("fitDriverTempo")().map(x => x.v)), "[93]");
+    eq("vier Tests", G("fitTestReihen")().length, 4);
+    const M = (a, b) => G("mergeDB")({ rounds: [], testDefs: [], version: 1, fitPlan: a }, { rounds: [], testDefs: [], version: 1, fitPlan: b }).fitPlan;
+    const alt = { updated: "2027-01-01", tage: { 0: { art: "Kraft" }, 1: { art: "Yoga" } } }, neu = { updated: "2027-01-02", tage: { 0: { art: "Kraft" } } };
+    ok("gelöschter Trainingstag bleibt gelöscht — in beiden Richtungen", !M(neu, alt).tage[1] && !M(alt, neu).tage[1]);
+  } finally {
+    const z = JSON.parse(sicher); DBx.gear = z.g; DBx.fitPlan = z.p; DBx.fitnessSessions = z.s; DBx.rounds = z.r; DBx.tournaments = z.t; DBx.competitions = z.c; DBx.tests = z.x; DBx.lmSessions = z.l;
   }
 }
 

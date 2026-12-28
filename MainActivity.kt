@@ -391,7 +391,8 @@ import kotlin.math.sqrt
  *  ------------------------------------------------------------------------
  *  CHANGELOG (neueste zuerst — bei JEDER Änderung ergänzen: Datum · was · wo)
  *  ------------------------------------------------------------------------
- *  2026-12-28 (60) · KEINE AENDERUNG AN DER UHR — Vermerk zu PWA v6.28.1 bis v6.32.0.
+ *  2026-12-28 (60) · KEINE AENDERUNG AN DER UHR — Vermerk zu PWA v6.28.1 bis v6.33.0.
+ *     v6.33.0: Fitness-Trainer mit gefuehrtem Training, nur am Handy.
  *     v6.32.0: Caddy bewertet Baeume, hohes Rough und „sicher" neu (Handy).
  *     v6.31.0: Pruefprogramm fuer den Caddy am Rechner, Baumregel berichtigt.
  *     v6.30.0: Spielweisen sicher/normal/offensiv unterscheiden sich im Caddy

@@ -1438,6 +1438,78 @@
      Textfeld die Dateien ueberhaupt annimmt (v3.24). */
   .we-drop{outline:2px dashed var(--gold);outline-offset:-3px;background:var(--surface2)}
   /* ---------- WOCHENPLAN (v3.28) ---------- */
+  /* ---------- Fitness-Trainer (v6.33) ---------- */
+  .fig{display:block;width:100%;height:auto}
+  .fig path,.fig circle,.fig rect{vector-effect:none}
+  .fg-b{stroke:var(--line);stroke-width:2;fill:none;stroke-linecap:round}
+  .fg-r{stroke:var(--pine);stroke-width:10;fill:none;stroke-linecap:round}
+  .fg-n{stroke:var(--pine);stroke-width:6.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .fg-f{stroke:var(--pine);stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.42}
+  .fg-k{fill:var(--pine)}
+  .fg-g{stroke:var(--gold);stroke-width:3;fill:none;stroke-linecap:round}
+  .fg-gf{fill:var(--gold)} .fg-loch{fill:var(--surface)}
+  .fg-band{stroke:var(--gold);stroke-width:2.6;fill:none;stroke-linecap:round}
+  .fg-w{fill:var(--line)}
+  .ft-woche{display:flex;justify-content:space-between;gap:10px;margin:14px 2px 10px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+  .ft-held h2{margin:0 0 4px;font-size:26px;letter-spacing:-.02em}
+  .ft-held p{margin:0 0 10px;line-height:1.45}
+  .ft-held .ft-zahl{color:var(--ink-soft);margin-bottom:6px}
+  .ft-gr{font-size:30px;line-height:1;margin-bottom:8px;color:var(--pine)}
+  .ft-frage{font-weight:600;margin:16px 0 8px !important}
+  .ft-reihe{display:flex;gap:8px;overflow-x:auto;margin:4px -18px 14px;padding:0 18px 4px;scrollbar-width:none}
+  .ft-reihe::-webkit-scrollbar{display:none}
+  .ft-reihe button{flex:0 0 104px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:6px 6px 8px;font:inherit;font-size:12.5px;line-height:1.25;color:var(--ink);text-align:center;hyphens:auto;overflow-wrap:anywhere}
+  .ft-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .ft-chips button{min-height:42px;padding:8px 14px;border-radius:21px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-size:14.5px;font-weight:600;color:var(--ink-soft)}
+  .ft-held .ft-chips:not(.ft-links) button{flex:1}
+  .ft-chips button.on{background:var(--pine-soft);border-color:var(--pine);color:var(--pine-deep)}
+  .ft-lauf{display:flex;align-items:center;justify-content:space-between;gap:12px;border-color:var(--gold);margin:14px 0}
+  .ft-tage{display:grid;grid-template-columns:52px repeat(7,1fr);gap:5px;align-items:center;margin-bottom:8px;font-size:14px;font-weight:600}
+  .ft-tage button{min-height:42px;padding:0;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-size:14px;color:var(--ink-soft)}
+  .ft-tage button.on{background:var(--pine);border-color:var(--pine);color:#fff}
+  .ft-gross{max-width:300px;margin:0 auto 8px}
+  .ft-ul{padding-left:20px;line-height:1.5}
+  .ft-mini{flex:0 0 54px;width:54px;margin-right:10px}
+  .ft-mehr{margin-top:14px} .ft-mehr summary{font-weight:600;min-height:28px;cursor:pointer}
+  .ft-ph{padding:10px 0;border-bottom:1px solid var(--line-soft)} .ft-ph>span{display:block;margin:2px 0 8px}
+  .ft-ph>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .ft-ph i{font-style:normal;text-align:center;font-size:13px;font-weight:600;padding:5px 0;border-radius:8px;background:var(--surface2);color:var(--ink-faint);border:1.5px solid transparent}
+  .ft-ph i.leicht{border-style:dashed;border-color:var(--line)}
+  .ft-ph i.war{background:var(--pine-soft);color:var(--pine-deep)} .ft-ph i.nun{background:var(--pine);color:#fff;border-color:var(--pine)}
+  .ft-saeulen{display:flex;gap:6px;height:96px;border-bottom:1px solid var(--line)}
+  .ft-saeulen>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+  .ft-saeulen i{display:block;border-radius:3px 3px 0 0} .ft-saeulen .k{background:var(--pine)} .ft-saeulen .y{background:var(--gold)}
+  .ft-achse{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-faint);margin:5px 0 8px}
+  .ft-gitter{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ft-gitter button{padding:8px 8px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);text-align:center}
+  .btn.fx-gross{min-height:56px;font-size:18px}
+  .fx{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .fx.open{display:flex}
+  .fx-top{display:flex;align-items:center;gap:12px;padding:8px 10px}
+  .fx-top button{width:44px;height:44px;border:0;border-radius:22px;background:var(--surface);font-size:18px;color:var(--ink)}
+  .fx-seg{flex:1;display:flex;gap:3px} .fx-seg i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+  .fx-seg .on{background:var(--pine)} .fx-seg .nun{background:var(--gold)}
+  .fx-mitte{flex:1;min-height:0;overflow-y:auto;padding:0 20px;display:flex;flex-direction:column}
+  .fx-bild{width:min(100%,46vh);margin:0 auto;flex:0 0 auto}
+  .fx-kopf{color:var(--ink-soft);font-size:15px;font-weight:600;margin-top:4px}
+  .fx-mitte h2{font-size:27px;line-height:1.15;margin:2px 0 8px;letter-spacing:-.02em}
+  .fx-mitte ul{margin:0;padding-left:20px;font-size:16.5px;line-height:1.45} .fx-tipp{margin:0 0 8px;color:var(--gold-ink);font-weight:600;line-height:1.35}
+  .fx-unten{padding:12px 20px 6px}
+  .fx-zwei,.fx-drei{display:grid;grid-template-columns:1fr 1fr;gap:10px} .fx-drei{grid-template-columns:repeat(3,1fr)}
+  .fx-unten .btn{margin:0;min-height:54px}
+  .fx-uhr{display:flex;align-items:baseline;justify-content:center;gap:12px;color:var(--ink-soft)} .fx-uhr b{font-family:var(--mono);font-size:64px;line-height:1;font-weight:600;color:var(--ink)}
+  .fx-uhr.an b{color:var(--pine)} .fx-uhr span{font-size:17px;font-weight:600}
+  .fx-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0 14px} .fx-bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .25s linear}
+  .fx-sts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-bottom:12px}
+  .fx-st{text-align:center;font-size:13px;color:var(--ink-soft);font-weight:600} .fx-st>div{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:4px}
+  .fx-st button{width:46px;height:52px;border:0;background:none;font-size:24px;color:var(--pine)} .fx-st b,.fx-st label{font-size:19px;color:var(--ink);font-weight:600;white-space:nowrap}
+  .fx-st input{width:44px;border:0;background:none;font:inherit;text-align:right;color:inherit;padding:10px 0}
+  .fx-fuss{display:grid;grid-template-columns:repeat(3,1fr)} .fx-fuss button{min-height:48px;border:0;background:none;font:inherit;font-size:14.5px;color:var(--ink-soft)}
+  .fx-frage{text-align:center;font-weight:600;font-size:17px;margin:12px 0}
+  .fx-fuenf{display:flex;gap:8px;margin-bottom:6px} .fx-fuenf button{flex:1;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-size:18px;font-weight:600;color:var(--ink)} .fx-fuenf .on{background:var(--pine);color:#fff;border-color:var(--pine)}
+  .fx-ende{padding-top:24px} .fx-haken{font-size:44px;color:var(--pine);line-height:1;margin-bottom:8px} .fx-ende p{color:var(--ink-soft);line-height:1.45;margin:0 0 14px}
+  .fx-modal{position:absolute;inset:0;background:rgba(15,25,20,.5);display:grid;place-items:center;padding:20px} .fx-modal .card{width:100%;max-width:360px} .fx-modal .btn{margin-top:10px}
+  @media (max-height:700px){ .fx-bild{width:min(100%,34vh)} .fx-uhr b{font-size:48px} .fx-mitte h2{font-size:23px} }
   .fp-row{display:grid;grid-template-columns:52px 104px 62px 1fr;gap:6px;align-items:center;
     padding:5px 0;border-bottom:1px solid var(--line-soft)}
   .fp-row:last-child{border-bottom:none}
@@ -3533,8 +3605,9 @@ was insgesamt ansteht.
   `gearHat(begriffe)` prüft den Bestand über Teilzeichenketten. `GOLF_PROG` = drei Einheiten
   (Rotation & Rumpf · Beweglichkeit · Schnellkraft); `progVerfuegbar` blendet Übungen ohne Gerät aus,
   `progInPlan` trägt eine Einheit auf den ersten FREIEN Wochentag ein.
-+ **Fitness (v3.28):** eigener Reiter (`{g:"fitness"}` mit `fitness` + `fitplan`), Turnier unter
-  „Mehr". `DB.fitPlan={tage,erinnern,zeit}` als WOCHENplan; `fitplanIdx` zählt ab Montag,
++ **Fitness (v3.28, umgebaut v6.33 — siehe „Fitness-Trainer"):** eigener Reiter (`{g:"fitness"}` mit
+  `fitness` Heute, `fitplan` Plan, `fitfort` Fortschritt; `programm` und `gear` ohne Reiter über den Plan),
+  Turnier unter „Mehr". `DB.fitPlan={tage,erinnern,zeit,start,achten,yogaMin,ton,updated}` als WOCHENplan; `fitplanIdx` zählt ab Montag,
   `fitplanWocheGeschafft` vergleicht die Art statt des Tages. `fitErinnerungTick` (Minutentakt,
   einmal je Tag, nicht an Erledigtes), `fitplanIcs()` erzeugt eine Wochenserie mit Voralarm.
 + **Bilder: drei Wege (v3.25):** `wikiAddImageFiles(fs)` ist die gemeinsame Verarbeitung für
@@ -5471,6 +5544,45 @@ Koennen, und ein Mobilitaetsdefizit gehoert nicht neben Putten und Bunker in die
 Alle acht Tafeln wurden gegen LEERE Datenlage geprueft — jede muss einen erklaerenden Hinweis
 liefern statt abzustuerzen oder eine Aussage aus drei Werten zu erfinden.
 
+### Fitness-Trainer (v6.33)
+
+Drei Reiter: **Heute** (`renderFitness`) nennt EINE Einheit, **Plan** (`renderFitplan`) zeigt die zwölf Wochen,
+**Fortschritt** (`renderFitfort`) Tests, Kraftverlauf und alle Einheiten. Übungen (`renderProgramm`) und Geräte
+(`renderGear`) sind über den Plan erreichbar (`neben` in `GROUPS`).
+
+**Der Bestand ist `FIT_UEB`** — jede Übung genau einmal. Felder: `n` Name, `k` Art (kraft/schnell/yoga/test),
+`t:"sek"` Halteübung, `g` Geräte, `o` Ersatz ohne Gerät, `b` belastete Stellen, `e` Ersatz bei Beschwerden,
+`s:1` je Seite, `l` Laststufe in kg oder `"band"`, `p` gezeichnetes Gerät, `f` Haltungen, `c` Hinweise, `w` Warum.
+**Neue Übung:** Eintrag ergänzen, `e` bzw. `o` setzen (der Prüfstand verlangt für jede Beschwerde und jeden
+Gerätestand eine volle Einheit), Zeichnung ansehen. Keine fremden Bilder oder Anleitungstexte übernehmen.
+
+| Funktion | Aufgabe |
+|---|---|
+| `fitFigur(id,still)` | Zeichnung als SVG. `_figLesen` liest die Kurzschrift, `_figKnick` rechnet Knie und Ellenbogen, `_figHaltung` ergänzt Kopf und Gelenke. Bewegt sich nicht bei „Bewegung reduzieren" |
+| `fitIso`, `fitTag`, `fitMontag`, `fitGruppe` | Ortsdatum, Datum aus ISO, Wochenbeginn, Kraft oder Yoga |
+| `fitWoche(d)` | Planwoche, Phase, leichte Woche (4, 8, 12). Start ab Donnerstag: Woche 1 ist die folgende. Ab Woche 13 „Saison" |
+| `fitEinheit(e,kurz,d)` | Kraft A oder B nach Phase (`FIT_EINHEIT`), mit Aufwärmen; `kurz` = 15-Minuten-Fassung |
+| `yogaAblauf(id,min,d)` | Ablauf aus `FIT_ABLAUF` auf 10, 20 oder 30 Minuten verteilt; `fitHalten` baut eine Haltung |
+| `fitDauer(items)` | Dauer in Sekunden mit denselben Zeiten wie der Player (`FX_VOR`, `FX_WECHSEL`) |
+| `fitAchten`, `fitSchmerz`, `fitErsatz` | Rücksicht, „Tut weh" der letzten 14 Tage, daraus die passende Übung |
+| `fitKraftListe`, `fitLetzte`, `fitVorschlag` | letzte Leistung je Übung und der Vorschlag für heute |
+| `fitNaechsteKraft`, `fitNaechsterAblauf` | A und B im Wechsel; Hüfte, Brustwirbelsäule, Schulter reihum |
+| `fitWochenstand`, `fitHeute`, `fitNaechste`, `fitName` | Stand der Woche, Einheit des Tages, nächster Termin, Bezeichnung |
+| `fitPlanStart`, `fitPlanSichern` | Plan anlegen; JEDE Änderung am Plan läuft über `fitPlanSichern` (Stempel) |
+| `fxStart`, `fxWeiter`, `fxOeffne`, `fxZu`, `fxAbbruch`, `fxVerwerfen` | Training öffnen, fortsetzen, schließen |
+| `fxModus`, `fxBeginne`, `fxAb`, `fxSatz`, `fxFrage`, `fxNaechste`, `fxZurueck`, `fxWeh`, `fxHalt`, `fxSchluss` | Zustandswechsel |
+| `fxTick`, `fxUhr`, `fxTon`, `fxTonart`, `fxSag` | Takt 250 ms, Anzeige, Ton, Einstellung, Ansage auf Deutsch |
+| `fxStell`, `fxStepper`, `fxAktion`, `fxDraw`, `fxBind`, `fxFertigHtml` | Bedienung und Bild |
+| `fxMerken`, `fxGemerkt`, `fxStand`, `fxIt` | Zwischenstand in `localStorage` (`fitLauf`, 12 Stunden gültig) |
+| `fxDatensatz`, `fxSpeichern` | EIN Datensatz im Format der Handeingabe, dazu `uid`, `satz`, `ziel`, `einheit`, `ablauf`, `weh` |
+| `fitGewaehlt`, `fitReihe`, `fitKarte`, `fitStartHtml`, `fitStartBind`, `fitAchtenHtml`, `fitAchtenBind`, `fitTageHtml`, `fitTagUm`, `openFitUebung`, `fitBibliothekHtml` | Bausteine der Ansichten |
+| `fitSchnell` | Down Dog oder Kurs mit einem Tipp, Dauer wie beim letzten Mal |
+| `fitTestReihen`, `fitDriverTempo`, `fitTestFaellig`, `fitTestHtml`, `fitWochenHtml`, `kraftVerlaufHtml` | Testtag (`FIT_TESTS`), Einheiten je Woche, Kraftverlauf |
+
+**Der Plan wird gerechnet, nicht gespeichert.** In den Daten steht nur `fitPlan.start`; verpasste Wochen
+verschieben nichts. Beim Abgleich gilt der jüngere Plan als GANZES (`mergeDB`), sonst käme ein gelöschter
+Trainingstag zurück. **Grenze:** Bei geschlossener App erinnert nur der Kalender.
+
 ### Aufwaermen: zwei getrennte Ablaeufe (v2.25)
 Auf der Heute-Seite stehen beide Knoepfe GANZ OBEN, vor dem Spielmodus — Aufwaermen ist das
 Erste, was auf dem Platz passiert.
@@ -5577,7 +5689,7 @@ der Bestwert das Minimum.
 **Vorbereitung nachhalten (v2.38).** `prepLog(art)` vermerkt AUTOMATISCH (kein Erledigt-Knopf —
 den vergisst man auf Loch 1): ab der HAELFTE der abgehakten Uebungen im Stretch-Blatt, beim
 Aufwaermen beim Festlegen des Ablaufs. `prepHeute(art)` setzt das ✓ auf den Knoepfen,
-`prepQuote(n)`/`prepQuoteHtml()` zeigen die Quote im Fitness-Reiter.
+`prepQuote(n)`/`prepQuoteHtml()` zeigen die Quote unter Fitness → Fortschritt.
 Gezaehlt werden nur RUNDENTAGE; Post-Round zaehlt auch am FOLGETAG (spaete Runde, Dehnen zu
 Hause). KEIN Serienzaehler (bricht beim ersten verpassten Tag zusammen) und KEIN Score-Vergleich
 (bei 2–3 Runden im Monat statistisch wertlos).
@@ -7053,6 +7165,20 @@ Minutenwächter (beim Laden installiert, von keinem `closeSheet` erreichbar).
 > **Beim Archivieren gilt:** nach Fassungsnummer sortieren, nie nach Reihenfolge im Text —
 > beim Sortieren fiel auf, dass ein Eintrag (v2.94) ueber neueren stand.
 
+- **v6.33.0 · 2026-12-28** — **Fitness ist jetzt ein Trainer, kein Tagebuch.**
+  Gemeldet: „mit dem Fitness Training und dem Yoga Bereich nicht zufrieden". Nachgesehen: acht Yoga-Einheiten,
+  keine Krafteinheit, leerer Plan. Die Übungen standen als Text auf einer Seite, erfasst wurde auf einer anderen.
+  **1 · Heute** nennt eine fertige Einheit mit Startknopf, auf Wunsch als 15-Minuten-Fassung.
+  **2 · Geführtes Training** (`fxStart`): Zeichnung, Satzzähler, Pausentimer, letztes Gewicht, Ansage; gespeichert
+  wird automatisch, unterbrochene Einheiten lassen sich fortsetzen. **3 · Vier Golf-Yoga-Abläufe** in 10, 20 oder
+  30 Minuten; Down Dog und Kurs mit einem Tipp. **4 · 12-Wochen-Plan** mit leichteren Wochen, Steigerungsvorschlag,
+  Turnierpause und „Worauf Rücksicht nehmen?". **5 · Vier Tests** alle sechs Wochen; die Kurve der Yoga-Minuten
+  ist entfallen. Neu sind die Tests Strecksprung, Medizinballwurf und Driver-Tempo von Hand.
+  **Drei Altfehler dabei gefunden:** Tests ohne Höchstwert (alle fünf Beweglichkeitstests) hatten als Summe
+  IMMER 0 (`computeTotal`). Der Turnierschutz las nur gespielte Ergebnisse, nie geplante Turniere
+  (`turnierNaehe`). Ein gelöschter Trainingstag kam beim Abgleich zurück (`mergeDB`).
+  Die Uhr ist nicht berührt.
+
 - **v6.32.0 · 2026-12-28** — **Bäume richtig bewertet, hohes Rough, „sicher" neu — alles gemessen.**
   Lars hat die 18 strittigen Abschläge aus dem Bericht zu v6.31 bestätigt: Die Alternative war jedes Mal
   richtig. Sie liegen als `caddy-muster.json` im Repo. v6.31 traf davon 1, diese Fassung 13.
@@ -8122,24 +8248,6 @@ Minutenwächter (beim Laden installiert, von keinem `closeSheet` erreichbar).
     warm** — der Aufbau von acht Platzrastern, ganz oben und immer sichtbar. **Wer die Kosten nicht
     misst, verlegt sie nur.**
 
-- **v5.90.0 · 2026-09-03** — **Nein, die Grafik war nicht korrekt — die Kurve war nie da.** Gemeldet
-  mit Bildschirmfoto: Im Strokes-Gained-Verlauf lagen **alle Punkte auf einer senkrechten Linie am
-  linken Rand**.
-  **Nachgemessen:** `lineChart` las `p.i`, `sgVerlaufHtml` schrieb `p.x`. **`x(undefined)` ergibt
-  `NaN`**, und ein `<circle cx="NaN">` zeichnet der Browser an den Ursprung. Die Kurve war nie da —
-  sie sah nur so aus, als wären alle Werte gleich.
-  **Zwei Namen für dieselbe Sache sind ein Fehler, der auf Anzeige wartet.** Die Y-Werte stimmten, die
-  Beschriftung stimmte, die Zahlen darunter („Kurzes Spiel +2,42") stimmten — **nur die Punkte lagen
-  falsch.** Deshalb sah alles plausibel aus.
-  **Mein erster Anlauf war nur anders falsch:** Ich ließ `p.x` als Position zu — aber dort steht die
-  **Rundennummer** (3 bis 22), nicht ein Index. Ergebnis: Punkte bis Position 631 bei 560 Breite, also
-  rechts *draußen* statt links aufeinander. Jetzt zählt die Reihenfolge, wenn kein Index da ist: **Wer
-  eine Position nicht kennt, soll sie zählen, nicht raten.** Eine fremde Zahl als Position zu deuten,
-  weil sie zufällig numerisch ist, wäre derselbe Fehler noch einmal.
-  **Warum der Prüfstand es nicht hatte:** Er prüfte, **dass** ein Diagramm entsteht, nicht **wo** die
-  Punkte liegen. Neue Sperrklinke: Kein Punkt darf auf `NaN` landen **und** keiner außerhalb der
-  Zeichenfläche — in allen drei Datenformen geprüft.
-
 </script>
 <header>
   <div class="h-top">
@@ -8183,6 +8291,7 @@ Minutenwächter (beim Laden installiert, von keinem `closeSheet` erreichbar).
   <!-- FITNESS -->
   <section class="view" id="v-fitness"></section>
   <section class="view" id="v-fitplan"></section>
+  <section class="view" id="v-fitfort"></section>
   <section class="view" id="v-programm"></section>
   <section class="view" id="v-gear"></section>
   <!-- PLANUNG -->
@@ -11338,6 +11447,48 @@ const SEED = {
    {
     "key": "cm",
     "label": "Reichweite"
+   }
+  ],
+  "higherIsBetter": true
+ },
+ {
+  "key": "fitSprung",
+  "label": "Strecksprung",
+  "category": "Fitness",
+  "unit": "cm",
+  "description": "🦘 STRECKSPRUNG · Kraft aus dem Boden\n\nWOFÜR: Wie viel Schwung du in kurzer Zeit in den Boden bringst, hängt in Studien am stärksten mit dem Schlägerkopftempo zusammen.\n\nAUFBAU: Seitlich an eine Wand stellen, Kreide oder Klebezettel in die Hand. Mit gestrecktem Arm im Stand die Reichhöhe markieren.\n\nABLAUF: Aufwärmen, dann drei Sprünge aus dem Stand mit Armschwung, dazwischen je eine Minute Pause. Am höchsten Punkt markieren.\n\nZÄHLUNG: Abstand zwischen Reichhöhe und bester Sprungmarke in Zentimetern.\n\nFEHLERQUELLE: Mit Anlauf springen oder die Reichhöhe mit hängender Schulter messen.\n\nZÄHLWEISE: Zentimeter, der beste von drei Sprüngen.",
+  "inputs": [
+   {
+    "key": "cm",
+    "label": "Bester von drei"
+   }
+  ],
+  "higherIsBetter": true
+ },
+ {
+  "key": "fitWurf",
+  "label": "Medizinballwurf im Sitzen",
+  "category": "Fitness",
+  "unit": "m",
+  "description": "🏐 MEDIZINBALLWURF IM SITZEN · Schnelle Kraft im Oberkörper\n\nWOFÜR: Misst die explosive Kraft von Brust, Schultern und Armen ohne Hilfe der Beine.\n\nAUFBAU: Auf den Boden setzen, Rücken an die Wand, Beine gestreckt. Maßband ab der Wand auslegen.\n\nABLAUF: Ball vor der Brust mit beiden Händen kräftig nach vorn stoßen, der Rücken bleibt an der Wand. Drei Würfe, dazwischen je eine Minute Pause.\n\nZÄHLUNG: Weite vom Rand der Wand bis zum ersten Aufkommen in Metern.\n\nFEHLERQUELLE: Einen anderen Ball nehmen. Das Gewicht muss bei jedem Test dasselbe sein.\n\nZÄHLWEISE: Meter, der beste von drei Würfen.",
+  "inputs": [
+   {
+    "key": "m",
+    "label": "Bester von drei"
+   }
+  ],
+  "higherIsBetter": true
+ },
+ {
+  "key": "fitDriver",
+  "label": "Driver-Tempo von Hand",
+  "category": "Fitness",
+  "unit": "mph",
+  "description": "🏌️ DRIVER-TEMPO · Das Ergebnis, um das es geht\n\nWOFÜR: Zeigt, ob Kraft und Schnellkraft im Schwung ankommen.\n\nAUFBAU: Launch Monitor oder Radar, immer derselbe Driver.\n\nABLAUF: Gut aufwärmen, dann fünf Schwünge mit vollem, aber kontrolliertem Tempo.\n\nZÄHLUNG: Der mittlere der fünf Werte in mph. Sitzungen aus dem Launch-Monitor-Import zählen automatisch, dieser Test ist nur für Messungen ohne Import.\n\nFEHLERQUELLE: Den schnellsten Einzelwert nehmen. Ein Ausreißer ist kein Fortschritt.\n\nZÄHLWEISE: mph, mittlerer Wert aus fünf Schwüngen.",
+  "inputs": [
+   {
+    "key": "mph",
+    "label": "Mittlerer Wert aus fünf"
    }
   ],
   "higherIsBetter": true
@@ -19645,7 +19796,11 @@ function computeTotal(defKey, def, inputs){
   const v=k=>{const x=inputs[k];return typeof x==="number"?x:null;};
   const nums=def.inputs.map(i=>v(i.key)).filter(x=>x!=null);
   const scored=def.inputs.filter(i=>typeof i.max==="number");
-  const sum=()=>scored.reduce((a,i)=>a+(v(i.key)||0),0);
+  /* v6.33: Tests ohne Hoechstwert (Grad, cm, Sekunden) haben kein `max`. Bis
+     v6.32 war ihre Summe deshalb IMMER 0 — die Beweglichkeitstests haetten
+     sich nie bewegt. */
+  const sum=()=>scored.length ? scored.reduce((a,i)=>a+(v(i.key)||0),0)
+    : (nums.length ? r2(nums.reduce((a,b)=>a+b,0)) : null);
   const r2=x=>Math.round(x*100)/100;
   const s=def.score||"sum";
   if(s&&typeof s==="object"&&s.field!=null) return v(s.field);
@@ -20386,6 +20541,10 @@ function mergeDB(localDB, repoDB){
      Vereinigung machte ein Objekt daraus (siehe `_mergeObj`). */
   ["equipment","fitPlan","settings","lmTargets","warmup","prep","costWeights",
    "priorityWeights"].forEach(k=>{
+    /* v6.33: Der Trainingsplan gilt als GANZES, der juengere Stand gewinnt.
+       Feldweise vereinigt kaeme jeder geloeschte Trainingstag zurueck. */
+    if(k==="fitPlan" && L[k] && R[k] && (L[k].updated||"")!==(R[k].updated||"")){
+      out[k]=(L[k].updated||"")>(R[k].updated||"")?L[k]:R[k]; return; }
     if(L[k]||R[k]) out[k]=_mergeObj(L[k], R[k]);
   });
   out.notes = _mergeArr(L.notes, R.notes, MERGE_KEY.notes, null, _tombFor(out,"notes"));
@@ -31470,7 +31629,11 @@ function dauerUebungHtml(){
   }catch(e){ logErr("dauerUebungHtml", e, true); return ""; }
 }
 function heuteProgrammHtml(){
-  const tests=heuteTests(2), sp=heuteSport();
+  /* v6.33: Laeuft der 12-Wochen-Plan, sagt er, was ansteht — zwei Stellen mit
+     verschiedenen Empfehlungen waeren schlimmer als eine. */
+  const fh=fitplanAll().start?fitHeute():null;
+  const sp=fh?{art:fh.art==="yoga"?"mobil":fh.art==="kraft"?"kraft":"ruhe", titel:fh.titel+(fh.min?" · "+fh.min+" min":""), warum:fh.grund||fh.w||""}:heuteSport();
+  const tests=heuteTests(2);
   const sym={kraft:"🏋", mobil:"🧘", ruhe:"😌"}[sp.art]||"🧘";
   const zeilen=tests.map(t=>`<div class="hp-row" onclick="openTest('${esc(t.d.key)}')">
       <span class="hp-ic">🎯</span>
@@ -31480,7 +31643,7 @@ function heuteProgrammHtml(){
   return `<div class="eyebrow">Heute geplant</div>
     <div class="card pad hp-card">
       ${zeilen||`<div class="hp-row"><span class="hp-ic">🎯</span><span>Kein Test fällig — alles jünger als 60 Tage.</span></div>`}
-      <div class="hp-row" onclick="${sp.art==="kraft"?"openKraftEditor(-1)":sp.art==="mobil"?"openYogaEditor(-1)":"setView('fitness')"}">
+      <div class="hp-row" onclick="setView('fitness')">
         <span class="hp-ic">${sym}</span>
         <span><b>${esc(sp.titel)}</b> <span class="r-s">${esc(sp.warum)}</span></span>
       </div>
@@ -43019,8 +43182,11 @@ function fitplanIdx(d){ const g=(d||new Date()).getDay(); return (g+6)%7; }
 const TURNIER_SCHONTAGE=2;
 function turnierNaehe(d){
   try{
-    const heute=(d||new Date()), iso=heute.toISOString().slice(0,10);
-    const kommend=(DB.competitions||[])
+    const heute=(d||new Date()), iso=fitIso(heute);
+    /* v6.33: `competitions` sind gespielte ERGEBNISSE, geplant wird in
+       `tournaments`. Bis v6.32 sah diese Funktion nur die Ergebnisse — ein
+       geplantes Turnier hat nie geschont. */
+    const kommend=(DB.competitions||[]).concat(DB.tournaments||[])
       .filter(c=>c && c.date && c.date>=iso)
       .sort((a,b)=>a.date.localeCompare(b.date))[0];
     if(!kommend) return null;
@@ -43046,7 +43212,7 @@ function fitplanSet(i, feld, wert){
   const t=Object.assign({}, p.tage[String(i)]||{});
   t[feld]=wert;
   if(!t.art) delete p.tage[String(i)]; else p.tage[String(i)]=t;
-  persist();
+  fitPlanSichern();
 }
 function fitplanWocheGeschafft(){
   /* Wie viele der geplanten Einheiten sind diese Woche erfasst? Verglichen
@@ -43100,13 +43266,13 @@ function fitErinnerungHtml(){
 function fitErinnerungBind(){
   const sw=document.getElementById("fpErinnern");
   if(sw) sw.onchange=()=>{
-    const p=fitplanAll(); p.erinnern=sw.checked; persist();
+    const p=fitplanAll(); p.erinnern=sw.checked; fitPlanSichern();
     if(sw.checked && typeof Notification!=="undefined" && Notification.permission==="default")
       Notification.requestPermission().then(()=>renderFitplan());
     fitErinnerungTick();
   };
   const z=document.getElementById("fpZeit");
-  if(z) z.onchange=()=>{ const p=fitplanAll(); p.zeit=z.value||"18:00"; persist(); };
+  if(z) z.onchange=()=>{ const p=fitplanAll(); p.zeit=z.value||"18:00"; fitPlanSichern(); };
   const ics=document.getElementById("fpIcs");
   if(ics) ics.onclick=()=>fitplanIcs();
 }
@@ -43144,7 +43310,7 @@ function fitErinnerungTick(){
       try{ new Notification("Training heute", {body:txt, tag:"fitplan"}); }
       catch(e){ toast("🏋 Heute geplant: "+txt); }
     } else {
-      toast("🏋 Heute geplant: "+txt, "Zum Plan", ()=>setView("fitplan"));
+      toast("🏋 Heute geplant: "+txt, {label:"Öffnen", fn:()=>setView("fitness")});
     }
   }catch(e){ logErr("fitErinnerungTick", e, true); }
 }
@@ -43389,10 +43555,10 @@ const GOLF_PROG=[
    Grenze. Das ist die schlichteste Form doppelter Progression und braucht
    keine Prozentrechnung, keine Testwoche und kein Wissen ueber das eigene
    Maximum.
-   ABSICHTLICH KEINE AUTOMATIK: Die App koennte aus `sets/reps/weight` selbst
-   ausrechnen, wann gesteigert wird. Sie tut es nicht — ob ein Satz SAUBER
-   war, steht in keiner Zahl, und eine Automatik, die schlechte Technik
-   belohnt, waere schlimmer als keine. */
+   VORSCHLAG STATT AUTOMATIK (v6.33, vorher gar keiner): Ob ein Satz SAUBER
+   war, steht in keiner Zahl. Deshalb fragt das gefuehrte Training nach jeder
+   Uebung nach der Reserve, und `fitVorschlag` schlaegt nur vor — eingestellt
+   wird von Hand. */
 const PROG_REGEL = "Steigern, wenn die obere Wiederholungszahl in ALLEN Sätzen sauber erreicht wird: "
   + "beim nächsten Mal Last hoch (Kurzhantel eine Stufe, Band eine Stärke), Wiederholungen zurück auf "
   + "die untere Grenze. Geht die untere Zahl nicht mehr, war der Sprung zu groß. "
@@ -43400,7 +43566,13 @@ const PROG_REGEL = "Steigern, wenn die obere Wiederholungszahl in ALLEN Sätzen 
 function progVerfuegbar(u){ return !u.g.length || gearHat(u.g); }
 function renderProgramm(){
   gearSeed();
-  let h=`<div class="eyebrow">Golfspezifisches Programm</div>
+  const tt=GOLF_PROG.reduce((x,e)=>x||e.uebungen.find(u=>/Tyler/.test(u.n)),null);
+  let h=`<button class="btn ghost" type="button" onclick="setView('fitplan')" style="margin-top:12px">‹ Zum Plan</button>`
+    +(tt&&progVerfuegbar(tt)?`<div class="eyebrow">Fast täglich</div><div class="card pad"><div class="pg-n">${esc(tt.n)}</div><div class="pg-s">${esc(tt.s)}</div>
+      <div class="pg-w r-s">${esc(tt.w)}</div><details class="pg-wie"><summary>So geht sie</summary><div>${esc(tt.wie)}</div><div class="pg-dosis">${esc(tt.dosis)}</div></details></div>`:"")
+    +fitBibliothekHtml()
+    +`<details class="ft-mehr"><summary>Aufwärmen vor der Runde und weitere Übungen</summary>`;
+  h+=`<div class="eyebrow">Golfspezifisches Programm</div>
     <div class="card pad">
       <p class="note" style="margin-top:0">Drei Einheiten, abgestimmt auf <b>deine</b> Geräte. Was in
       der Geräteliste fehlt oder abgewählt ist, erscheint hier nicht.</p>
@@ -43438,7 +43610,8 @@ function renderProgramm(){
           In den Wochenplan übernehmen</button>
       </div>`;
   });
-  $("#v-programm").innerHTML=h;
+  $("#v-programm").innerHTML=h+`</details>`;
+  document.querySelectorAll("#v-programm [data-ueb]").forEach(b=>b.onclick=()=>openFitUebung(b.dataset.ueb));
   document.querySelectorAll("[data-prog]").forEach(el=>{
     el.onclick=()=>progInPlan(el.getAttribute("data-prog"));
   });
@@ -43454,7 +43627,7 @@ function progInPlan(id){
   if(frei==null){ toast("Wochenplan ist voll — erst einen Tag frei machen"); return; }
   p.tage[String(frei)]={art:e.art, min:parseInt(e.dauer,10)||40, note:"Einheit "+e.id+" · "+e.titel};
   persist();
-  toast(FITPLAN_TAGE[frei]+": Einheit "+e.id+" eingetragen", "Zum Plan", ()=>setView("fitplan"));
+  toast(FITPLAN_TAGE[frei]+": Einheit "+e.id+" eingetragen", {label:"Zum Plan", fn:()=>setView("fitplan")});
 }
 /* ==========================================================================
    ANSICHT: WEDGE-MATRIX (v6.17)
@@ -43641,76 +43814,803 @@ function renderGear(){
   { const b=document.getElementById("gearAdd");
     if(b) b.onclick=()=>{ gearAdd(); renderGear(); toast("Gerät angelegt — Namen antippen und ändern"); }; }
 }
-function renderFitplan(){
-  const p=fitplanAll();
-  const w=fitplanWocheGeschafft();
-  const heuteI=fitplanIdx();
-  const zeilen=FITPLAN_TAGE.map((tag,i)=>{
-    const t=p.tage[String(i)]||{};
-    const jetzt=(i===heuteI);
-    return `<div class="fp-row${jetzt?" fp-heute":""}">
-      <div class="fp-tag">${tag.slice(0,2)}${jetzt?" <span class=\"r-s\">heute</span>":""}</div>
-      <select class="fp-art" data-i="${i}" data-f="art">
-        <option value="">—</option>
-        ${FIT_TYPES.map(x=>`<option value="${esc(x)}"${t.art===x?" selected":""}>${esc(x)}</option>`).join("")}
-      </select>
-      <input class="fp-min" data-i="${i}" data-f="min" inputmode="numeric" value="${t.min!=null?esc(String(t.min)):""}" placeholder="min">
-      <input class="fp-note" data-i="${i}" data-f="note" value="${esc(t.note||"")}" placeholder="Schwerpunkt">
-    </div>`;
-  }).join("");
-  $("#v-fitplan").innerHTML=`
-    <div class="eyebrow">Wochenplan</div>
-    <div class="card pad">
-      <p class="note" style="margin-top:0">Ein <b>Wochenplan</b>, kein Kalender: „montags Kraft“ gilt
-      weiter, auch wenn eine Woche ausfällt — ein Datumsplan wäre danach falsch und müsste gepflegt
-      werden. Leer lassen heißt Ruhetag.</p>
-      ${zeilen}
-    </div>
-    <div class="eyebrow" style="margin-top:16px">Diese Woche</div>
-    <div class="card pad">
-      ${w.soll ? `<div style="display:flex;justify-content:space-between;align-items:baseline">
-          <div><span class="tnum" style="font-size:28px;font-weight:700">${w.ist}</span>
-            <span class="r-s">von ${w.soll} geplanten Einheiten</span></div>
-          <div class="r-s">${Object.keys(w.geplant).map(a=>esc(a)+" "+(w.gemacht[a]||0)+"/"+w.geplant[a]).join(" · ")}</div>
-        </div>
-        <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,Math.round(w.ist/w.soll*100))}%"></i></div>
-        <p class="note">Verglichen wird die <b>Art</b>, nicht der Tag: Wer die Montags-Einheit am
-        Dienstag macht, hat sie gemacht.</p>`
-        : `<div class="empty">Noch nichts geplant — oben einen Wochentag belegen.</div>`}
-    </div>
-    ${fitErinnerungHtml()}`;
-  document.querySelectorAll("[data-f][data-i]").forEach(el=>{
-    el.onchange=()=>{ const i=+el.getAttribute("data-i"), f=el.getAttribute("data-f");
-      let v=el.value.trim();
-      if(f==="min") v=v?Math.max(0,Math.min(300,+v||0)):null;
-      fitplanSet(i,f,v||null); renderFitplan(); };
+/* ==========================================================================
+   FITNESS ALS TRAINER STATT ALS TAGEBUCH (v6.33)
+   --------------------------------------------------------------------------
+   GEMELDET am 28.12.2026: „Mit dem Fitness Training und dem Yoga Bereich bin
+   ich nicht zufrieden." NACHGESEHEN: acht Yoga-Einheiten, die letzte vor 124
+   Tagen, keine einzige Krafteinheit, kein Beweglichkeitstest, leerer
+   Wochenplan. Die Uebungen standen als Text auf einer Seite, die Erfassung auf
+   einer anderen — wer trainieren wollte, musste sich alles selbst merken und
+   hinterher abtippen.
+   JETZT: eine Einheit des Tages (`fitHeute`), ein gefuehrtes Training
+   (`fxStart`), ein 12-Wochen-Plan (`FIT_PHASEN`), ein Testtag alle sechs Wochen.
+   DER KERN IST `FIT_UEB`: jede Uebung genau einmal, mit Zeichnung, Hinweisen,
+   Geraet, Ersatz und den Koerperstellen, die sie belastet.
+   ZEICHNUNGEN: Haltungen aus wenigen Punkten (Huefte, Schulter, Haende,
+   Fuesse); Knie und Ellenbogen rechnet `_figKnick`. Eigene Zeichnungen, keine
+   Bilder von Anbietern. Zeichenfeld 120 × 100, Boden bei 92.
+     H Huefte · S Schulter · K Kopf · L/R Fuesse · A/B Haende
+     n/m Knie L/R fest · a/b Ellenbogen A/B fest · C Rueckenwoelbung
+     u/v Knie L/R andersherum · x/y Ellenbogen A/B andersherum · P Geraeteende
+   ========================================================================== */
+const FIT_KOERPER=[["knie","Knie"],["ruecken","Rücken"],["schulter","Schulter"],["ellenbogen","Ellenbogen"]];
+const _ST="H60,54 S60,26 L57,92 R63,92";
+const FIT_UEB={
+  /* ---------- Kraft ---------- */
+  goblet:{n:"Goblet-Kniebeuge", k:"kraft", g:["kurzhantel"], o:"splitfrei", l:2.5, b:["knie"], e:"huefthebe", p:"kh",
+    f:[_ST+" A66,34 B68,34","H48,73 S59,48 L57,92 R64,92 A68,53 B70,53"],
+    c:["Hantel senkrecht vor der Brust halten","Hüfte zwischen die Fersen senken, Brust bleibt oben","Über den ganzen Fuß hochdrücken"],
+    w:"Beinkraft ist die Grundlage für jedes Tempo aus dem Boden."},
+  rdl:{n:"Rumänisches Kreuzheben", k:"kraft", g:["langhantel","kurzhantel"], o:"huefthebe", l:2.5, b:["ruecken"], e:"huefthebe", p:"lh",
+    f:["H58,54 S60,26 L58,92 R62,92 A61,52 B62,53","H44,57 S70,47 L58,92 R62,92 A68,73 B69,74"],
+    c:["Knie leicht gebeugt lassen","Hüfte weit nach hinten schieben, Rücken lang","Stange nah am Bein führen, bis es hinten zieht"],
+    w:"Kräftigt die Beinrückseite — sie bremst und beschleunigt im Abschwung."},
+  kreuzheben:{n:"Kreuzheben", k:"kraft", g:["langhantel"], o:"rdl", l:5, b:["ruecken"], e:"huefthebe", p:"lh",
+    f:["H40,68 S62,55 L58,92 R62,92 A62,82 B63,83","H58,54 S60,26 L58,92 R62,92 A61,52 B62,53"],
+    c:["Stange über der Fußmitte, Schultern leicht davor","Bauch fest, dann den Boden wegdrücken","Oben aufrecht stehen, nicht nach hinten lehnen"],
+    w:"Die Hüftstreckung ist der Motor des Abschwungs."},
+  split:{n:"Ausfallschritt rückwärts", k:"kraft", g:["kurzhantel"], o:"splitfrei", l:2, b:["knie"], e:"huefthebe", s:1, p:"kh2",
+    f:[_ST+" A57,53 B63,53","H54,68 S55,40 L30,90 n44,88 R72,92 A52,67 B58,67"],
+    c:["Weiten Schritt nach hinten setzen","Senkrecht nach unten, vorderes Knie über dem Fuß","Über die vordere Ferse zurück in den Stand"],
+    w:"Einbeinige Kraft: Im Durchschwung steht alles auf dem vorderen Bein."},
+  splitfrei:{n:"Ausfallschritt rückwärts ohne Gewicht", k:"kraft", g:[], b:["knie"], e:"huefthebe", s:1,
+    f:[_ST+" A66,40 B68,40","H54,68 S55,40 L30,90 n44,88 R72,92 A64,52 B66,52"],
+    c:["Weiten Schritt nach hinten setzen","Senkrecht nach unten","Über die vordere Ferse zurück"],
+    w:"Einbeinige Kraft: Im Durchschwung steht alles auf dem vorderen Bein."},
+  huefthebe:{n:"Hüftheben", k:"kraft", g:[], l:5, b:[], p:"lhH",
+    f:["K14,84 S25,86 H54,87 L77,92 R79,92 A48,80 B50,80","K14,84 S26,84 H56,68 L77,92 R79,92 A50,64 B52,64"],
+    c:["Fersen nah am Gesäß, Rippen unten lassen","Hüfte hoch, bis Knie, Hüfte und Schulter eine Linie sind","Oben eine Sekunde halten"],
+    w:"Kräftiges Gesäß ohne Last auf Knie und Rücken. Gewicht auf der Hüfte ist freiwillig."},
+  rudern:{n:"Rudern einarmig", k:"kraft", g:["kurzhantel"], o:"bandrudern", l:2, b:[], s:1, p:"khStuhl",
+    f:["H40,56 S66,45 L40,92 R50,92 A82,66 B66,72","H40,56 S66,45 L40,92 R50,92 A82,66 B58,54 y"],
+    c:["Mit der freien Hand abstützen, Rücken flach","Ellenbogen eng Richtung Hüfte ziehen","Langsam ablassen, Schulter nicht verdrehen"],
+    w:"Der obere Rücken hält die Haltung und zieht im Rückschwung."},
+  bandrudern:{n:"Rudern mit Band", k:"kraft", g:["widerstandsband","thera-band"], o:"deadbug", l:"band", b:[], p:"band", q:[114,42],
+    f:["H54,58 S53,30 L48,92 R58,92 A79,42 B80,42","H54,58 S52,30 L48,92 R58,92 A60,44 B61,44 x y"],
+    c:["Aufrecht stehen, Band auf Bauchhöhe","Schulterblätter zusammenziehen","Langsam zurück"],
+    w:"Der obere Rücken hält die Haltung und zieht im Rückschwung."},
+  klimm:{n:"Klimmzug, langsam ablassen", k:"kraft", g:["klimmzug"], o:"bandlat", b:["schulter","ellenbogen"], e:"bandrudern", p:"stange",
+    f:["K60,24 H60,63 S60,35 L52,84 R54,84 A55,9 B65,9","K60,5 H60,45 S60,17 L52,66 R54,66 A55,9 B65,9 x"],
+    c:["Oben beginnen, gern mit einem Stuhl als Hilfe","Vier Sekunden ablassen","Schultern unten halten"],
+    w:"Zugkraft und stabile Schultern für den langen Schwung."},
+  bandlat:{n:"Latzug mit Band", k:"kraft", g:["widerstandsband"], o:"bandrudern", l:"band", b:[], p:"band", q:[104,4],
+    f:["H50,70 S52,42 n48,91 m52,91 L28,91 R30,91 A76,28 B78,28","H50,70 S50,42 n48,91 m52,91 L28,91 R30,91 A60,46 B62,46"],
+    c:["Band oben in der Tür befestigen, hinknien","Ellenbogen nach unten und hinten ziehen","Rippen unten lassen"],
+    w:"Zugkraft ohne Hängen — die sanfte Alternative zum Klimmzug."},
+  liege:{n:"Liegestütz", k:"kraft", g:[], b:["schulter","ellenbogen"], e:"pallof",
+    f:["H48,75 S80,63 n29,83 m30,83 L10,90 R12,90 A82,90 B84,90","H48,84 S78,79 n29,87 m30,87 L10,90 R12,90 a68,80 A82,90 b69,81 B84,90"],
+    c:["Zu schwer? Hände auf eine Stuhlkante","Körper bleibt ein Brett","Ellenbogen schräg nach hinten, nicht zur Seite"],
+    w:"Drückkraft und Rumpfspannung in einer Übung."},
+  drueck:{n:"Schulterdrücken halb kniend", k:"kraft", g:["kurzhantel"], o:"liege", l:1, b:["schulter"], e:"pallof", s:1, p:"kh",
+    f:["H50,69 S50,41 n48,91 L26,91 R72,92 A46,62 B60,38","H50,69 S50,41 n48,91 L26,91 R72,92 A46,62 B53,14"],
+    c:["Auf dem Knie der Hantelseite knien","Gesäß anspannen, Rippen unten","Senkrecht hoch, ohne ins Hohlkreuz zu gehen"],
+    w:"Stabile Schulter und Rumpf, der dabei ruhig bleibt."},
+  pallof:{n:"Pallof Press", k:"kraft", g:["widerstandsband","thera-band"], o:"deadbug", l:"band", b:[], s:1, p:"band", q:[4,40],
+    f:["H60,58 S60,30 L52,92 R68,92 A66,41 B68,41","H60,58 S60,30 L52,92 R68,92 A84,38 B86,38"],
+    c:["Seitlich zum Band stehen, Hände vor der Brust","Langsam nach vorn drücken","Nicht zum Band drehen lassen"],
+    w:"Der Rumpf hält gegen die Drehung — genau das tut er im Abschwung."},
+  deadbug:{n:"Dead Bug", k:"kraft", g:[], b:[], s:1,
+    f:["K16,83 S28,84 H58,84 L80,65 R82,65 A28,57 B31,57","K16,83 S28,84 H58,84 L80,65 R97,87 A4,72 B31,57"],
+    c:["Unterer Rücken bleibt am Boden","Arm und Gegenbein langsam strecken","Beim Strecken ausatmen"],
+    w:"Der Rumpf hält die Mitte, während Arme und Beine arbeiten."},
+  seitstuetz:{n:"Seitstütz", k:"kraft", t:"sek", g:[], b:["schulter"], e:"deadbug", s:1,
+    f:["K19,55 S29,64 H61,75 L98,89 R99,90 a30,90 A43,90 B31,38"],
+    c:["Ellenbogen genau unter der Schulter","Hüfte hoch, Körper eine Linie","Ruhig weiteratmen"],
+    w:"Die seitliche Rumpfkette verhindert, dass du im Schwung wegkippst."},
+  tragen:{n:"Koffertragen einseitig", k:"kraft", t:"sek", g:["kurzhantel"], o:"seitstuetz", l:2, b:[], s:1, p:"kh",
+    f:["H60,54 S60,26 L48,91 R72,91 A54,50 B65,53","H60,54 S60,26 L72,91 R48,91 A66,50 B63,53"],
+    c:["Ein Gewicht in einer Hand","Aufrecht gehen, nicht zur Seite neigen","Kurze, ruhige Schritte"],
+    w:"Griffkraft und ein Rumpf, der sich nicht verbiegen lässt."},
+  vierfuss:{n:"Vierfüßler diagonal", k:"kraft", g:[], b:[], s:1,
+    f:["K82,67 H40,67 S70,67 n40,91 m42,91 L22,91 R24,91 A70,92 B72,92","K82,66 H40,67 S70,67 n21,67 m42,91 L2,66 R24,91 A70,92 b84,64 B98,61"],
+    c:["Arm und Gegenbein waagerecht strecken","Zwei Sekunden halten","Hüfte bleibt gerade, kein Hohlkreuz"],
+    w:"Rücken und Gesäß arbeiten zusammen, ohne die Wirbelsäule zu belasten."},
+  beinheben:{n:"Beinheben in Seitlage", k:"kraft", g:[], b:[], s:1,
+    f:["K18,80 S30,85 H60,86 L98,91 R98,89 a20,90 A10,90 b42,88 B50,91","K18,80 S30,85 H60,86 L98,91 R94,67 a20,90 A10,90 b42,88 B50,91"],
+    c:["Beine lang, Fußspitze zeigt nach vorn","Oberes Bein langsam heben und senken","Becken nicht nach hinten kippen"],
+    w:"Kräftigt die Hüftaußenseite, die dich im Durchschwung auf dem vorderen Bein hält."},
+  /* ---------- Schnellkraft ---------- */
+  sprung:{n:"Strecksprung", k:"schnell", g:[], b:["knie","ruecken"], e:"huefthebeschnell",
+    f:["H46,69 S62,46 L58,92 R62,92 A44,60 B46,61","K63,7 H60,46 S61,19 L56,83 R60,84 A73,1 B75,2"],
+    c:["Kurz in die Knie, dann explosiv hoch","Weich und leise landen","Vor jedem Sprung neu hinstellen"],
+    w:"Der Sprungimpuls hängt in Studien am stärksten mit dem Schwungtempo zusammen."},
+  huefthebeschnell:{n:"Hüftheben, schnell hoch", k:"schnell", g:[], b:[],
+    f:["K14,84 S25,86 H54,87 L77,92 R79,92 a35,90 A48,92 b36,90 B50,92","K14,84 S26,84 H56,68 L77,92 R79,92 a37,89 A50,92 b38,89 B52,92"],
+    c:["So schnell wie möglich hoch","Drei Sekunden ablassen","Fersen bleiben am Boden"],
+    w:"Schnelle Hüftstreckung ohne Landung — schont Knie und Rücken."},
+  skater:{n:"Skater-Sprung zur Seite", k:"schnell", g:[], b:["knie"], e:"seitgang", s:1,
+    f:["H40,62 S46,35 R40,92 L18,82 A34,54 B66,50","H80,62 S74,35 R80,92 L102,82 v A54,50 B86,54"],
+    c:["Seitlich abdrücken, auf dem anderen Bein landen","Landung eine Sekunde halten","Weite kommt vor Tempo"],
+    w:"Seitliche Kraft: So kommt das Gewicht im Schwung nach vorn."},
+  seitgang:{n:"Seitgehen mit Loop-Band", k:"schnell", g:["loop"], o:"huefthebeschnell", l:"band", b:[], s:1, p:"loop",
+    f:["H54,61 S54,33 L47,92 u R61,92 A48,48 B62,48","H64,61 S64,33 L49,92 u R81,92 A58,48 B72,48"],
+    c:["Band um die Knöchel, leicht in die Knie","Langsame Schritte, Spannung halten","Knie nicht nach innen fallen lassen"],
+    w:"Stabile Hüfte, damit der Oberkörper nicht wegkippt."},
+  medwurf:{n:"Medizinballwurf seitlich", k:"schnell", g:["medizinball"], o:"bandrot", b:["ruecken"], e:"pallof", s:1, p:"ballWand",
+    f:["H52,60 S48,33 L42,92 R64,92 A30,54 B32,55","H60,59 S62,31 L44,92 R70,92 A86,40 B87,41"],
+    c:["Seitlich zur Wand stehen, Ball an der hinteren Hüfte","Aus Beinen und Hüfte drehen, Arme folgen","Jeder Wurf mit vollem Einsatz"],
+    w:"Explosive Drehung mit leichtem Gewicht — am nächsten am Schwung."},
+  bandrot:{n:"Band-Rotation schnell", k:"schnell", g:["widerstandsband"], o:"schwung", l:"band", b:["ruecken"], e:"pallof", s:1, p:"band", q:[4,46],
+    f:["H56,58 S54,31 L46,92 R68,92 A34,44 B36,45","H62,58 S63,30 L46,92 R72,92 A88,36 B89,37"],
+    c:["Seitlich zum Band, Arme fast gestreckt","Schnell drehen, langsam zurück","Hintere Ferse darf sich mitdrehen"],
+    w:"Drehgeschwindigkeit unter leichtem Widerstand."},
+  schwung:{n:"Schnelle Schwünge", k:"schnell", g:[], b:["ruecken"], e:"pallof", s:1, p:"stab",
+    f:["H58,58 S60,31 L48,92 R70,92 A40,18 B42,17 P66,6","H60,58 S57,31 L48,92 R70,92 A80,18 B82,19 P56,4"],
+    c:["Driver umgedreht oder leichter Stab","So schnell wie möglich, es soll pfeifen","Zwischen den Schwüngen kurz ruhen"],
+    w:"Tempo lernt man nur mit Tempo."},
+  /* ---------- Yoga und Beweglichkeit ---------- */
+  katzekuh:{n:"Katze und Kuh", k:"yoga", t:"sek", g:[], b:[],
+    f:["K82,76 H40,67 S70,67 n40,91 m42,91 L22,91 R24,91 A70,92 B72,92 C-11","K83,58 H40,67 S70,67 n40,91 m42,91 L22,91 R24,91 A70,92 B72,92 C9"],
+    c:["Einatmen: Brust vor, Rücken sinkt","Ausatmen: Rücken rund, Blick zum Bauch"], w:"Weckt die ganze Wirbelsäule."},
+  kind:{n:"Kindhaltung", k:"yoga", t:"sek", g:[], b:["knie"], e:"beugesitz",
+    f:["K75,87 H33,77 S62,83 n54,90 m56,90 L30,91 R32,91 A87,91 B89,91 C-5"],
+    c:["Gesäß Richtung Fersen","Arme lang, Stirn ablegen"], w:"Entlastet den unteren Rücken."},
+  hund:{n:"Herabschauender Hund", k:"yoga", t:"sek", g:[], b:["schulter"], e:"beuge",
+    f:["K79,81 H53,51 S73,71 L32,91 R34,91 A92,91 B94,91","K79,81 H53,49 S73,70 L32,91 R34,91 n48,74 A92,91 B94,91"],
+    c:["Hüfte hoch und nach hinten","Knie dürfen gebeugt bleiben"], w:"Dehnt Beinrückseite und Schultern zugleich."},
+  ausfall:{n:"Tiefer Ausfallschritt", k:"yoga", t:"sek", g:[], b:["knie"], e:"vier", s:1,
+    f:["H50,69 S51,41 n32,90 L12,91 R74,92 A66,64 B68,65","H56,72 S56,44 n32,90 L12,91 R74,92 A68,68 B70,69"],
+    c:["Hinteres Knie weich lagern","Gesäß hinten anspannen, Hüfte nach vorn sinken"], w:"Öffnet den Hüftbeuger, der vom Sitzen kurz wird."},
+  ausfalldreh:{n:"Ausfallschritt mit Drehung", k:"yoga", t:"sek", g:[], b:["knie"], e:"openbook", s:1,
+    f:["H48,67 S70,52 L10,91 R78,92 A72,79 B74,78","K80,44 H48,67 S70,52 L10,91 R78,92 A72,79 B66,25"],
+    c:["Eine Hand am Boden, die andere zur Decke","Aus der Brustwirbelsäule drehen"], w:"Hüfte öffnen und oben drehen — wie im Rückschwung."},
+  vier:{n:"Liegende Vier", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["K13,84 S25,85 H56,85 n72,63 L84,80 m76,70 R66,61 A60,72 B62,72"],
+    c:["Knöchel auf das andere Knie legen","Bein heranziehen, Kreuzbein bleibt unten"], w:"Löst Gesäß und Hüftrotation, ohne das Knie zu belasten."},
+  neunzig:{n:"90/90-Hüftwechsel", k:"yoga", t:"sek", g:[], b:["knie"], e:"vier",
+    f:["H56,84 S54,56 n40,86 L30,91 m84,86 R72,92 A38,86 B40,87","H58,84 S60,56 n30,86 L44,92 m76,86 R88,91 A76,86 B78,87"],
+    c:["Beide Knie im rechten Winkel","Knie langsam auf die andere Seite führen"], w:"Innen- und Außendrehung der Hüfte, beides braucht der Schwung."},
+  openbook:{n:"Open Book", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["K22,82 S34,85 H62,86 n80,78 L70,91 m82,80 R72,92 A58,80 B60,79","K22,80 S34,85 H62,86 n80,78 L70,91 m82,80 R72,92 A58,86 B14,68"],
+    c:["Seitlage, Knie aufeinander","Oberen Arm öffnen, Blick folgt der Hand"], w:"Trennt Brustkorb und Becken — die Bewegung des Rückschwungs."},
+  nadel:{n:"Nadelöhr", k:"yoga", t:"sek", g:[], b:["schulter"], e:"openbook", s:1,
+    f:["K75,86 H40,67 S64,80 n40,91 m42,91 L22,91 R24,91 A44,91 B90,91"],
+    c:["Arm unter dem Körper durchschieben","Schulter und Schläfe ablegen"], w:"Dreht die Brustwirbelsäule sanft auf."},
+  drehsitz:{n:"Drehsitz", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["H46,85 S48,57 n68,88 L88,90 m64,66 R64,91 A65,66 B28,88"],
+    c:["Beim Einatmen lang werden","Beim Ausatmen weiter drehen"], w:"Aufrechte Drehung ohne Ausweichen im Becken."},
+  krieger:{n:"Krieger II", k:"yoga", t:"sek", g:[], b:["knie"], e:"dreieck", s:1,
+    f:["H56,64 S56,36 L18,91 R84,92 m80,70 A29,37 B83,37"],
+    c:["Vorderes Knie über den Fuß","Arme lang, Schultern unten"], w:"Stabiler, breiter Stand."},
+  dreieck:{n:"Dreieck", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["K92,47 H54,55 S80,50 L32,91 R78,91 A78,23 B82,77"],
+    c:["Hüfte zur Seite schieben","Untere Hand ans Schienbein, Brust öffnen"], w:"Dehnt die Flanke, die der Rückschwung braucht."},
+  beuge:{n:"Stehende Vorbeuge", k:"yoga", t:"sek", g:[], b:["ruecken"], e:"beugesitz",
+    f:["K72,86 H54,53 S67,76 L56,92 R58,92 A74,91 B76,91 C-3"],
+    c:["Knie leicht beugen","Kopf und Arme hängen lassen"], w:"Löst Beinrückseite und unteren Rücken."},
+  beugesitz:{n:"Sitzende Vorbeuge", k:"yoga", t:"sek", g:[], b:[],
+    f:["K70,67 H34,85 S59,72 L73,90 R75,90 A79,84 B81,84 C-4"],
+    c:["Auf ein Kissen setzen, wenn der Rücken rund wird","Aus der Hüfte nach vorn"], w:"Beweglichkeit für eine gerade Ansprechhaltung."},
+  sphinx:{n:"Sphinx", k:"yoga", t:"sek", g:[], b:["ruecken"], e:"katzekuh",
+    f:["K72,54 H38,87 S64,66 n19,89 m20,89 L0,91 R2,91 a66,90 A80,90 b68,91 B82,91"],
+    c:["Unterarme parallel auflegen","Brust weit nach vorn ziehen"], w:"Gegenbewegung zum Sitzen."},
+  bruecke:{n:"Schulterbrücke", k:"yoga", t:"sek", g:[], b:[],
+    f:["K14,84 S25,86 H54,87 L77,92 R79,92 a35,90 A48,92 b36,90 B50,92","K14,84 S26,84 H56,68 L77,92 R79,92 a37,89 A50,92 b38,89 B52,92"],
+    c:["Wirbel für Wirbel hochrollen","Knie bleiben parallel"], w:"Öffnet die Hüfte vorn, kräftigt hinten."},
+  baum:{n:"Baum", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["H60,54 S60,26 L60,92 m79,63 R63,73 A55,1 B65,1"],
+    c:["Fuß an Wade oder Oberschenkel, nicht ans Knie","Einen festen Punkt anschauen"], w:"Balance für einen ruhigen Schwung."},
+  drehlieg:{n:"Liegende Drehung", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["K14,82 S27,84 H56,85 n74,72 L88,86 m76,74 R90,88 A10,64 B44,70"],
+    c:["Knie zur Seite sinken lassen","Beide Schultern bleiben schwer"], w:"Lässt den Rücken nach Drehbelastung los."},
+  adler:{n:"Adlerarme im Sitz", k:"yoga", t:"sek", g:[], b:[], s:1,
+    f:["H60,85 S60,57 n80,85 L54,91 m40,85 R66,92 a72,60 A74,45 b74,62 B73,46"],
+    c:["Ellenbogen verschränken, Handrücken zueinander","Ellenbogen anheben, Schultern unten"], w:"Dehnt zwischen den Schulterblättern."},
+  schulterband:{n:"Schulterkreis mit Band", k:"yoga", t:"sek", g:["thera-band","widerstandsband"], o:"welpe", b:["schulter"], e:"adler", p:"bandHaende",
+    f:["H60,54 S60,26 L55,92 R65,92 a46,34 A34,42 b74,34 B86,42","H60,54 S60,26 L55,92 R65,92 A42,5 B78,5"],
+    c:["Band sehr breit greifen","Mit gestreckten Armen über den Kopf führen"], w:"Weg für die Arme im hohen Rückschwung."},
+  welpe:{n:"Gestreckter Welpe", k:"yoga", t:"sek", g:[], b:["schulter"], e:"kind",
+    f:["K76,85 H42,63 S64,79 n42,91 m44,91 L24,91 R26,91 A90,91 B92,91 C4"],
+    c:["Hüfte über den Knien lassen","Brust Richtung Boden sinken lassen"], w:"Öffnet Schultern und Brustwirbelsäule."},
+  hocke:{n:"Tiefe Hocke", k:"yoga", t:"sek", g:[], b:["knie"], e:"vier",
+    f:["H44,79 S55,53 L54,92 R62,92 A70,60 B72,60"],
+    c:["Fersen am Boden oder leicht unterlegt","Ellenbogen drücken die Knie nach außen"], w:"Öffnet Hüfte und Sprunggelenke."},
+  rolle:{n:"Brustwirbelsäule ausrollen", k:"yoga", t:"sek", g:["faszienrolle"], o:"katzekuh", b:[], p:"rolle",
+    f:["K21,66 S33,73 H58,83 L80,92 R82,92 a27,55 A17,60 b29,56 B19,61","K19,72 S35,73 H60,80 L80,92 R82,92 a25,60 A13,66 b27,61 B15,67"],
+    c:["Rolle quer unter die Schulterblätter","Kopf stützen, langsam rollen"], w:"Dreht sich die Brustwirbelsäule nicht, muss der untere Rücken ran."},
+  atmen:{n:"Ruhelage, ruhig atmen", k:"yoga", t:"sek", g:[], b:[],
+    f:["K15,85 S28,87 H59,88 n78,86 m79,88 L97,90 R99,91 a40,90 A52,91 b41,90 B54,91"],
+    c:["Vier Sekunden ein, sechs Sekunden aus","Nichts mehr tun"], w:"Senkt die Grundspannung — dieselbe Ruhe wie vor einem Putt."},
+  /* Nur als Bild fuer den Testtag — in keiner Einheit und nicht in der Liste. */
+  wurfsitz:{n:"Medizinballwurf im Sitzen", k:"test", g:["medizinball"], b:[], p:"ballSitz",
+    f:["H30,85 S27,57 L70,90 R70,91 A37,60 B39,60","H30,85 S27,57 L70,90 R70,91 A54,50 B55,50"],
+    c:["Rücken an die Wand","Ball mit beiden Händen nach vorn stoßen"], w:"Misst die schnelle Kraft im Oberkörper."}
+};
+function _figLesen(s){
+  const p={}; String(s).split(/\s+/).forEach(t=>{ const m=/^([A-Za-z])(-?[\d.]+)?(?:,(-?[\d.]+))?$/.exec(t);
+    if(m) p[m[1]]= m[3]!=null?[+m[2],+m[3]]:(m[2]!=null?+m[2]:1); });
+  return p;
+}
+/* Zwei Glieder zwischen zwei Punkten: wo liegt das Gelenk? */
+function _figKnick(a,b,l1,l2,seite){
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.max(0.01,Math.hypot(dx,dy));
+  if(d>=l1+l2-0.2) return [a[0]+dx*l1/(l1+l2),a[1]+dy*l1/(l1+l2)];
+  const t=(d*d+l1*l1-l2*l2)/(2*d), h=Math.sqrt(Math.max(0,l1*l1-t*t))*seite;
+  return [a[0]+dx*t/d+dy*h/d, a[1]+dy*t/d-dx*h/d];
+}
+function _figHaltung(s){
+  const p=_figLesen(s);
+  if(!p.K){ const dx=p.S[0]-p.H[0],dy=p.S[1]-p.H[1],d=Math.hypot(dx,dy)||1; p.K=[p.S[0]+dx/d*11.5,p.S[1]+dy/d*11.5]; }
+  p.n=p.n||_figKnick(p.H,p.L,20,20,p.u?-1:1); p.m=p.m||_figKnick(p.H,p.R,20,20,p.v?-1:1);
+  p.a=p.a||_figKnick(p.S,p.A,14,14,p.x?1:-1); p.b=p.b||_figKnick(p.S,p.B,14,14,p.y?1:-1);
+  p.C=p.C||0; return p;
+}
+/* `still`: ohne Bewegung (Listen, Drucken, „Bewegung reduzieren"). */
+function fitFigur(id, still){
+  const u=FIT_UEB[id]; if(!u) return "";
+  const H=u.f.map(_figHaltung), r=x=>Math.round(x*10)/10, z=q=>r(q[0])+" "+r(q[1]);
+  let ruhig=!!still; try{ if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ruhig=true; }catch(e){ /* alte Browser */ }
+  const dur=u.k==="schnell"?"1.5s":(u.k==="yoga"?"6s":"3.4s"), bewegt=!ruhig && H.length>1, zeig=ruhig&&H.length>1?1:0;
+  const an=(attr,f)=>bewegt?`<animate attributeName="${attr}" values="${f(H[0])};${f(H[1])};${f(H[1])};${f(H[0])}" keyTimes="0;0.42;0.55;1" dur="${dur}" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .3 1;0 0 1 1;.4 0 .3 1"/>`:"";
+  const weg=(f,k)=>`<path class="${k}" d="${f(H[zeig])}">${an("d",f)}</path>`;
+  const kreis=(f,rad,k)=>`<circle class="${k}" r="${rad}" cx="${r(f(H[zeig])[0])}" cy="${r(f(H[zeig])[1])}">${an("cx",h=>String(r(f(h)[0])))}${an("cy",h=>String(r(f(h)[1])))}</circle>`;
+  const glied=(a,b,c)=>(h=>`M${z(h[a])}L${z(h[b])}L${z(h[c])}`);
+  const rumpf=h=>{ const mx=(h.H[0]+h.S[0])/2,my=(h.H[1]+h.S[1])/2; return `M${z(h.H)}Q${r(mx)} ${r(my+h.C)} ${z(h.S)}`; };
+  const hantel=k=>weg(h=>`M${r(h[k][0]-6)} ${r(h[k][1]+1)}L${r(h[k][0]+6)} ${r(h[k][1]+1)}`,"fg-g")+kreis(h=>[h[k][0]-6,h[k][1]+1],3.6,"fg-gf")+kreis(h=>[h[k][0]+6,h[k][1]+1],3.6,"fg-gf");
+  const q=u.q||[4,40], p=u.p||""; let hin="", vor="";
+  if(/^band$/.test(p)) hin=`<rect class="fg-w" x="${q[0]-2}" y="${q[1]-7}" width="4" height="14" rx="1"/>`+weg(h=>`M${q[0]} ${q[1]}L${z(h.B)}`,"fg-band");
+  if(p==="bandHaende") vor=weg(h=>`M${z(h.A)}L${z(h.B)}`,"fg-band");
+  if(p==="loop") vor=weg(h=>`M${r(h.L[0])} ${r(h.L[1]-6)}L${r(h.R[0])} ${r(h.R[1]-6)}`,"fg-band");
+  if(p==="kh"||p==="khStuhl") vor=hantel("B");
+  if(p==="kh2"){ hin=hantel("A"); vor=hantel("B"); }
+  if(p==="khStuhl") hin=`<path class="fg-w" d="M74 68h20v3h-3v21h-3V71H80v21h-3V71h-3z"/>`;
+  if(p==="lh") vor=kreis(h=>h.B,8,"fg-gf")+kreis(h=>h.B,2,"fg-loch");
+  if(p==="lhH") vor=kreis(h=>[h.H[0]-3,h.H[1]-8],6.5,"fg-gf")+kreis(h=>[h.H[0]-3,h.H[1]-8],1.8,"fg-loch");
+  if(p==="stange") hin=`<path class="fg-g" d="M34 9H86"/>`;
+  if(p==="ballWand") { hin=`<rect class="fg-w" x="113" y="8" width="4" height="84"/>`; vor=kreis(h=>[h.B[0]+3,h.B[1]],7,"fg-gf"); }
+  if(p==="ballSitz") { hin=`<rect class="fg-w" x="14" y="8" width="4" height="84"/>`; vor=kreis(h=>[h.B[0]+6,h.B[1]],7,"fg-gf"); }
+  if(p==="stab") vor=weg(h=>`M${z(h.B)}L${z(h.P||h.B)}`,"fg-g");
+  if(p==="rolle") hin=`<circle class="fg-gf" cx="39" cy="85" r="6.5"/>`;
+  return `<svg class="fig" viewBox="-6 -8 132 106" role="img" aria-label="${esc(u.n)}"><path class="fg-b" d="M-4 95.5H124"/>${hin}`
+    +weg(glied("S","a","A"),"fg-f")+weg(glied("H","n","L"),"fg-f")+weg(rumpf,"fg-r")+kreis(h=>h.K,6.6,"fg-k")
+    +weg(glied("H","m","R"),"fg-n")+weg(glied("S","b","B"),"fg-n")+vor+`</svg>`;
+}
+/* ==========================================================================
+   12-WOCHEN-PLAN (v6.33)
+   --------------------------------------------------------------------------
+   Vier Wochen Grundlage, vier Kraft, vier Schnellkraft; jede vierte Woche
+   leichter (ein Satz weniger, weniger Last). Danach „Saison": erhalten statt
+   aufbauen. Die Wochentage stehen weiter in `DB.fitPlan.tage` — Kalenderserie
+   und Erinnerung haengen daran und laufen unveraendert mit.
+   GERECHNET WIRD AB `fitPlan.start`; der Plan liegt NICHT als Liste in den
+   Daten. Eine verpasste Woche verschiebt nichts und muss nicht gepflegt werden.
+   ========================================================================== */
+const FIT_PHASEN=[
+  {id:"grund", t:"Grundlage", von:1, bis:4, s:3, w:[10,12], p:60, z:"Bewegungen sauber lernen, Sehnen und Rumpf vorbereiten"},
+  {id:"kraft", t:"Kraft", von:5, bis:8, s:3, w:[6,8], p:90, ss:3, sw:4, z:"Mehr Gewicht, weniger Wiederholungen"},
+  {id:"schnell", t:"Schnellkraft", von:9, bis:12, s:2, w:[4,6], p:90, ss:4, sw:5, z:"Kraft in Tempo umsetzen — hier entsteht Schlägerkopfgeschwindigkeit"},
+  {id:"saison", t:"Saison", von:13, bis:999, s:2, w:[6,8], p:75, ss:3, sw:4, z:"Erhalten, was du aufgebaut hast"}
+];
+const FIT_EINHEIT={
+  A:{grund:["goblet","rudern","huefthebe","pallof","seitstuetz"], kraft:["sprung","kreuzheben","rudern","pallof","seitstuetz"],
+     schnell:["sprung","medwurf","kreuzheben","rudern","pallof","seitstuetz"], saison:["medwurf","goblet","rudern","pallof","seitstuetz"]},
+  B:{grund:["rdl","liege","split","deadbug","tragen"], kraft:["medwurf","split","klimm","drueck","deadbug"],
+     schnell:["skater","schwung","split","klimm","drueck","deadbug"], saison:["sprung","rdl","liege","split","deadbug"]}
+};
+const FIT_RESERVE=["huefthebe","deadbug","bandrudern","pallof","vierfuss","beinheben"];
+const FIT_KURZ=780;      // Sekunden: ab hier ist die 15-Minuten-Fassung voll
+const FIT_BAND=["","leicht","mittel","schwer"];
+/* [Haltung, Stufe, Gewicht]: Stufe 1 schon in 10 Minuten, 2 ab 20, 3 ab 30. */
+const FIT_ABLAUF={
+  huefte:{t:"Hüfte", w:"Hüftbeuger und Drehung — holt zurück, was das Sitzen nimmt",
+    l:[["katzekuh",1,1],["hund",2,1],["ausfall",1,1.2],["ausfalldreh",2,1],["neunzig",1,1.2],["hocke",2,1],["krieger",3,1],["vier",1,1.2],["bruecke",2,1],["beugesitz",3,1],["drehlieg",3,1],["atmen",1,1]]},
+  bws:{t:"Brustwirbelsäule", w:"Oben drehen, unten ruhig bleiben — mehr Rückschwung ohne Ausweichen",
+    l:[["katzekuh",1,1],["rolle",2,1.4],["nadel",1,1],["ausfalldreh",2,1],["hund",3,1],["dreieck",3,1],["openbook",1,1.2],["drehsitz",1,1],["sphinx",2,1],["kind",2,1],["drehlieg",3,1],["atmen",1,1]]},
+  schulter:{t:"Schulter", w:"Weg für die Arme und Entlastung für Nacken und Schultergürtel",
+    l:[["katzekuh",1,1],["schulterband",1,1.4],["welpe",1,1.3],["nadel",1,1],["hund",2,1],["adler",2,1],["openbook",2,1.2],["drehsitz",3,1],["sphinx",3,1],["kind",2,1],["rolle",3,1.2],["atmen",1,1]]},
+  runde:{t:"Nach der Runde", w:"Herunterfahren: lange Haltungen, nichts Anstrengendes",
+    l:[["beuge",1,1],["ausfall",1,1],["hund",3,1],["dreieck",3,1],["vier",1,1.2],["drehlieg",1,1],["nadel",2,1],["kind",2,1.3],["openbook",3,1],["bruecke",2,1],["beugesitz",3,1],["atmen",1,1.4]]}
+};
+const FIT_YOGAFOLGE=["huefte","bws","schulter"];
+const FX_VOR=8, FX_WECHSEL=5;
+function fitIso(d){ const p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function fitTag(iso){ const a=String(iso).split("-").map(Number); return new Date(a[0],a[1]-1,a[2],12); }
+function fitMontag(d){ const m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12); m.setDate(m.getDate()-fitplanIdx(m)); return m; }
+function fitAchten(){ const a=fitplanAll().achten||{}; return Object.keys(a).filter(k=>a[k]); }
+/* Start ab Donnerstag zaehlt als Anlauf: Woche 1 ist dann die folgende. */
+function fitWoche(d){
+  const p=fitplanAll(); if(!p.start) return null;
+  const s=fitTag(p.start), mo=fitMontag(s); if(fitplanIdx(s)>2) mo.setDate(mo.getDate()+7);
+  const nr=Math.max(1, Math.round((fitMontag(d||new Date())-mo)/6048e5)+1);
+  const ph=FIT_PHASEN.find(x=>nr>=x.von&&nr<=x.bis);
+  return {nr, ph, leicht:nr<=12 && nr%4===0};
+}
+function fitKraftListe(){ return fitSorted().filter(s=>s.type==="Kraft"); }
+function fitLetzte(id){
+  const l=fitKraftListe();
+  for(let i=l.length-1;i>=0;i--){ const e=(l[i].exercises||[]).find(x=>x.uid===id && !x.schmerz); if(e) return {e, date:l[i].date}; }
+  return null;
+}
+/* „Tut weh" wirkt 14 Tage: So lange kommt der Ersatz, danach wird die Uebung
+   wieder angeboten — mit weniger Last (siehe `fitVorschlag`). */
+function fitSchmerz(id, d){
+  const ab=new Date(d||new Date()); ab.setDate(ab.getDate()-14); const iso=fitIso(ab);
+  return (DB.fitnessSessions||[]).some(s=>String(s.date||"")>=iso && (s.weh||[]).indexOf(id)>=0);
+}
+function fitErsatz(id, d){
+  const a=fitAchten(); let x=id;
+  for(let i=0;i<6;i++){
+    const u=FIT_UEB[x]; if(!u) return null;
+    if((u.b||[]).some(k=>a.indexOf(k)>=0) || fitSchmerz(x,d)){ if(!u.e) return null; x=u.e; continue; }
+    if(u.g.length && !gearHat(u.g)){ if(!u.o) return null; x=u.o; continue; }
+    return x;
+  }
+  return null;
+}
+/* ==========================================================================
+   STEIGERUNG ALS VORSCHLAG (v6.33)
+   --------------------------------------------------------------------------
+   Bis v6.32 stand hier bewusst keine Automatik, weil „ob ein Satz sauber war,
+   in keiner Zahl steht". Das gilt weiter — deshalb FRAGT die App nach jeder
+   Uebung, wie viele Wiederholungen noch gegangen waeren, und schlaegt nur vor.
+   Gewicht und Wiederholungen bleiben in jedem Satz frei einstellbar.
+     · oben angekommen in ALLEN Saetzen und noch Luft → Last eine Stufe hoch
+     · dazwischen → gleiche Last, eine Wiederholung mehr
+     · unter der Untergrenze → Last eine Stufe zurueck
+     · andere Phase, andere Wiederholungen → Last umgerechnet (Epley)
+   ========================================================================== */
+function fitVorschlag(id, w, leicht){
+  const u=FIT_UEB[id], l=fitLetzte(id), sek=u.t==="sek", band=u.l==="band", stufe=typeof u.l==="number"?u.l:0;
+  const r={kg:null, band:band?1:null, wdh:sek?25:w[0], txt:""};
+  if(!l){ r.txt=stufe?"Zum ersten Mal: so leicht, dass am Ende noch drei Wiederholungen gingen.":"Zum ersten Mal: ruhig und sauber."; return r; }
+  const e=l.e, res=e.rpe==null?1.5:10-e.rpe, z=e.ziel||w, saetze=(e.satz&&e.satz.length)?e.satz.map(x=>x.w):[e.reps||e.sek||w[0]];
+  const min=Math.min.apply(null,saetze), kg=e.weight||null, runden=x=>Math.max(0,Math.round(x/stufe)*stufe);
+  r.kg=kg; if(band) r.band=e.band||1;
+  if(sek){ r.wdh=Math.max(15,Math.min(45, e.rpe===10?min-5:min+5)); r.txt=r.wdh>min?"5 Sekunden länger als zuletzt.":"Wie zuletzt."; }
+  else if(z[0]!==w[0]||z[1]!==w[1]){
+    r.wdh=w[0]; r.txt="Neue Phase, neue Wiederholungszahl.";
+    if(kg&&stufe){ r.kg=Math.min(kg*1.25, kg*(1+(min+res)/30)/(1+(w[0]+2)/30)); r.kg=runden(r.kg); r.txt="Neue Phase: Gewicht aus deinen letzten Sätzen umgerechnet."; }
+  } else if(min>=w[1] && res>=1){
+    r.wdh=w[0];
+    if(kg&&stufe){ r.kg=kg+stufe; r.txt="Alle Sätze geschafft: "+fmtN(stufe,stufe%1?1:0)+" kg mehr."; }
+    else if(band&&r.band<3){ r.band++; r.txt="Alle Sätze geschafft: nächste Bandstärke."; }
+    else { r.wdh=w[1]; r.txt="Alle Sätze geschafft: jetzt drei Sekunden ablassen."; }
+  } else if(min<w[0]){
+    r.wdh=w[0]; if(kg&&stufe){ r.kg=Math.max(0,kg-stufe); r.txt="Zuletzt zu schwer: eine Stufe leichter."; }
+    else if(band&&r.band>1){ r.band--; r.txt="Zuletzt zu schwer: leichteres Band."; } else r.txt="Wie zuletzt.";
+  } else { r.wdh=Math.min(w[1],min+1); r.txt=r.wdh>min?"Eine Wiederholung mehr als zuletzt.":"Wie zuletzt, sauber bis zum Schluss."; }
+  if(leicht && !sek){ r.wdh=w[0]; if(r.kg&&stufe) r.kg=runden((z[0]===w[0]?Math.min(r.kg,kg):r.kg)*0.85); r.txt="Leichte Woche: bewusst weniger, damit du dich erholst."; }
+  /* Nach einer Schmerzpause vorsichtig zurueck, statt dort weiterzumachen. */
+  if(r.kg&&stufe && (DB.fitnessSessions||[]).some(s=>s.date>=l.date && (s.weh||[]).indexOf(id)>=0)){ r.kg=runden(Math.min(r.kg,kg)*0.8); r.wdh=w[0]; r.txt="Zurück nach der Schmerzpause: leichter beginnen."; }
+  if(r.kg===0) r.kg=null;
+  return r;
+}
+function fitHalten(id, sek, warm){ return {id, modus:"halten", sek, seiten:FIT_UEB[id].s?2:1, saetze:1, p:0, warm:!!warm}; }
+/* Dauer in Sekunden, wie der Ablauf sie wirklich braucht. */
+function fitDauer(items){
+  return items.reduce((a,it,i)=>{
+    if(it.modus==="halten") return a+FX_VOR+it.sek*it.seiten+(it.seiten-1)*FX_WECHSEL;
+    const eins=it.zeit ? (it.wdh+FX_WECHSEL)*it.seiten : it.wdh*(it.schnell?3:4)*it.seiten;
+    return a+25+it.saetze*eins+(it.saetze-(i===items.length-1?1:0))*it.p;
+  },0);
+}
+function fitEinheit(e, kurz, d){
+  const wo=fitWoche(d)||{nr:1, ph:FIT_PHASEN[0], leicht:false}, ph=wo.ph, items=[], da={};
+  (kurz?[["katzekuh",30]]:[["katzekuh",40],["hund",30],["ausfalldreh",25]]).forEach(x=>{
+    const id=fitErsatz(x[0],d); if(id&&!da[id]&&FIT_UEB[id].k==="yoga"){ da[id]=1; items.push(fitHalten(id,x[1],true)); } });
+  const plan=FIT_EINHEIT[e][ph.id], ziel=plan.length; let n=0;
+  plan.concat(FIT_RESERVE).forEach(x=>{
+    if(kurz ? fitDauer(items)>=FIT_KURZ : n>=ziel) return; const id=fitErsatz(x,d); if(!id||da[id]) return; da[id]=1; n++;
+    const u=FIT_UEB[id], schnell=u.k==="schnell", s=schnell?(ph.ss||3):ph.s;
+    const it={id, modus:"satz", schnell, zeit:u.t==="sek", seiten:u.s?2:1, p:kurz?45:ph.p, ziel:ph.w,
+      saetze:Math.max(kurz?2:1, Math.min(kurz?2:9, s-(wo.leicht?1:0)))};
+    if(schnell){ it.wdh=ph.sw||4; it.kg=null; it.txt="Volles Tempo, volle Pause. Hier zählt nicht die Ermüdung."; const l=fitLetzte(id); if(u.l==="band") it.band=(l&&l.e.band)||1; }
+    else Object.assign(it, fitVorschlag(id, ph.w, wo.leicht));
+    items.push(it);
   });
-  fitErinnerungBind();
+  return {art:"kraft", einheit:e, titel:"Kraft "+e, kurz:!!kurz, items, min:Math.round(fitDauer(items)/60),
+    w:(wo.leicht?"Leichte Woche · ":"")+ph.t+": "+ph.z};
+}
+/* Waehlt nach Laenge aus und verteilt die Zeit auf die Haltungen. */
+function yogaAblauf(id, min, d){
+  const a=FIT_ABLAUF[id], stufe=min<=10?1:(min<=20?2:3), da={}, roh=[];
+  a.l.forEach(x=>{ if(x[1]>stufe) return; const u=fitErsatz(x[0],d); if(!u||da[u]) return; da[u]=1; roh.push([u,x[2]]); });
+  let fest=0, teile=0; roh.forEach(x=>{ const s=FIT_UEB[x[0]].s?2:1; fest+=FX_VOR+(s-1)*FX_WECHSEL; teile+=s*x[1]; });
+  const eins=(min*60-fest)/teile, items=roh.map(x=>fitHalten(x[0], Math.max(20,Math.min(150,Math.round(eins*x[1]/5)*5)), false));
+  return {art:"yoga", ablauf:id, titel:id==="runde"?a.t:"Yoga "+a.t, items, min:Math.round(fitDauer(items)/60), stufe:min, w:a.w};
+}
+function fitNaechsteKraft(){ const l=fitKraftListe().filter(s=>s.einheit); return l.length&&l[l.length-1].einheit==="A"?"B":"A"; }
+function fitNaechsterAblauf(){
+  const l=fitSorted().filter(s=>FIT_YOGAFOLGE.indexOf(s.ablauf)>=0);
+  return l.length?FIT_YOGAFOLGE[(FIT_YOGAFOLGE.indexOf(l[l.length-1].ablauf)+1)%3]:"huefte";
+}
+function fitGruppe(t){ return /kraft/i.test(String(t||""))?"kraft":"yoga"; }
+/* Diese Woche: was war bis heute dran, was ist davon gemacht? Verglichen wird
+   die Art, nicht der Tag — wer die Montagseinheit am Dienstag macht, hat sie
+   gemacht. Tage vor dem Planstart zaehlen nicht als versaeumt. */
+function fitWochenstand(d){
+  const p=fitplanAll(), heute=d||new Date(), i=fitplanIdx(heute), mo=fitMontag(heute), r={kraft:{soll:0,faellig:0,ist:0},yoga:{soll:0,faellig:0,ist:0}};
+  Object.keys(p.tage||{}).forEach(k=>{ const t=p.tage[k]; if(!t||!t.art) return; const tag=new Date(mo); tag.setDate(mo.getDate()+(+k));
+    if(p.start && fitIso(tag)<p.start) return; const g=r[fitGruppe(t.art)]; g.soll++; if(+k<=i) g.faellig++; });
+  const ab=fitIso(mo), bis=fitIso(heute);
+  (DB.fitnessSessions||[]).forEach(s=>{ const x=String(s.date||""); if(x>=ab&&x<=bis&&s.type!=="Tennisarm") r[fitGruppe(s.type)].ist++; });
+  return r;
+}
+/* ==========================================================================
+   DIE EINHEIT DES TAGES (v6.33) — eine Antwort, kein Menue
+   Reihenfolge: erledigt → heute Runde gespielt → Turnier nah → heute geplant →
+   Versaeumtes dieser Woche → Ruhetag. Nie Kraft an zwei Tagen nacheinander.
+   ========================================================================== */
+function fitHeute(d){
+  const heute=d||new Date(), iso=fitIso(heute), g=new Date(heute); g.setDate(g.getDate()-1);
+  const p=fitplanAll(), sess=DB.fitnessSessions||[], ym=p.yogaMin||20;
+  const erl=sess.filter(s=>s.date===iso && s.type!=="Tennisarm");
+  if(erl.length) return {art:"fertig", titel:"Für heute erledigt", w:erl.map(fitName).join(" · "), naechste:fitNaechste(heute)};
+  if((DB.rounds||[]).some(r=>r && String(r.date||"").slice(0,10)===iso))
+    return Object.assign(yogaAblauf("runde",10,heute),{grund:"Du hast heute gespielt — zehn Minuten lösen, mehr nicht."});
+  const w=fitWochenstand(heute), t=p.tage[String(fitplanIdx(heute))], offen={kraft:w.kraft.faellig>w.kraft.ist, yoga:w.yoga.faellig>w.yoga.ist};
+  const gestern=sess.some(s=>s.type==="Kraft"&&s.date===fitIso(g)), tn=turnierNaehe(heute);
+  if(tn && (offen.kraft||offen.yoga)) return Object.assign(yogaAblauf("bws",10,heute),{grund:tn.text+" — heute nur locker beweglich bleiben, Kraft pausiert."});
+  const art=t&&t.art&&offen[fitGruppe(t.art)] ? fitGruppe(t.art) : (offen.kraft?"kraft":(offen.yoga?"yoga":null));
+  const nachgeholt=art && !(t&&t.art&&fitGruppe(t.art)===art);
+  if(art==="kraft" && !gestern) return Object.assign(fitEinheit(fitNaechsteKraft(),false,heute),{grund:nachgeholt?"Holst du aus dieser Woche nach.":"Heute im Plan."});
+  if(offen.yoga) return Object.assign(yogaAblauf(fitNaechsterAblauf(),ym,heute),{grund:art==="kraft"?"Gestern war Kraft — heute beweglich bleiben.":(nachgeholt?"Holst du aus dieser Woche nach.":"Heute im Plan.")});
+  return {art:"ruhe", titel:"Ruhetag", w:art==="kraft"?"Gestern war Kraft. Muskeln wachsen in der Pause.":"Nichts offen. Erholung gehört zum Plan.", naechste:fitNaechste(heute)};
+}
+function fitName(s){ return s.type==="Kraft"?("Kraft"+(s.einheit?" "+s.einheit:"")):(s.ablauf?FIT_ABLAUF[s.ablauf]&&(s.ablauf==="runde"?"Nach der Runde":"Yoga "+FIT_ABLAUF[s.ablauf].t):[s.type,s.source].filter(Boolean).join(" · ")); }
+function fitNaechste(d){
+  const p=fitplanAll(), i=fitplanIdx(d);
+  for(let n=1;n<=7;n++){ const t=p.tage[String((i+n)%7)]; if(t&&t.art) return (n===1?"Morgen":FITPLAN_TAGE[(i+n)%7])+": "+t.art; }
+  return "";
+}
+/* Der Plan traegt einen Stempel: Ein geloeschter Trainingstag kaeme sonst beim
+   naechsten Abgleich aus der Repo-Fassung zurueck (siehe `mergeDB`). */
+function fitPlanSichern(){ fitplanAll().updated=new Date().toISOString(); persist(); }
+function fitPlanStart(tage){
+  const p=fitplanAll(), min=p.yogaMin||20; p.start=todayISO(); p.tage={};
+  tage.kraft.forEach(i=>{ p.tage[String(i)]={art:"Kraft", min:35, note:"Golf-Plan"}; });
+  tage.yoga.forEach(i=>{ if(!p.tage[String(i)]) p.tage[String(i)]={art:"Yoga", min, note:"Golf-Plan"}; });
+  fitPlanSichern();
+}
+/* ==========================================================================
+   GEFUEHRTES TRAINING (v6.33)
+   --------------------------------------------------------------------------
+   `FX` ist die laufende Einheit. Zustaende (`FX.modus`):
+     bereit  Satz steht an, wartet auf „Satz fertig" (oder „Start" bei Zeit)
+     vor     einrichten, laeuft ab     halten  Haltung laeuft ab
+     pause   Satzpause laeuft ab       frage   „Wie viele waeren noch gegangen?"
+     fertig  gespeichert, Abschlussbild
+   ZEITEN SIND ZEITPUNKTE (`FX.bis`), keine heruntergezaehlten Zahlen: Ein
+   gedrosselter Takt verschiebt sonst jede Pause.
+   NACH JEDEM SCHRITT in `localStorage` (`fitLauf`): Ein Anruf oder ein Neustart
+   der App darf keine halbe Einheit kosten. In die Datenbank geht erst das
+   Ergebnis, einmal, mit fester Kennung.
+   ========================================================================== */
+let FX=null, _fxTakt=null, _fxAudio=null;
+/* Auskunft fuer den Pruefstand, wie `dbJetzt`. */
+function fxStand(){ return FX; }
+function fxIt(){ return FX&&FX.items[FX.i]; }
+function fxMerken(){ try{ if(FX&&FX.modus!=="fertig") localStorage.setItem("fitLauf",JSON.stringify(FX)); else localStorage.removeItem("fitLauf"); }catch(e){ logErr("fxMerken",e,true); } }
+function fxGemerkt(){ try{ const x=JSON.parse(localStorage.getItem("fitLauf")||"null"); if(x&&x.items&&Date.now()-x.zuletzt<432e5) return x; }catch(e){ logErr("fxGemerkt",e,true); } return null; }
+function fxTonart(){ return fitplanAll().ton||"stimme"; }
+function fxTon(hz, sek){
+  if(fxTonart()==="aus") return;
+  try{ const A=window.AudioContext||window.webkitAudioContext; if(!A) return; _fxAudio=_fxAudio||new A(); if(_fxAudio.state==="suspended") _fxAudio.resume();
+    const o=_fxAudio.createOscillator(), g=_fxAudio.createGain(), t=_fxAudio.currentTime; o.frequency.value=hz; o.connect(g); g.connect(_fxAudio.destination);
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+(sek||0.15)); o.start(t); o.stop(t+(sek||0.15)+0.05);
+  }catch(e){ logErr("fxTon",e,true); }
+  try{ if(navigator.vibrate) navigator.vibrate(sek>0.3?200:60); }catch(e){ logErr("fxTon:vibrate",e,true); }
+}
+function fxSag(text){
+  if(fxTonart()!=="stimme") return;
+  try{ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance) return; speechSynthesis.cancel();
+    const s=new SpeechSynthesisUtterance(text); s.lang="de-DE"; s.rate=0.95;
+    const v=speechSynthesis.getVoices().find(x=>/^de/i.test(x.lang)); if(v) s.voice=v; speechSynthesis.speak(s);
+  }catch(e){ logErr("fxSag",e,true); }
+}
+function fxModus(m, sek){ FX.modus=m; FX.dauer=sek||0; FX.bis=sek?Date.now()+sek*1000:0; FX.halt=0; FX.piep=9; fxMerken(); fxDraw(); }
+function fxOeffne(){
+  let el=document.getElementById("fx");
+  if(!el){ el=document.createElement("div"); el.id="fx"; el.className="fx"; document.body.appendChild(el); }
+  /* Kommt der Start aus einem offenen Blatt, erbt das Training dessen
+     Zurueck-Eintrag — `closeSheet` wuerde ihn sonst verspaetet abbauen. */
+  const erbt=_sheetHist; if(sheet.classList.contains("open")){ _sheetHist=false; closeSheet(); }
+  if(!erbt){ try{ history.pushState({fx:true},""); }catch(e){ logErr("fxOeffne",e,true); } }
+  el.classList.add("open"); document.documentElement.classList.add("sheet-open");
+  wakeAn("fitness"); clearInterval(_fxTakt); _fxTakt=setInterval(fxTick,250);
+}
+function fxStart(e){
+  FX={art:e.art, einheit:e.einheit||null, ablauf:e.ablauf||null, titel:e.titel, kurz:!!e.kurz, items:JSON.parse(JSON.stringify(e.items)),
+    i:0, satz:0, seite:0, log:{}, weh:[], aktiv:0, zuletzt:Date.now(), start:Date.now(), datum:todayISO(), id:"F"+Date.now()};
+  fxTon(660,0.12); fxOeffne(); fxBeginne();
+}
+function fxWeiter(){ const x=fxGemerkt(); if(!x) return; FX=x; FX.zuletzt=Date.now(); fxOeffne(); if(FX.modus==="frage") fxDraw(); else fxBeginne(); }
+function fxZu(){
+  clearInterval(_fxTakt); _fxTakt=null; FX=null; const el=document.getElementById("fx"); if(el){ el.classList.remove("open"); el.innerHTML=""; }
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){ logErr("fxZu",e,true); }
+  document.documentElement.classList.remove("sheet-open"); wakeAus("fitness");
+  _popEigen=true; try{ history.back(); }catch(e){ logErr("fxZu",e,true); } setTimeout(()=>{ _popEigen=false; },400);
+  renderAll();
+}
+function fxBeginne(){
+  const it=fxIt(); if(!it) return fxSchluss();
+  const u=FIT_UEB[it.id];
+  if(it.modus==="halten"){
+    fxSag(FX.seite?"Seite wechseln.":u.n+(it.seiten>1?", erste Seite. ":". ")+u.c[0]+".");
+    return fxModus("vor", FX.seite?FX_WECHSEL:FX_VOR);
+  }
+  if(FX.satz===0) fxSag(u.n+". "+(it.zeit?it.wdh+" Sekunden":it.wdh+" Wiederholungen")+(it.seiten>1?" je Seite":"")+".");
+  fxModus("bereit");
+}
+function fxAb(){
+  const it=fxIt(), m=FX.modus;
+  if(m==="vor"){ fxTon(880,0.35); return fxModus("halten", it.zeit?it.wdh:it.sek); }
+  if(m==="halten"){
+    fxTon(520,0.45);
+    if(FX.seite+1<it.seiten){ FX.seite++; if(it.zeit){ fxSag("Seite wechseln."); return fxModus("vor",FX_WECHSEL); } return fxBeginne(); }
+    FX.seite=0; return fxSatz();
+  }
+  if(m==="pause"){ fxTon(880,0.35); return fxBeginne(); }
+}
+function fxSatz(){
+  const it=fxIt(), l=FX.log[FX.i]=FX.log[FX.i]||{satz:[]};
+  l.satz.push({w:it.modus==="halten"?it.sek:it.wdh, kg:it.kg||null}); FX.satz++;
+  if(FX.satz<it.saetze) return fxModus("pause", it.p);
+  if(it.modus==="satz" && !it.schnell) return fxModus("frage");
+  fxNaechste();
+}
+function fxFrage(rpe){ (FX.log[FX.i]=FX.log[FX.i]||{satz:[]}).rpe=rpe; fxNaechste(); }
+function fxNaechste(){
+  const it=fxIt(); FX.i++; FX.satz=0; FX.seite=0; if(!fxIt()) return fxSchluss();
+  if(it&&it.modus==="satz"&&it.p){ const u=FIT_UEB[fxIt().id]; fxSag("Pause. Danach: "+u.n+"."); return fxModus("pause", it.p); }
+  fxBeginne();
+}
+function fxZurueck(){ if(FX.satz||FX.seite){ FX.satz=0; FX.seite=0; } else if(FX.i) FX.i--; delete FX.log[FX.i]; fxBeginne(); }
+function fxWeh(){
+  const it=fxIt(), u=FIT_UEB[it.id]; if(FX.weh.indexOf(it.id)<0) FX.weh.push(it.id);
+  toast("Übersprungen"+(u.e?" — zwei Wochen lang kommt dafür: "+FIT_UEB[u.e].n:"")); FX.i++; FX.satz=0; FX.seite=0; fxBeginne();
+}
+function fxHalt(){
+  if(!FX) return;
+  if(FX.halt){ FX.bis=Date.now()+FX.halt; FX.halt=0; } else if(FX.bis){ FX.halt=Math.max(1,FX.bis-Date.now()); FX.bis=0; }
+  fxMerken(); fxDraw();
+}
+function fxTick(){
+  if(!FX||FX.modus==="fertig") return; const jetzt=Date.now();
+  if(!FX.halt) FX.aktiv+=Math.min(90000,Math.max(0,jetzt-FX.zuletzt)); FX.zuletzt=jetzt;
+  if(!FX.bis) return; const rest=Math.ceil((FX.bis-jetzt)/1000);
+  if(rest<=0) return fxAb();
+  if(rest<=3 && rest<FX.piep){ FX.piep=rest; fxTon(660,0.1); }
+  const z=document.getElementById("fxZeit"); if(z) z.textContent=fxUhr(rest);
+  const b=document.getElementById("fxBalken"); if(b) b.style.width=Math.round((1-(FX.bis-jetzt)/(FX.dauer*1000))*1000)/10+"%";
+}
+function fxUhr(s){ return s<60?String(s):Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+/* Reine Funktion: aus der gelaufenen Einheit wird EIN Datensatz im selben
+   Format wie bei der Eingabe von Hand (`kraftVerlauf` liest beides). */
+function fxDatensatz(x){
+  const min=Math.max(1,Math.round(x.aktiv/60000)), r={id:x.id, type:x.art==="kraft"?"Kraft":"Yoga", date:x.datum, duration:min, gefuehrt:true, note:null, updated:new Date().toISOString()};
+  if(x.weh.length) r.weh=x.weh.slice();
+  if(x.art==="yoga") return Object.assign(r,{ablauf:x.ablauf, style:"Golf-Ablauf", source:"App", focus:FIT_ABLAUF[x.ablauf].t, feeling:x.gefuehl||null});
+  r.einheit=x.einheit; if(x.kurz) r.kurz=true; if(x.gefuehl) r.feeling=x.gefuehl; r.exercises=[];
+  x.items.forEach((it,i)=>{ const l=x.log[i]; if(!l||!l.satz.length||it.modus!=="satz") return;
+    const w=l.satz.map(s=>s.w), kg=l.satz.map(s=>s.kg||0), e={uid:it.id, name:FIT_UEB[it.id].n, sets:w.length, reps:null, weight:Math.max.apply(null,kg)||null, rpe:l.rpe||null, satz:l.satz};
+    if(it.zeit) e.sek=Math.round(w.reduce((a,b)=>a+b,0)/w.length); else e.reps=Math.round(w.reduce((a,b)=>a+b,0)/w.length);
+    if(!it.schnell) e.ziel=it.ziel; if(it.band) e.band=it.band; if(x.weh.indexOf(it.id)>=0) e.schmerz=true; r.exercises.push(e); });
+  return r;
+}
+function fxSpeichern(){
+  const r=fxDatensatz(FX), l=DB.fitnessSessions=DB.fitnessSessions||[], i=l.findIndex(s=>s.id===r.id);
+  if(i<0) l.push(r); else l[i]=r; persist(); return r;
+}
+function fxSchluss(){
+  if(!Object.keys(FX.log).length && !FX.weh.length){ toast("Nichts gemacht — nichts gespeichert"); FX.modus="fertig"; fxMerken(); return fxZu(); }
+  fxSpeichern(); fxTon(660,0.2); fxSag("Geschafft."); fxModus("fertig");
+}
+function fxAbbruch(){ if(!FX) return; if(FX.modus==="fertig") return fxZu(); if(FX.bis) fxHalt(); FX.frageEnde=true; fxDraw(); }
+function fxVerwerfen(){ FX.modus="fertig"; fxMerken(); fxZu(); }
+function fxStell(feld, um){
+  const it=fxIt(), u=FIT_UEB[it.id];
+  if(feld==="band") it.band=Math.max(1,Math.min(3,(it.band||1)+um));
+  else if(feld==="kg") it.kg=Math.max(0,Math.round(((it.kg||0)+um*u.l)*4)/4)||null;
+  else it.wdh=Math.max(1,it.wdh+um*(it.zeit?5:1));
+  fxMerken(); fxDraw(true);
+}
+function fxStepper(lab, feld, wert){
+  return `<div class="fx-st"><span>${lab}</span><div><button type="button" data-st="${feld}" data-um="-1" aria-label="${lab} weniger">−</button>${wert}<button type="button" data-st="${feld}" data-um="1" aria-label="${lab} mehr">+</button></div></div>`;
+}
+function fxAktion(){
+  const it=fxIt(), m=FX.modus, u=FIT_UEB[it.id], laeuft=m==="vor"||m==="halten"||m==="pause";
+  const uhr=laeuft?`<div class="fx-uhr${m==="halten"?" an":""}"><b id="fxZeit">${fxUhr(Math.ceil((FX.halt||FX.bis-Date.now())/1000))}</b><span>${FX.halt?"Angehalten":m==="vor"?"Einrichten":m==="pause"?"Pause":it.seiten>1?"Seite "+(FX.seite+1)+" von 2":"Halten"}</span></div><div class="fx-bar"><i id="fxBalken"></i></div>`:"";
+  const halt=`<button class="btn sec" type="button" data-fx="halt">${FX.halt?"Weiter":"Anhalten"}</button>`;
+  if(m==="pause") return uhr+`<div class="fx-zwei"><button class="btn sec" type="button" data-fx="plus">+30 Sekunden</button><button class="btn" type="button" data-fx="ab">Weiter</button></div>`;
+  if(laeuft) return uhr+`<div class="fx-zwei">${halt}<button class="btn sec" type="button" data-fx="${it.modus==="halten"?"skip":"ab"}">${it.modus==="halten"?"Nächste Haltung":"Vorspulen"}</button></div>`;
+  if(m==="frage") return `<div class="fx-frage">Wie viele hättest du noch sauber geschafft?</div><div class="fx-drei"><button class="btn sec" type="button" data-rpe="10">Keine</button><button class="btn sec" type="button" data-rpe="8.5">1 bis 2</button><button class="btn sec" type="button" data-rpe="7">3 und mehr</button></div>`;
+  const last=u.l==="band"?fxStepper("Band","band",`<b>${FIT_BAND[it.band||1]}</b>`):(typeof u.l==="number"&&!it.schnell?fxStepper("Gewicht","kg",`<label><input id="fxKg" inputmode="decimal" aria-label="Gewicht in kg" value="${it.kg?String(it.kg).replace(".",","):""}" placeholder="0"> kg</label>`):"");
+  return `<div class="fx-sts">${last}${fxStepper(it.zeit?"Sekunden":"Wiederholungen","wdh",`<b>${it.wdh}</b>`)}</div><button class="btn fx-gross" type="button" data-fx="${it.zeit?"los":"satz"}">${it.zeit?"Start":"Satz "+(FX.satz+1)+" fertig"}</button>`;
+}
+function fxDraw(nurUnten){
+  const el=document.getElementById("fx"); if(!el||!FX) return;
+  if(FX.modus==="fertig"){ el.innerHTML=fxFertigHtml(); fxBind(el); return; }
+  const it=fxIt(); if(!it) return; const u=FIT_UEB[it.id], unten=fxAktion();
+  if(nurUnten){ const x=el.querySelector(".fx-unten"); if(x){ x.innerHTML=unten; fxBind(el); return; } }
+  const ges=FX.items.length, kopf=it.warm?"Aufwärmen":it.modus==="satz"?"Satz "+Math.min(FX.satz+1,it.saetze)+" von "+it.saetze+(it.seiten>1?" · je Seite":""):"Haltung "+(FX.i+1)+" von "+ges;
+  const leg=FX.modus==="pause"&&FX.satz===0;
+  el.innerHTML=`<div class="fx-top"><button type="button" data-fx="ende" aria-label="Beenden">✕</button><div class="fx-seg">${FX.items.map((x,i)=>`<i class="${i<FX.i?"on":i===FX.i?"nun":""}"></i>`).join("")}</div>
+      <button type="button" data-fx="ton" aria-label="Ton: ${fxTonart()}">${{stimme:"🔊",ton:"🔔",aus:"🔇"}[fxTonart()]}</button></div>
+    <div class="fx-mitte"><div class="fx-bild">${fitFigur(it.id)}</div><div class="fx-kopf">${leg?"Als Nächstes · ":""}${kopf}</div><h2>${esc(u.n)}</h2>
+      ${it.modus==="satz"&&it.txt&&FX.satz===0?`<p class="fx-tipp">${esc(it.txt)}</p>`:""}<ul>${u.c.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>
+    <div class="fx-unten">${unten}</div>
+    <div class="fx-fuss"><button type="button" data-fx="zurueck">Zurück</button><button type="button" data-fx="weh">Tut weh</button><button type="button" data-fx="skip">Überspringen</button></div>
+    ${FX.frageEnde?`<div class="fx-modal"><div class="card pad"><h2>Training beenden?</h2><button class="btn" type="button" data-fx="bleib">Weiter trainieren</button><button class="btn sec" type="button" data-fx="schluss">Beenden und speichern</button><button class="btn ghost" type="button" data-fx="weg">Verwerfen</button></div></div>`:""}`;
+  fxBind(el);
+}
+function fxFertigHtml(){
+  const r=fxDatensatz(FX), ex=r.exercises||[], vol=Math.round(kraftVolume(r));
+  const zeilen=ex.map(e=>`<div class="row"><div class="grow"><div class="r-t">${esc(e.name)}</div><div class="r-s">${e.satz.map(s=>s.w+(e.sek?" s":"")+(s.kg?" × "+String(s.kg).replace(".",",")+" kg":"")).join(" · ")}</div></div></div>`).join("");
+  return `<div class="fx-mitte fx-ende"><div class="fx-haken">✓</div><h2>${esc(FX.titel)} geschafft</h2><p>${r.duration} Minute${r.duration===1?"":"n"}${ex.length?" · "+ex.reduce((a,e)=>a+e.sets,0)+" Sätze":" · "+Object.keys(FX.log).length+" Haltungen"}${vol?" · "+vol.toLocaleString("de-DE")+" kg bewegt":""}. Ist gespeichert.</p>
+    ${zeilen?`<div class="card">${zeilen}</div>`:""}<div class="fx-frage">Wie hat es sich angefühlt?</div><div class="fx-fuenf">${[1,2,3,4,5].map(n=>`<button type="button" data-gef="${n}" class="${FX.gefuehl===n?"on":""}">${n}</button>`).join("")}</div><div class="r-s" style="text-align:center">1 zäh · 5 richtig gut</div></div>
+    <div class="fx-unten"><button class="btn fx-gross" type="button" data-fx="zu">Fertig</button></div>`;
+}
+function fxBind(el){
+  const tun={halt:fxHalt, ab:()=>{ if(FX.halt) fxHalt(); fxAb(); }, plus:()=>{ FX.bis+=30000; FX.dauer+=30; fxMerken(); fxTick(); }, satz:fxSatz, los:()=>fxModus("vor",FX_WECHSEL), zurueck:fxZurueck, weh:fxWeh,
+    skip:()=>{ FX.i++; FX.satz=0; FX.seite=0; fxBeginne(); }, ende:fxAbbruch, bleib:()=>{ FX.frageEnde=false; if(FX.halt) fxHalt(); else fxDraw(); }, schluss:()=>{ FX.frageEnde=false; fxSchluss(); }, weg:fxVerwerfen, zu:fxZu,
+    ton:()=>{ const f=["stimme","ton","aus"], p=fitplanAll(); p.ton=f[(f.indexOf(fxTonart())+1)%3]; fitPlanSichern(); toast({stimme:"Ansage und Ton",ton:"Nur Ton",aus:"Stumm"}[p.ton]); fxDraw(); }};
+  el.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>tun[b.dataset.fx]());
+  el.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>fxStell(b.dataset.st,+b.dataset.um));
+  el.querySelectorAll("[data-rpe]").forEach(b=>b.onclick=()=>fxFrage(+b.dataset.rpe));
+  el.querySelectorAll("[data-gef]").forEach(b=>b.onclick=()=>{ FX.gefuehl=+b.dataset.gef; fxSpeichern(); fxDraw(); });
+  const kg=el.querySelector("#fxKg"); if(kg) kg.oninput=()=>{ const v=num(kg.value); fxIt().kg=v>0?v:null; fxMerken(); };
+}
+/* Handy weggelegt oder Anruf: Eine Haltung, die niemand sieht, soll nicht
+   weiterzaehlen. Die Satzpause laeuft dagegen weiter — sie ist echte Zeit. */
+document.addEventListener("visibilitychange",()=>{
+  if(FX && document.visibilityState==="hidden" && FX.bis && (FX.modus==="vor"||FX.modus==="halten")) fxHalt(); });
+/* ==========================================================================
+   ANSICHT „HEUTE" (v6.33)
+   ========================================================================== */
+let fitWahl=null;       // selbst gewaehlte Einheit statt der des Tages
+function fitGewaehlt(){
+  if(!fitWahl) return null;
+  return fitWahl.art==="kraft"?fitEinheit(fitWahl.id,fitWahl.kurz):yogaAblauf(fitWahl.id,fitWahl.min);
+}
+function fitReihe(items){
+  return `<div class="ft-reihe">${items.filter(it=>!it.warm).map(it=>`<button type="button" data-ueb="${it.id}">${fitFigur(it.id,true)}<span>${esc(FIT_UEB[it.id].n)}</span></button>`).join("")}</div>`;
+}
+function fitKarte(e){
+  if(e.art==="ruhe"||e.art==="fertig") return `<div class="card pad ft-held"><div class="ft-gr">${e.art==="fertig"?"✓":"😌"}</div><h2>${esc(e.titel)}</h2><p>${esc(e.w)}</p>${e.naechste?`<p class="r-s">${esc(e.naechste)}</p>`:""}</div>`;
+  const laenge=e.art==="kraft"?[["voll","Ganze Einheit",!e.kurz],["kurz","15 Minuten",e.kurz]]:[10,20,30].map(m=>[String(m),m+" min",e.stufe===m]);
+  const n=e.items.filter(i=>!i.warm).length;
+  return `<div class="card pad ft-held"><h2>${esc(e.titel)}</h2><p class="ft-zahl"><b>${e.min} min</b> · ${n} ${e.art==="kraft"?"Übungen":"Haltungen"}</p><p>${esc(e.grund||e.w)}</p>${fitReihe(e.items)}
+    <div class="ft-chips">${laenge.map(l=>`<button type="button" data-lang="${l[0]}" class="${l[2]?"on":""}">${l[1]}</button>`).join("")}</div><button class="btn fx-gross" type="button" id="ftStart">Starten</button></div>`;
+}
+/* Letzte Dauer aus derselben Quelle, sonst ein ueblicher Wert. */
+function fitSchnell(was){
+  const k=was==="kurs"?{source:"SV Fehmarn", style:"Kurs", min:60}:{source:"Down Dog", style:"Hatha", min:20};
+  const alt=fitSorted().filter(s=>s.source===k.source&&s.duration).pop();
+  const r={id:"F"+Date.now(), type:"Yoga", date:todayISO(), style:(alt&&alt.style)||k.style, source:k.source, duration:(alt&&alt.duration)||k.min, feeling:null, focus:null, note:null, updated:new Date().toISOString()};
+  (DB.fitnessSessions=DB.fitnessSessions||[]).push(r); persist(); renderAll();
+  toast(k.source+", "+r.duration+" min eingetragen", {label:"Ändern", fn:()=>openYogaEditor(r.id)}); return r;
 }
 function renderFitness(){
+  const p=fitplanAll(), wo=fitWoche(), lauf=fxGemerkt(), tag=fitHeute(), e=fitGewaehlt()||tag, w=fitWochenstand();
+  const soll=w.kraft.soll+w.yoga.soll, ist=Math.min(w.kraft.soll,w.kraft.ist)+Math.min(w.yoga.soll,w.yoga.ist);
+  let h="";
+  if(lauf) h+=`<div class="card pad ft-lauf"><div><b>${esc(lauf.titel)}</b><div class="r-s">unterbrochen bei Übung ${lauf.i+1} von ${lauf.items.length}</div></div><button class="btn xs" type="button" id="ftWeiter">Fortsetzen</button></div>`;
+  if(!p.start && !fitWahl) h+=fitStartHtml();
+  else {
+    h+=wo?`<div class="ft-woche"><span>${wo.nr>12?"Saison · erhalten":"Woche "+wo.nr+" von 12 · "+wo.ph.t}${wo.leicht?" · leichte Woche":""}</span><span>${ist} von ${soll} Einheiten</span></div>`:"";
+    h+=fitKarte(e);
+  }
+  h+=`<div class="eyebrow">${!p.start?"Nur heute etwas machen":e.art==="ruhe"||e.art==="fertig"?"Trotzdem trainieren":"Lieber etwas anderes"}</div><div class="ft-chips ft-links">${[["kraft","A","Kraft A"],["kraft","B","Kraft B"]].concat(Object.keys(FIT_ABLAUF).map(k=>["yoga",k,FIT_ABLAUF[k].t])).map(x=>`<button type="button" data-wahl="${x[0]}:${x[1]}" class="${fitWahl&&fitWahl.id===x[1]?"on":""}">${esc(x[2])}</button>`).join("")}${fitWahl&&p.start?`<button type="button" data-wahl="">Zurück zum Plan</button>`:""}</div>
+    <div class="eyebrow">Woanders trainiert?</div><div class="grid2"><button class="btn sec" type="button" id="ftDog">Down Dog</button><button class="btn sec" type="button" id="ftKurs">Kurs SV Fehmarn</button></div>
+    <p class="note">Ein Tipp trägt die Einheit für heute ein.</p>`;
+  if(p.start && fitTestFaellig()) h+=`<div class="card"><div class="row" onclick="setView('fitfort')"><div class="grow"><div class="r-t">Testtag fällig</div><div class="r-s">Vier Messungen, zehn Minuten</div></div><div class="chev">›</div></div></div>`;
+  const v=$("#v-fitness"); v.innerHTML=h;
+  const an=(id,fn)=>{ const b=document.getElementById(id); if(b) b.onclick=fn; };
+  an("ftWeiter",fxWeiter); an("ftDog",()=>fitSchnell("dog")); an("ftKurs",()=>fitSchnell("kurs"));
+  an("ftStart",()=>{ const los=e; if(lauf&&!confirm("Die unterbrochene Einheit wird verworfen. Neu starten?")) return; fitWahl=null; fxStart(los); });
+  v.querySelectorAll("[data-ueb]").forEach(b=>b.onclick=()=>openFitUebung(b.dataset.ueb));
+  v.querySelectorAll("[data-wahl]").forEach(b=>b.onclick=()=>{ const x=b.dataset.wahl.split(":"); fitWahl=x[0]?{art:x[0],id:x[1],min:p.yogaMin||20}:null; renderFitness(); window.scrollTo(0,0); });
+  v.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{ const l=b.dataset.lang; fitWahl=e.art==="kraft"?{art:"kraft",id:e.einheit,kurz:l==="kurz"}:{art:"yoga",id:e.ablauf,min:+l}; renderFitness(); });
+  fitStartBind(v);
+}
+let _fitTage={kraft:[0,4],yoga:[2,6]};
+function fitAchtenHtml(){
+  const a=fitAchten();
+  return `<div class="ft-chips ft-links">${FIT_KOERPER.map(k=>`<button type="button" data-acht="${k[0]}" class="${a.indexOf(k[0])>=0?"on":""}" aria-pressed="${a.indexOf(k[0])>=0}">${k[1]}</button>`).join("")}</div>`;
+}
+function fitAchtenBind(v, neu){ v.querySelectorAll("[data-acht]").forEach(b=>b.onclick=()=>{ const p=fitplanAll(); p.achten=Object.assign({},p.achten); p.achten[b.dataset.acht]=!p.achten[b.dataset.acht]; fitPlanSichern(); neu(); }); }
+function fitTageHtml(t){
+  return ["kraft","yoga"].map(g=>`<div class="ft-tage"><span>${g==="kraft"?"Kraft":"Yoga"}</span>${FITPLAN_TAGE.map((n,i)=>`<button type="button" data-tag="${g}:${i}" class="${t[g].indexOf(i)>=0?"on":""}" aria-label="${g==="kraft"?"Kraft":"Yoga"} ${n}" aria-pressed="${t[g].indexOf(i)>=0}">${n.slice(0,2)}</button>`).join("")}</div>`).join("");
+}
+function fitStartHtml(){
+  return `<div class="card pad ft-held"><h2>12 Wochen bis zum Saisonstart</h2><p>Zweimal Kraft, zweimal Yoga pro Woche, je 20 bis 40 Minuten. Erst Grundlage, dann Kraft, dann Schnellkraft.</p>${fitTageHtml(_fitTage)}
+    <p class="ft-frage">Worauf Rücksicht nehmen?</p>${fitAchtenHtml()}<p class="r-s">Übungen, die diese Stelle belasten, werden ausgetauscht.</p><button class="btn fx-gross" type="button" id="ftPlan">Plan starten</button></div>`;
+}
+function fitTagUm(t, g, i){ const a=t[g], b=t[g==="kraft"?"yoga":"kraft"], n=a.indexOf(i); if(n>=0) a.splice(n,1); else { a.push(i); a.sort(); if(b.indexOf(i)>=0) b.splice(b.indexOf(i),1); } }
+function fitStartBind(v){
+  const b=document.getElementById("ftPlan"); if(!b) return;
+  v.querySelectorAll("[data-tag]").forEach(x=>x.onclick=()=>{ const t=x.dataset.tag.split(":"); fitTagUm(_fitTage,t[0],+t[1]); renderFitness(); });
+  fitAchtenBind(v, renderFitness);
+  b.onclick=()=>{ if(!_fitTage.kraft.length&&!_fitTage.yoga.length){ toast("Mindestens einen Tag wählen"); return; } fitPlanStart(_fitTage); renderFitness(); window.scrollTo(0,0); toast("Plan läuft"); };
+}
+function openFitUebung(id){
+  const u=FIT_UEB[id], l=fitLetzte(id), e=l&&l.e, er=u.e&&FIT_UEB[u.e];
+  openSheet(`<h2>${esc(u.n)}</h2><div class="ft-gross">${fitFigur(id)}</div><p>${esc(u.w)}</p><ul class="ft-ul">${u.c.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+    ${e?`<p class="r-s">Zuletzt am ${fmtDate(l.date)}: ${e.sets} × ${e.sek?e.sek+" s":e.reps}${e.weight?" mit "+String(e.weight).replace(".",",")+" kg":""}</p>`:""}
+    ${u.b.length?`<p class="r-s">Belastet: ${u.b.map(k=>FIT_KOERPER.find(x=>x[0]===k)[1]).join(", ")}.${er?" Ersatz: "+esc(er.n)+".":""}</p>`:""}`);
+}
+/* ==========================================================================
+   FORTSCHRITT: VIER TESTS ALLE SECHS WOCHEN (v6.33)
+   --------------------------------------------------------------------------
+   Ausgewaehlt nach dem, was mit Schlaegerkopfgeschwindigkeit zusammenhaengt
+   (Meta-Analyse 2024, PMC11239735): Sprungimpuls und explosive Kraft des
+   Oberkoerpers staerker als reine Kraft; Beweglichkeit fuer sich genommen
+   ohne gesicherten Zusammenhang — sie steht dabei, weil der Schwung sie
+   braucht, nicht weil sie Tempo bringt.
+   Das Driver-Tempo kommt aus den Launch-Monitor-Sitzungen; nur wer keine hat,
+   traegt es von Hand ein. Massstab ist die eigene Erstmessung.
+   ========================================================================== */
+const FIT_TESTS=[["fitSprung","sprung","Strecksprung","cm"],["fitWurf","wurfsitz","Medizinballwurf im Sitzen","m"],["mobRotation","drehsitz","Rumpfdrehung im Sitzen","Grad"],["fitDriver","schwung","Driver-Tempo","mph"]];
+function fitDriverTempo(){
+  const r=testsFor("fitDriver").filter(t=>t.total>0).map(t=>({date:String(t.date).slice(0,10), v:t.total}));
+  lmSessionsSorted().forEach(s=>{ if(typeof lmAus!=="undefined"&&lmAus&&lmAus.has&&lmAus.has(s.id)) return;
+    const a=(s.shots||[]).filter(x=>x&&isFinite(x.clubSpeed)&&+x.clubSpeed>0&&(x.club?clubNorm(x.club)==="driver":false)).map(x=>+x.clubSpeed);
+    if(a.length>=3) r.push({date:String(s.date).slice(0,10), v:Math.round(_fitMedian(a)*10)/10, n:a.length}); });
+  return r.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function fitTestReihen(){
+  return FIT_TESTS.map(t=>{ const w=t[0]==="fitDriver"?fitDriverTempo():testsFor(t[0]).filter(x=>x.total>0).map(x=>({date:String(x.date).slice(0,10), v:x.total}));
+    const l=w[w.length-1]; return {key:t[0], fig:t[1], label:t[2], unit:t[3], w, erst:w[0]||null, letzt:l||null, faellig:!l||daysSince(l.date)>=MOB_TAKT_TAGE}; });
+}
+function fitTestFaellig(){ return fitTestReihen().some(r=>r.key!=="fitDriver"&&r.faellig); }
+function fitTestHtml(){
+  const f=(v,u)=>fmtN(v,u==="m"?2:(u==="mph"?1:0))+" "+u;
+  return `<div class="card">${fitTestReihen().map(r=>{ const d=r.w.length>1?r.letzt.v-r.erst.v:null;
+    return `<div class="row"><div class="ft-mini">${fitFigur(r.fig,true)}</div><div class="grow"><div class="r-t">${esc(r.label)}</div><div class="r-s">${r.letzt?f(r.letzt.v,r.unit)+" · "+fmtDate(r.letzt.date)+(r.faellig?" · fällig":""):"noch nicht gemessen"}</div></div>
+      ${d!=null?`<b class="${d>0?"up":d<0?"down":""}">${d>0?"+":""}${f(d,r.unit)}</b>`:""}<button class="btn xs sec" type="button" data-test="${r.key}">Messen</button></div>`; }).join("")}</div>`;
+}
+function fitWochenHtml(){
+  const mo=fitMontag(new Date()), w=[]; for(let i=11;i>=0;i--){ const a=new Date(mo); a.setDate(mo.getDate()-7*i); const b=new Date(a); b.setDate(a.getDate()+6);
+    const s=(DB.fitnessSessions||[]).filter(x=>x.date>=fitIso(a)&&x.date<=fitIso(b)&&x.type!=="Tennisarm"); w.push({k:s.filter(x=>x.type==="Kraft").length, y:s.filter(x=>x.type!=="Kraft").length, a}); }
+  if(!w.some(x=>x.k+x.y)) return `<div class="card pad"><p class="note" style="margin:0">In den letzten zwölf Wochen gab es keine Einheit. Mit der ersten füllt sich das Diagramm.</p></div>`;
+  const max=Math.max(4,...w.map(x=>x.k+x.y));
+  return `<div class="card pad"><div class="ft-saeulen" role="img" aria-label="Einheiten je Woche, letzte zwölf Wochen: ${w.map(x=>x.k+x.y).join(", ")}">${w.map(x=>`<div><i class="y" style="height:${x.y/max*100}%"></i><i class="k" style="height:${x.k/max*100}%"></i></div>`).join("")}</div>
+    <div class="ft-achse"><span>${fmtDate(fitIso(w[0].a))}</span><span>diese Woche</span></div><div class="legend"><span><i style="background:var(--pine)"></i>Kraft</span><span><i style="background:var(--gold)"></i>Yoga</span></div></div>`;
+}
+function renderFitfort(){
   const all=fitSorted();
-  const yoga=all.filter(s=>s.type!=="Kraft");
-  const totalMin=yoga.reduce((a,s)=>a+(s.duration||0),0);
-  const feelings=yoga.map(s=>s.feeling).filter(x=>x!=null);
-  const last=all[all.length-1];
-  const l30=all.filter(s=>daysSince(s.date)!=null&&daysSince(s.date)<=30).length;
-  let h=prepQuoteHtml()
-    +`<div class="eyebrow">Bringt das Training etwas?</div>`+fitnessWirkungHtml()
-    +`<div class="eyebrow">Beweglichkeit · gegen die eigene Baseline</div>`+mobBaselineHtml()
-    +`<div class="eyebrow">Fitness · Überblick</div>
-  <div class="grid2">
-    <div class="card kpi"><div class="lab">Einheiten gesamt</div><div class="val tnum">${all.length}</div><div class="sub">letzte 30 Tage: ${l30}</div></div>
-    <div class="card kpi"><div class="lab">Yoga-Minuten</div><div class="val tnum">${totalMin}<small>min</small></div><div class="sub">Ø ${yoga.length?Math.round(totalMin/yoga.length):0} min/Einheit</div></div>
-    <div class="card kpi"><div class="lab">Ø Empfindung</div><div class="val tnum">${feelings.length?(feelings.reduce((a,b)=>a+b,0)/feelings.length).toFixed(1).replace(".",","):"–"}<small>/5</small></div></div>
-    <div class="card kpi"><div class="lab">Tage seit letzter</div><div class="val tnum">${last?daysSince(last.date):"–"}</div><div class="sub">${last?FIT_ICON[last.type]+" "+fmtDate(last.date):""}</div></div>
-  </div>
-  <div class="grid2" style="margin-top:12px">
-    <button class="btn" id="addYoga">🧘 Yoga / Mobilität</button>
-    <button class="btn gold" id="addKraft">🏋️ Krafttraining</button>
-  </div>`;
-  /* KRAFTVERLAUF VOR DEN YOGA-MINUTEN (v4.13): Er beantwortet die Frage, die
-     man sich beim Krafttraining stellt. Die Minuten je Yoga-Einheit sind eine
-     Fleiss-, keine Fortschrittsgroesse. */
+  let h=`<div class="eyebrow">Testtag · alle sechs Wochen</div>${fitTestHtml()}<p class="note">Rechts steht die Veränderung zur ersten Messung. Beim Driver zählen Launch-Monitor-Sitzungen mit mindestens drei Schlägen automatisch.</p>
+    <div class="eyebrow">Einheiten je Woche</div>${fitWochenHtml()}`+kraftVerlaufHtml()
+    +`<div class="eyebrow">Bringt das Training etwas?</div>${fitnessWirkungHtml()}${prepQuoteHtml()}
+    <details class="card pad ft-mehr"><summary>Beweglichkeit · gegen die eigene Baseline</summary>${mobBaselineHtml()}</details>
+    <div class="eyebrow">Alle Einheiten</div>`;
+  h+=all.length?`<div class="card">${all.slice().reverse().map(s=>{ const kr=s.type==="Kraft", sub=kr?`${(s.exercises||[]).length} Übungen${s.duration?" · "+s.duration+" min":""}`:`${[s.style,s.ablauf?null:s.source].filter(Boolean).join(" · ")}${s.duration?" · "+s.duration+" min":""}`;
+    return `<div class="row" onclick="openFitnessDetail('${esc(s.id)}')"><div class="ico" style="background:var(--surface2)">${FIT_ICON[s.type]||"🧘"}</div><div class="grow"><div class="r-t">${esc(fitName(s)||s.type)}</div><div class="r-s">${fmtDate(s.date)} · ${esc(sub)}</div></div><div class="chev">›</div></div>`; }).join("")}</div>`
+    :`<div class="card"><div class="empty">Noch keine Einheit erfasst.</div></div>`;
+  h+=`<div class="grid2" style="margin-top:12px"><button class="btn sec" type="button" id="addYoga">Yoga nachtragen</button><button class="btn sec" type="button" id="addKraft">Kraft nachtragen</button></div>`;
+  const v=$("#v-fitfort"); v.innerHTML=h; $("#addYoga").onclick=()=>openYogaEditor(-1); $("#addKraft").onclick=()=>openKraftEditor(-1);
+  v.querySelectorAll("[data-test]").forEach(b=>b.onclick=()=>openTest(b.dataset.test));
+}
+function renderFitplan(){
+  const p=fitplanAll(), wo=fitWoche(), v=$("#v-fitplan"), t={kraft:[],yoga:[]};
+  Object.keys(p.tage).forEach(k=>{ if(p.tage[k]&&p.tage[k].art) t[fitGruppe(p.tage[k].art)].push(+k); });
+  const nr=wo?wo.nr:0, w=fitWochenstand();
+  const phasen=FIT_PHASEN.slice(0,3).map(f=>`<div class="ft-ph${nr>=f.von&&nr<=f.bis?" on":""}"><b>${f.t}</b><span class="r-s">${esc(f.z)}</span><div>${[0,1,2,3].map(i=>`<i class="${nr>f.von+i?"war":nr===f.von+i?"nun":""}${i===3?" leicht":""}">${f.von+i}</i>`).join("")}</div></div>`).join("");
+  v.innerHTML=(wo?`<div class="eyebrow">${nr>12?"Saison · erhalten":"Woche "+nr+" von 12"}</div>`:`<div class="eyebrow">12-Wochen-Plan</div>`)
+    +`<div class="card pad">${phasen}<p class="note" style="margin-bottom:0">Woche 4, 8 und 12 sind bewusst leichter. Zwei Tage vor einem Turnier pausiert die Kraft.</p></div>`
+    +(wo?`<div class="eyebrow">Diese Woche</div><div class="card pad"><div class="ft-woche" style="margin:0"><span>Kraft ${w.kraft.ist} von ${w.kraft.soll}</span><span>Yoga ${w.yoga.ist} von ${w.yoga.soll}</span></div></div>
+      <div class="eyebrow">Meine Tage</div><div class="card pad">${fitTageHtml(t)}<div class="ft-tage"><span>Dauer</span></div><div class="ft-chips ft-links">${[10,20,30].map(m=>`<button type="button" data-ym="${m}" class="${(p.yogaMin||20)===m?"on":""}">Yoga ${m} min</button>`).join("")}</div></div>
+      <div class="eyebrow">Rücksicht nehmen auf</div><div class="card pad">${fitAchtenHtml()}<p class="r-s" style="margin-bottom:0">Übungen, die diese Stelle belasten, werden ausgetauscht. Bei anhaltenden Schmerzen bitte abklären lassen.</p></div>`
+      :`<button class="btn" type="button" onclick="setView('fitness')">Plan einrichten</button>`)
+    +`<div class="card" style="margin-top:16px"><div class="row" onclick="setView('programm')"><div class="grow"><div class="r-t">Alle Übungen</div><div class="r-s">${Object.keys(FIT_UEB).filter(k=>FIT_UEB[k].k!=="test").length} mit Zeichnung und Hinweisen</div></div><div class="chev">›</div></div>
+      <div class="row" onclick="setView('gear')"><div class="grow"><div class="r-t">Meine Geräte</div><div class="r-s">Fehlt eines, kommt eine andere Übung</div></div><div class="chev">›</div></div></div>`
+    +fitErinnerungHtml()+(wo?`<button class="btn ghost" type="button" id="ftNeu" style="margin-top:16px">Plan neu beginnen</button>`:"");
+  v.querySelectorAll("[data-tag]").forEach(b=>b.onclick=()=>{ const x=b.dataset.tag.split(":"), i=+x[1]; fitTagUm(t,x[0],i);
+    const da=t[x[0]].indexOf(i)>=0; if(da) p.tage[String(i)]={art:x[0]==="kraft"?"Kraft":"Yoga", min:x[0]==="kraft"?35:(p.yogaMin||20), note:"Golf-Plan"}; else delete p.tage[String(i)]; fitPlanSichern(); renderFitplan(); });
+  v.querySelectorAll("[data-ym]").forEach(b=>b.onclick=()=>{ p.yogaMin=+b.dataset.ym; Object.values(p.tage).forEach(x=>{ if(x&&fitGruppe(x.art)==="yoga") x.min=p.yogaMin; }); fitPlanSichern(); renderFitplan(); });
+  fitAchtenBind(v, renderFitplan); fitErinnerungBind();
+  const n=document.getElementById("ftNeu"); if(n) n.onclick=()=>{ if(confirm("Den Plan wieder bei Woche 1 beginnen? Deine Einheiten bleiben erhalten.")){ p.start=todayISO(); fitPlanSichern(); renderFitplan(); toast("Woche 1 beginnt"); } };
+}
+function fitBibliothekHtml(){
+  return [["kraft","Kraft"],["schnell","Schnellkraft"],["yoga","Yoga und Beweglichkeit"]].map(g=>`<div class="eyebrow">${g[1]}</div><div class="ft-gitter">${Object.keys(FIT_UEB).filter(k=>FIT_UEB[k].k===g[0]).map(k=>`<button type="button" class="card" data-ueb="${k}">${fitFigur(k,true)}<span>${esc(FIT_UEB[k].n)}</span></button>`).join("")}</div>`).join("");
+}
+/* KRAFTVERLAUF (v4.13, eigene Funktion seit v6.33). Er beantwortet die Frage,
+   die man sich beim Krafttraining stellt. Die Kurve der Yoga-Minuten ist auf
+   Wunsch entfallen: Minuten sind eine Fleiss-, keine Fortschrittsgroesse. */
+function kraftVerlaufHtml(){
+  let h="";
   const kv=kraftVerlauf();
   if(kv.uebungen.length || kv.wochen.length>=2){
     h+=`<div class="eyebrow">Kraft · wird es schwerer?</div>`;
@@ -43750,30 +44650,7 @@ function renderFitness(){
       Auswertungen; deshalb stehen die Kurven getrennt.</p>`;
     }
   }
-  // trend (yoga minutes)
-  if(yoga.length>=2){
-    h+=`<div class="eyebrow">Yoga-Verlauf · Dauer</div><div class="card pad">
-      ${lineChart([{pts:yoga.map((s,i)=>({i,y:s.duration||null})),color:"var(--pine)"}],{h:130,fmt:v=>v.toFixed(0),labels:[fmtDate(yoga[0].date),fmtDate(yoga[yoga.length-1].date)]})}
-      <div class="legend"><span><i style="background:var(--pine)"></i>Minuten je Einheit</span></div></div>`;
-  }
-  // list
-  h+=`<div class="eyebrow">Einheiten</div>`;
-  if(!all.length){ h+=`<div class="card"><div class="empty"><div class="big">🧘</div>Noch keine Einheit erfasst.</div></div>`; }
-  else{ h+=`<div class="card">`;
-    all.slice().reverse().forEach(s=>{
-      const sub = s.type==="Kraft"
-        ? `${(s.exercises||[]).length} Übungen · ${kraftVolume(s).toLocaleString("de-DE")} kg Volumen`
-        : `${[s.style,s.source].filter(Boolean).join(" · ")}${s.duration?" · "+s.duration+" min":""}${s.feeling?" · Gefühl "+s.feeling+"/5":""}`;
-      h+=`<div class="row" onclick="openFitnessDetail('${esc(s.id)}')">
-        <div class="ico" style="background:var(--surface2)">${FIT_ICON[s.type]||"🧘"}</div>
-        <div class="grow"><div class="r-t">${esc(s.type)}${s.focus?` · ${esc(s.focus)}`:""}</div>
-          <div class="r-s">${fmtDate(s.date)} · ${esc(sub)}</div></div>
-        <div class="chev">›</div></div>`;});
-    h+=`</div>`;
-  }
-  $("#v-fitness").innerHTML=h;
-  $("#addYoga").onclick=()=>openYogaEditor(-1);
-  $("#addKraft").onclick=()=>openKraftEditor(-1);
+  return h;
 }
 function fitFind(id){ return (DB.fitnessSessions||[]).find(x=>x.id===id); }
 function openFitnessDetail(id){
@@ -43800,7 +44677,7 @@ function openYogaEditor(id){
     const rec={id:isNew?"F"+Date.now():s.id, type:$("#y_type").value, date:$("#y_date").value,
       style:$("#y_style").value.trim()||null, source:$("#y_source").value.trim()||null,
       duration:num($("#y_dur").value), feeling:num($("#y_feel").value), focus:$("#y_focus").value.trim()||null,
-      note:$("#y_note").value.trim()||null};
+      note:$("#y_note").value.trim()||null, updated:new Date().toISOString()};
     if(isNew)(DB.fitnessSessions=DB.fitnessSessions||[]).push(rec); else Object.assign(s,rec);
     persist(); formDraftErledigt(); closeSheet(); renderAll(); toast(isNew?"Hinzugefügt":"Gespeichert");
   };
@@ -43826,6 +44703,9 @@ function openKraftEditor(id){
     </div>`).join("");
     $("#k_ex").innerHTML=rows;
     $("#k_ex").querySelectorAll(".kf").forEach(el=>el.addEventListener("input",e=>{ const i=+el.closest(".kx").dataset.i;
+      /* Von Hand geaendert: Die Einzelsaetze des gefuehrten Trainings passen
+         nicht mehr dazu, der Vorschlag rechnet dann mit den neuen Zahlen. */
+      delete kraftRows[i].satz; if(el.dataset.f==="name") delete kraftRows[i].uid;
       kraftRows[i][el.dataset.f]= el.dataset.f==="name"? el.value : num(el.value); }));
     $("#k_ex").querySelectorAll(".kdel").forEach(b=>b.onclick=()=>{ kraftRows.splice(+b.dataset.i,1); if(!kraftRows.length)kraftRows.push({}); draw(); });
   }
@@ -43840,8 +44720,8 @@ function openKraftEditor(id){
   openSheet(h, "kraft:"+(isNew?"neu":id)); draw();
   $("#k_add").onclick=()=>{ kraftRows.push({name:"",sets:"",reps:"",weight:"",rpe:""}); draw(); };
   $("#k_save").onclick=()=>{
-    const ex=kraftRows.filter(e=>e.name&&e.name.trim()).map(e=>({name:e.name.trim(),sets:num(e.sets),reps:num(e.reps),weight:num(e.weight),rpe:num(e.rpe)}));
-    const rec={id:isNew?"F"+Date.now():s.id,type:"Kraft",date:$("#k_date").value,exercises:ex,note:$("#k_note").value.trim()||null};
+    const ex=kraftRows.filter(e=>e.name&&e.name.trim()).map(e=>({...e,name:e.name.trim(),sets:num(e.sets),reps:num(e.reps),weight:num(e.weight),rpe:num(e.rpe)}));
+    const rec={id:isNew?"F"+Date.now():s.id,type:"Kraft",date:$("#k_date").value,exercises:ex,note:$("#k_note").value.trim()||null,updated:new Date().toISOString()};
     if(!ex.length){ toast("Bitte mindestens eine Übung"); return; }
     if(isNew)(DB.fitnessSessions=DB.fitnessSessions||[]).push(rec); else Object.assign(s,rec);
     persist(); formDraftErledigt(); closeSheet(); renderAll(); toast(isNew?"Hinzugefügt":"Gespeichert");
@@ -48967,6 +49847,8 @@ window.addEventListener("popstate",()=>{                    // Zurück-Taste (An
   /* Im Karten-Spielmodus fuehrt Zurueck zur Eingabemaske, nicht aus der App.
      Erkennbar an der body-Klasse — seit v1.88 gibt es keinen Overlay-Zustand
      mehr, den man abfragen muesste. */
+  /* Laufendes Training: Zurueck fragt nach, statt die Einheit zu verlieren. */
+  if(FX){ try{ history.pushState({fx:true},""); }catch(e){ logErr("popstate:fx", e, true); } fxAbbruch(); return; }
   if(document.body.classList.contains("play-mode")){ pfHide(); return; }
   if(sheet.classList.contains("open")){ _sheetHist=false; closeSheet(); }
   setTimeout(pfEnsureUsable, 60);
@@ -52815,7 +53697,7 @@ const LOGO512="data:image/webp;base64,UklGRqRGAABXRUJQVlA4WAoAAAAQAAAA/wAA/wAAQU
 const LOGO192="data:image/webp;base64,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";
 const LOGO64 ="data:image/webp;base64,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";
 
-const APP_VERSION="6.32.0"; // App-Anzeigeversion (NICHT SEED.version! Diese bei jeder Änderung erhöhen)
+const APP_VERSION="6.33.0"; // App-Anzeigeversion (NICHT SEED.version! Diese bei jeder Änderung erhöhen)
 /* ---------- Darstellung: Hell/Dunkel (DB.ui.theme = "auto" | "light" | "dark") ---------- */
 const _darkMQ = (window.matchMedia? window.matchMedia("(prefers-color-scheme: dark)") : null);
 function themeSetting(){ return (DB && DB.ui && DB.ui.theme) || "auto"; }
@@ -52877,14 +53759,16 @@ const GROUPS=[
      der Benutzung gehoert in die Reihenfolge, nicht die Wichtigkeit des
      Themas — ein Turnier ist wichtiger als eine Yoga-Einheit, aber man
      oeffnet es viel seltener. */
-  {g:"fitness", views:[["fitness","Fitness"],["fitplan","Plan"],["programm","Programm"],["gear","Geräte"]]},
+  {g:"fitness", views:[["fitness","Heute"],["fitplan","Plan"],["fitfort","Fortschritt"]], neben:["programm","gear"]},
   {g:"training", views:[["tests","Tests"],["swing","Schwung"],["launch","Launch"],["gps","Schlag-GPS"]]},
   {g:"analyse", views:[["dash","Dashboard"],["records","Rekorde"],["korrelation","Korrelation"],["strat","Strategie"]]},
   /* „Wedge-Matrix" steht direkt neben „Schläger" (v6.17): Beides sind Angaben
      ueber den Beutel, und wer das eine pflegt, pflegt meist auch das andere. */
   {g:"mehr", views:[["comp","Turnier"],["places","Plätze"],["planung","Planung"],["notes","Pinnwand"],["wissen","Wissen"],["bag","Schläger"],["data","Daten"]]},
 ];
-const VIEW_GROUP={}; GROUPS.forEach(gr=>gr.views.forEach(([v])=>VIEW_GROUP[v]=gr.g));
+/* `neben`: Ansichten ohne eigenen Reiter — erreichbar ueber den Plan, aber
+   derselben Gruppe zugehoerig, damit unten der richtige Knopf leuchtet. */
+const VIEW_GROUP={}; GROUPS.forEach(gr=>{ gr.views.forEach(([v])=>VIEW_GROUP[v]=gr.g); (gr.neben||[]).forEach(v=>VIEW_GROUP[v]=gr.g); });
 const groupLast={};
 /* Hoehe der Kopfzeile als CSS-Variable bereitstellen, damit die
    Unternavigation darunter kleben kann statt darauf. */
@@ -53061,7 +53945,7 @@ const VIEW_RENDER = {
   strat:renderStrat, records:renderRecords, tests:renderTests,
   rounds:renderRounds, comp:renderComp, places:renderPlaces,
   swing:renderSwing, launch:renderLaunch, gps:renderGps,
-  fitness:renderFitness, fitplan:renderFitplan, programm:renderProgramm, gear:renderGear,
+  fitness:renderFitness, fitplan:renderFitplan, fitfort:renderFitfort, programm:renderProgramm, gear:renderGear,
   planung:renderPlanung, notes:renderNotes,
   bag:renderBag, wissen:renderWiki, data:renderData,
   /* Der Spielmodus ist seit v1.88 eine regulaere Ansicht. Ohne diesen Eintrag

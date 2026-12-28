@@ -13,6 +13,24 @@
 
 ---
 
+- **v5.90.0 · 2026-09-03** — **Nein, die Grafik war nicht korrekt — die Kurve war nie da.** Gemeldet
+  mit Bildschirmfoto: Im Strokes-Gained-Verlauf lagen **alle Punkte auf einer senkrechten Linie am
+  linken Rand**.
+  **Nachgemessen:** `lineChart` las `p.i`, `sgVerlaufHtml` schrieb `p.x`. **`x(undefined)` ergibt
+  `NaN`**, und ein `<circle cx="NaN">` zeichnet der Browser an den Ursprung. Die Kurve war nie da —
+  sie sah nur so aus, als wären alle Werte gleich.
+  **Zwei Namen für dieselbe Sache sind ein Fehler, der auf Anzeige wartet.** Die Y-Werte stimmten, die
+  Beschriftung stimmte, die Zahlen darunter („Kurzes Spiel +2,42") stimmten — **nur die Punkte lagen
+  falsch.** Deshalb sah alles plausibel aus.
+  **Mein erster Anlauf war nur anders falsch:** Ich ließ `p.x` als Position zu — aber dort steht die
+  **Rundennummer** (3 bis 22), nicht ein Index. Ergebnis: Punkte bis Position 631 bei 560 Breite, also
+  rechts *draußen* statt links aufeinander. Jetzt zählt die Reihenfolge, wenn kein Index da ist: **Wer
+  eine Position nicht kennt, soll sie zählen, nicht raten.** Eine fremde Zahl als Position zu deuten,
+  weil sie zufällig numerisch ist, wäre derselbe Fehler noch einmal.
+  **Warum der Prüfstand es nicht hatte:** Er prüfte, **dass** ein Diagramm entsteht, nicht **wo** die
+  Punkte liegen. Neue Sperrklinke: Kein Punkt darf auf `NaN` landen **und** keiner außerhalb der
+  Zeichenfläche — in allen drei Datenformen geprüft.
+
 - **v5.89.0 · 2026-09-03** — **Gemessen und neutral stehen jetzt nebeneinander.** Gewünscht: auf der
   Seite Schlag-GPS die Länge vor und nach der Umrechnung zu sehen, samt der Bedingungen.
   So sieht eine Zeile jetzt aus: **„241 m → 239 m neutral"**, darunter **„22 °C · 1,5 m/s ↑ Rücken"**.
