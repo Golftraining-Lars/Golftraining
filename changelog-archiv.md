@@ -13,6 +13,25 @@
 
 ---
 
+- **v5.86.0 · 2026-09-03** — **Kopfzeile sagt Driver, ausgeklappt sagt 3 Wood — ein
+  Kategorienfehler.** Gemeldet zu Loch 10 Nordplatz.
+  **Nachgemessen:** Das Ziel liegt **197 m** entfernt; bei 5 m/s Gegenwind und 2,2 m bergauf spielt es
+  wie **217 m**. Der Caddy wählt das **3 Wood** — richtig, es trägt die 197 m. Die Beschriftung fragte
+  dann: „Trägt das 3 Wood auch 217 m?" Carry 196, Gesamt 204, Fenster bis 214 — knapp **nein**. Also
+  verwarf sie den Schläger des Caddy und beschriftete mit `_aimClub(217)` = **Driver**.
+  **Der Fehler ist nicht die Grenze, sondern die Größe.** In `dSpielt` stecken Wind und Höhe bereits,
+  in `carry`/`dist` nicht. **Die beiden zu vergleichen heißt, den Gegenwind zweimal zu bezahlen** —
+  einmal in der Zahl und einmal beim Schläger.
+  **In v5.77 habe ich die Grenze verschoben** und dabei übersehen, dass die verglichene Größe die
+  falsche ist. **Bei Windstille fällt es nicht auf, weil beide Zahlen dann gleich sind** — deshalb hat
+  es so lange gehalten, und deshalb prüft die neue Sperrklinke ausdrücklich mit Wind.
+  Verglichen wird jetzt gegen `d`, die geometrische Entfernung zum Wegpunkt. Der Caddy hat Wind und
+  Höhe schon eingerechnet, als er den Schläger wählte; die Beschriftung muss nur noch prüfen, ob
+  dieser Schläger die **Strecke** überhaupt schafft. Äpfel mit Äpfeln.
+  Der Rückfall `_aimClub(clubs, dSpielt)` bleibt bei der spielt-wie-Distanz — das ist die Behebung aus
+  v4.15 und dort richtig: **Wo kein Caddy-Schläger vorliegt, muss der Ersatz die gespielte Distanz
+  tragen.**
+
 - **v5.85.0 · 2026-09-03** — **Der Knopf war da — bei 96 % der Blattlänge.** Gemeldet zum zweiten
   Mal: „Ich finde es nicht."
   **Diesmal nachgemessen statt behauptet:** Der Knopf stand hinter der kompletten Karte, allen

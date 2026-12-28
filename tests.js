@@ -5562,7 +5562,7 @@ group("sigmaLage — aus dem Rough trifft man anders");
   /* Beide Wirkungen an derselben Stelle, unabhängig voneinander:
      wie man STEHT (Neigung) und wie der Ball LIEGT. */
   ok("Neigung und Lage werden beide angewandt",
-     /const sgH0=this\.sigmaHang\(sg, hangVon, carry\) \|\| sg;[\s\S]{0,120}?const sgH=this\.sigmaLage\(sgH0, this\.lieCode\(g, from\[0\], from\[1\]\)\)/.test(src));
+     /const sgH0=this\.sigmaHang\(sg, hangVon, carry\) \|\| sg;[\s\S]{0,120}?const sgH=this\.sigmaLage\(sgH0, _lieVon\)/.test(src));
   /* Die Zahlen sind Vorlieben — das muss dranstehen, sonst hält sie jemand
      für Messwerte und „korrigiert" sie irgendwann. */
   ok("als Vorliebe gekennzeichnet", /VORLIEBEN, KEINE MESSUNG/.test(src));
@@ -9234,7 +9234,7 @@ group("Caddy — Bezugspunkt ist der Standort, nie das Tee");
   /* Die RECHNUNG darf weiter von der Tee-Nähe abhängen — das ist eine Frage
      der Methode, nicht des Bezugspunkts. */
   ok("Schlagzahl folgt der Tee-Nähe", /const abschlagNah = amTee \|\| \(hr\.tee && geoDist\(start,hr\.tee\)<30\);/.test(ac));
-  ok("und wird dort benutzt", /if\(!abschlagNah\)\{/.test(ac));
+  ok("und wird dort benutzt", /if\(!abschlagNah\)\{/.test(src.slice(src.indexOf("function _aimBuild("), src.indexOf("\nfunction _aimReanker("))));
 
   /* Die Messung war schon richtig — hier steht die Zusicherung, damit sie es
      bleibt: das Tee nur ohne Position oder wenn man zu weit weg ist. */
@@ -10054,7 +10054,9 @@ group("Leitplanken — Regeln INNERHALB der Rechnung");
      genaue Zeilenform. Ein Test, der an der letzten Position klebt, bricht bei
      jeder Ergänzung und sagt dabei nichts über die Sache. */
   ok("Aufschlag geht in den score", /\+ blk \+ lpAuf( \+ hangZ)?;/.test(src));
-  ok("vor nurClub angewandt", /const _lp=leitplanken\(clubs,[\s\S]{0,200}if\(nurClub\)/.test(src));
+  { const ns = src.slice(src.indexOf("\n  nextShot(geo,"), src.indexOf("\n  _gruenDazwischen("));
+    ok("vor nurClub angewandt", ns.indexOf("const _lp=leitplanken(clubs,") > 0
+      && ns.indexOf("const _lp=leitplanken(clubs,") < ns.indexOf("if(nurClub)")); }
   ok("Gestrichene werden mitgegeben", /leitplanken:_lp\.gestrichen,/.test(src));
 }
 
@@ -14680,18 +14682,20 @@ group("Caddy — der Driver und die Streuung, geprüft");
      rechnet über `tee()` — was er tut, solange das Loch lang genug ist —,
      kam der Driver durch die Hintertür zurück. */
   ok("tee() prüft, ob man wirklich am Abschlag steht",
-     /const _amTee = \(\(\)=>\{/.test(src));
+     /const _amTee = !g\.tee \|\| this\.amAbschlag\(g, von\);/.test(src));
   ok("und fragt die Schlägerliste damit",
      /caddyClubs\(null, _amTee\)/.test(src)
      && !/caddyClubs\(null, true\)/.test(ktOhneKommentar(codeOhneDoku(src))));
-  /* SCHWELLE 3 M wie beim Positions-Caddy (`TEE_ONLY`, v3.62) — dieselbe Zahl
-     für dieselbe Frage, statt einer zweiten Wahrheit daneben. */
-  ok("mit derselben 3-m-Schwelle wie sonst", /geoDist\(von, t\) <= 3/.test(src));
+  /* SCHWELLE (geändert in v6.29): Hier standen 3 m. Die Position kommt aber auf
+     10 m gerundet an, und auf 12 von 18 Fehmarn-Bahnen lag allein die Rundung
+     darüber — der Driver verschwand AM Abschlag. Jetzt eine Funktion mit der
+     30-m-Schwelle, die Zielkette und Annäherung schon benutzten. */
+  eq("eine Schwelle für alle Wege", S.ABSCHLAG_M, 30);
   /* IM ZWEIFEL WIE BISHER: ohne Position oder ohne Tee-Punkt gilt Abschlag —
      sonst verschwindet der Driver aus der Zielkette am Abschlag, und genau
      das ist v4.82.2 schon einmal passiert. */
   ok("ohne Position gilt weiterhin Abschlag",
-     /if\(!von\) return true;/.test(src));
+     /if\(!von\) return true;/.test(S.amAbschlag.toString()));
   /* Und `approach()` filtert ihn unverändert — zwei Wege, dieselbe Regel. */
   ok("approach filtert den Driver weiterhin",
      /clubs\.filter\(c=>!\/driver\|1er\|1\[-\\s\]\?holz\/i\.test/.test(src));
@@ -21815,6 +21819,166 @@ group("Caddy-Audit — Waldkanten, Bunker, zweiter Zug");
   }
 }
 
+/* ============ 24by. Ziele nicht im Wald, Abschlag ist Abschlag (v6.29) ============ */
+group("Caddy — Ziele, Abschlagslage und erreichbare Grüns");
+{
+  /* GEMELDET am 28.12.: „Manchmal habe ich das Gefühl, er zielt bewusst in den
+     Wald." Fehmarn wurde deshalb Loch für Loch durchgespielt. Jeder Block ist
+     einer der Befunde — und war am alten Stand rot. */
+  const S = G("STRAT"), DB0 = live("DB"), P0 = live("PLAY");
+  const mLat = 110540, mLng = 111320 * Math.cos(54 * Math.PI / 180);
+  const at = (n, e = 0) => [54.0 + n / mLat, 10.0 + e / mLng];
+  const box = (a, b, hb, e0 = 0) => [at(a, e0 - hb), at(a, e0 + hb), at(b, e0 + hb), at(b, e0 - hb), at(a, e0 - hb)];
+  const sich = { cd: DB0.clubDistances, co: DB0.courses, wm: DB0.wedgeMatrix, g: DB0.gpsShots,
+                 l: DB0.lmSessions, p: Object.assign({}, P0) };
+  try {
+    DB0.clubDistances = [["Driver",225,240],["3 Wood",196,204],["7 Wood",180,186],["5 Iron",167,172],
+      ["6 Iron",158,162],["7 Iron",147,151],["8 Iron",136,140],["9 Iron",123,128],["Pitching Wedge",112,114],
+      ["Gap Wedge",102,105],["Sand Wedge",82,84],["Lob Wedge",68,70]]
+      .map((c, i) => ({ id: "c" + i, club: c[0], carry: c[1], total: c[2] }));
+    DB0.wedgeMatrix = []; DB0.gpsShots = []; DB0.lmSessions = [];
+    let nr = 0;
+    const loch = (len, par, f) => { const nm = "W" + (nr++);
+      const geo = { holes: { 1: { tee: at(0), green: at(len), line: [at(0), at(len)] } }, features: f };
+      DB0.courses = [{ name: nm, geo }];
+      Object.assign(P0, { active: true, course: nm, tee: "Gelb", idx: 0, here: null, aim: {}, aimChain: null,
+        holes: [{ hole: 1, par, len, si: 5 }] });
+      return { geo, nm }; };
+    const gruen = len => ({ kind: "green", ring: box(len - 14, len + 14, 14) });
+    const lage = (g, p) => S.lieCode(g, p[0], p[1]);
+
+    /* ---------- (1) Der Abschlag ist eine gute Lage ---------- */
+    {
+      const L = loch(150, 3, [gruen(150), { kind: "wood", ring: box(-20, 20, 25) }]);
+      const g = S.grid(L.geo, L.nm, 1);
+      eq("das Raster sieht am Abschlag Wald", lage(g, at(0)), S.LIE.recovery);
+      eq("gerechnet wird trotzdem mit guter Lage", S.lageVon(g, at(0)), S.LIE.fairway);
+      eq("volle Traglänge vom Abschlag", S.lageFaktor(g, at(0)), 1);
+      eq("abseits des Abschlags gilt das Raster", S.lageVon(g, at(60, 40)), S.LIE.rough);
+      const ap = S.approach(L.geo, L.nm, 1, at(0), 150, "bal", 20, null);
+      eq("150 m vom Abschlag sind ein 7 Iron", ap.best.club.name, "7 Iron");
+      eq("mit unveränderter Traglänge", Math.round(ap.best.carry), 147);
+    }
+
+    /* ---------- (2) Die GPS-Rundung nimmt den Driver nicht weg ---------- */
+    {
+      const L = loch(400, 4, [gruen(400), { kind: "fairway", ring: box(80, 385, 45) }]);
+      const g = S.grid(L.geo, L.nm, 1);
+      ok("8 m neben dem Kartenpunkt ist noch der Abschlag", S.amAbschlag(g, at(4, 7)));
+      ok("ohne Position gilt Abschlag", S.amAbschlag(g, null));
+      ok("60 m weiter nicht mehr", !S.amAbschlag(g, at(60)));
+      const nah = S.tee(L.geo, L.nm, 1, "bal", 20, at(4, 7)), fern = S.tee(L.geo, L.nm, 1, "bal", 20, at(60));
+      eq("am Abschlag bleibt der Driver", nah.best.club.name, "Driver");
+      ok("vom Boden weiterhin nicht (v5.32)", !fern._top.some(c => /driver/i.test(c.club.name)));
+    }
+
+    /* ---------- (3) Der zweite Zug belohnt keine schlechte Lage ---------- */
+    {
+      const L = loch(420, 4, [gruen(420), { kind: "fairway", ring: box(60, 405, 22) },
+        { kind: "wood", ring: box(150, 290, 30, 52) }]);
+      const g = S.grid(L.geo, L.nm, 1);
+      eq("Testaufbau: der Punkt liegt im Wald", lage(g, at(236, 40)), S.LIE.recovery);
+      const k = p => S.zweiterZugKorrektur(g, p, 20, "bal").korr;
+      ok("Landung im Wald bekommt keinen Nachlass gegenüber der Bahn", k(at(236, 40)) >= k(at(236, 0)) - 0.1,
+        k(at(236, 40)).toFixed(3) + " / " + k(at(236, 0)).toFixed(3));
+      /* 26 m vor dem Grün ist kein voller Schlag mehr — kein Aufschlag. */
+      eq("Chipdistanz bekommt keine Korrektur", S.zweiterZugKorrektur(g, at(385), 20, "bal"), null);
+      ok("ein voller Wedge schon", !!S.zweiterZugKorrektur(g, at(320), 20, "bal"));
+    }
+
+    /* ---------- (4) Der Zielpunkt liegt nie in Wald, Wasser, Aus oder Sand ---------- */
+    {
+      const L = loch(480, 5, [gruen(480), { kind: "fairway", ring: box(60, 200, 20) }, { kind: "fairway", ring: box(262, 465, 20) },
+        { kind: "wood", ring: box(203, 258, 9) }]);
+      const g = S.grid(L.geo, L.nm, 1);
+      ["safe", "bal", "aggr"].forEach(m => {
+        const t = S.tee(L.geo, L.nm, 1, m, 20), n = S.nextShot(L.geo, L.nm, 1, at(20), m, 20);
+        ok("Abschlagsziel spielbar (" + m + ")", !S.zielTabu(g, t.target), String(lage(g, t.target)));
+        ok("Ziel des Folgeschlags spielbar (" + m + ")", !S.zielTabu(g, n.target), String(lage(g, n.target)));
+      });
+      ok("Wald ist tabu", S.zielTabu(g, at(230)));
+      ok("Fairway nicht", !S.zielTabu(g, at(120)));
+      const zp = S.zielPunkt(g, at(0), 0, 180, { carry: 180, dist: 190 });
+      ok("der Zielpunkt liegt bei Traglänge plus 70 % Auslauf", Math.abs(G("geoDist")(at(0), zp) - 187) < 1.5, G("geoDist")(at(0), zp).toFixed(1));
+      eq("gesiebt wird nur, wenn etwas übrig bleibt",
+        [S.zieleSieben([{ tabu: true }, { tabu: false }]).length, S.zieleSieben([{ tabu: true }, { tabu: true }]).length].join("/"), "1/2");
+      /* Eine Baumgruppe 40 m vor dem Tee, zu hoch für den Driver: Die Linie
+         darf nicht mitten hindurch, solange es eine andere gibt. */
+      const V = loch(300, 4, [gruen(300), { kind: "fairway", ring: box(80, 285, 25) }, { kind: "wood", ring: box(38, 48, 6) }]);
+      ["safe", "bal", "aggr"].forEach(m => {
+        const t = S.tee(V.geo, V.nm, 1, m, 20);
+        ok("keine Linie mitten durch Bäume (" + m + ")", t.best.blk < S.LINIE_TABU, t.best.club.name + " " + t.best.blk.toFixed(2));
+      });
+      /* Ist ALLES tabu, bleibt die Rechnung trotzdem nicht stumm. */
+      const W = loch(400, 4, [gruen(400), { kind: "wood", ring: box(60, 380, 150) }]);
+      ok("rundum Wald: trotzdem eine Empfehlung", !!S.tee(W.geo, W.nm, 1, "bal", 20));
+    }
+
+    /* ---------- (5) Große Waldflächen fehlen nicht mehr im Raster ---------- */
+    {
+      /* Erster Ringpunkt 900 m entfernt, die Fläche reicht bis an die Bahn. */
+      const wald = [at(200, 900), at(330, 900), at(330, 30), at(200, 30), at(200, 900)];
+      const L = loch(400, 4, [gruen(400), { kind: "fairway", ring: box(80, 385, 20) }, { kind: "wood", ring: wald }]);
+      eq("der Wald neben der Bahn wird gesehen", lage(S.grid(L.geo, L.nm, 1), at(260, 38)), S.LIE.recovery);
+      const F = loch(400, 4, [gruen(400), { kind: "wood", ring: box(2000, 2300, 40) }]);
+      eq("ferne Flächen bleiben draußen", S.grid(F.geo, F.nm, 1).blockers.length, 0);
+    }
+
+    /* ---------- (6) Der Zielpunkt kennt die Lage ---------- */
+    {
+      const L = loch(420, 5, [gruen(420), { kind: "fairway", ring: box(180, 405, 40) }]);
+      const n = S.nextShot(L.geo, L.nm, 1, at(120), "bal", 20);
+      const d = G("geoDist")(at(120), n.target), soll = n.best.carryEff + S.rollFor(n.best.club) * 0.7;
+      ok("aus dem Rough liegt das Ziel dort, wo gerechnet wurde", Math.abs(d - soll) < 1.5, Math.round(d) + " / " + Math.round(soll));
+      ok("und das ist kürzer als vom Fairway", n.best.carryEff < n.best.club.carry * 0.97);
+    }
+
+    /* ---------- (6b) Aus dem Wald kein Holz ---------- */
+    {
+      const L = loch(420, 5, [gruen(420), { kind: "fairway", ring: box(80, 405, 20) }, { kind: "wood", ring: box(130, 260, 15, 45) }]);
+      const g = S.grid(L.geo, L.nm, 1), p = at(200, 45);
+      eq("Testaufbau: Ball im Wald", lage(g, p), S.LIE.recovery);
+      const n = S.nextShot(L.geo, L.nm, 1, p, "aggr", 20);
+      ok("kein Holz zwischen Bäumen", n._top.every(c => !/wood|driver/i.test(c.club.name)), n.best.club.name);
+      ok("die Leitplanke nennt den Grund", G("LEITPLANKEN").some(r => r.id === "ausDemWald" && r.wirkung === "aus" && r.grund));
+    }
+
+    /* ---------- (7) Kein Angriff, den kein Schläger trägt ---------- */
+    {
+      const PC = G("playAimChain");
+      const L = loch(460, 5, [gruen(460), { kind: "fairway", ring: box(80, 445, 20) }]);
+      P0.here = at(225, 45);                       /* Rough, 239 m Rest */
+      const ch = PC(true), g = S.grid(L.geo, L.nm, 1);
+      eq("aus dem Rough sind 239 m zwei Schläge", ch.legs.length, 2);
+      const L1 = ch.legs[0], c1 = DB0.clubDistances.find(c => c.club === L1.club);
+      ok("der erste ist mit seinem Schläger erreichbar", L1.dist <= c1.total * S.lageFaktor(g, P0.here) + 6,
+        L1.club + " " + L1.dist + " m");
+      /* 196 m aus dem Rough: Die Annäherung findet keinen Schläger — dann
+         wird vorgelegt, statt „3 Wood 196 m" zu behaupten. */
+      const M = loch(420, 4, [gruen(420), { kind: "fairway", ring: box(80, 405, 20) }]);
+      P0.here = at(222, 45);
+      const c2 = PC(true);
+      ok("knapp unter 200 m im Rough: kein unerreichbares Ziel", c2.legs.every(x => {
+        const c = DB0.clubDistances.find(y => y.club === x.club); return !c || x.dist <= c.total * 1.06; }),
+        c2.legs.map(x => x.club + " " + x.dist).join(" → "));
+      const cn = G("caddyFuerPunkt")(P0.here, false);
+      ok("und die Caddy-Zeile bleibt nicht leer", cn && !!cn.club, JSON.stringify(cn && cn.club));
+      /* Vom Fairway aus Eisenweite bleibt es EIN Schlag. */
+      P0.here = at(270);
+      eq("150 m vom Fairway: direkt", PC(true).legs.length, 1);
+      /* Endet der zweite Schlag auf dem Grün, folgt kein „LW 4 m". */
+      const N = loch(415, 5, [gruen(415), { kind: "fairway", ring: box(80, 400, 30) }]);
+      P0.here = at(0); const c3 = PC(true);
+      ok("keine Stummelschläge am Ende der Kette", c3.legs.slice(1).every(x => x.dist >= 25),
+        c3.legs.map(x => x.club + " " + x.dist).join(" → "));
+    }
+  } finally {
+    DB0.clubDistances = sich.cd; DB0.courses = sich.co; DB0.wedgeMatrix = sich.wm;
+    DB0.gpsShots = sich.g; DB0.lmSessions = sich.l;
+    Object.keys(P0).forEach(k => { if (!(k in sich.p)) delete P0[k]; }); Object.assign(P0, sich.p);
+  }
+}
+
 /* ============ 24bv. Audit-Behebungen N1–N3, K6, ohne Viertel (v6.23) ============ */
 group("Caddy-Audit — Sync, Uhr, Handposition, R10-Datum");
 {
@@ -23057,7 +23221,7 @@ group("Caddy — Wind, Streuform, Lage, Stableford");
   }
 
   /* ---------- (8) feiner Fächer · (9) die letzten Meter ---------- */
-  ok("der grobe Fächer bleibt der Rahmen", /for\(let dl=-12; dl<=12; dl\+=4\) cands\.push\(bewerte\(/.test(code));
+  ok("der grobe Fächer bleibt der Rahmen", /for\(let dl=-12; dl<=12; dl\+=4\)\{/.test(code) && /cands\.push\(bewerte\(cl,sg,carryRoh,roll,/.test(code));
   ok("und ein feiner Durchgang folgt", /for\(let d=-3; d<=3; d\+\+\)/.test(code));
   ok("er bleibt im Rahmen", /if\(Math\.abs\(dlF\)>15\) continue;/.test(code));
   /* `blocked` darf die Landung nicht mehr auslassen — dort ist der Ball tief. */
@@ -23850,7 +24014,7 @@ group("Caddy — zweiter Zug und die Gewichte, die ihn tragen");
     const te = src.slice(_ti, _te2 > _ti ? _te2 : _ti + 40000);
     ok("zweite Ebene nur für die Spitze", /Math\.min\(5,cands\.length\)/.test(te));
     ok("Korrektur gedämpft (Mittelpunkt statt Verteilung)", /0\.7\s*\*\s*c\.ply2/.test(te));
-    ok("Korrektur ist Gelände minus Tabelle", /p2\.sc\s*-\s*generisch/.test(te));
+    ok("Korrektur ist Gelände minus Tabelle", /p2\.sc\s*-\s*generisch/.test(S.zweiterZugKorrektur.toString()) && /zweiterZugKorrektur\(g, c\.ziel/.test(te));
     ok("eine Vorlege-Option unter 140 m ist zugelassen", /c\.dist<140/.test(te));
     /* Der zweite Zug darf die erste Ebene nicht ersetzen: ohne Bewertung
        bleibt der Einzug-Wert stehen, sonst fiele ein Kandidat komplett aus. */
