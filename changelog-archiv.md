@@ -13,6 +13,23 @@
 
 ---
 
+- **v5.87.0 · 2026-09-03** — **Zwei Zahlenreihen auf einem Bildschirm.** Gemeldet mit
+  Bildschirmfoto: Oben steht „F **102** · M **111** · B **120**", in der aufgeklappten Karte darunter
+  „**99** · **108** · **117**" — beides gleichzeitig sichtbar, drei Meter auseinander.
+  **Die Ursache:** Der Kopfstreifen wird in `pfRender()` gerechnet, die Karte in `playLiveRefresh`.
+  Bei jedem GPS-Takt läuft **nur der zweite Weg** — der Streifen behält die Zahlen vom letzten
+  vollständigen Neuzeichnen. Wer geht, sieht oben einen alten Stand.
+  **Das war bewusst so gebaut und aus gutem Grund:** `playInfoHtml()` stößt Monte-Carlo und Geo-Raster
+  an, das gehört nicht in jeden Takt. **Aber der Streifen ist nicht die teure Rechnung** — er braucht
+  nur `greenFMB()`, drei Entfernungen.
+  **Eine Optimierung, die mehr ausspart als nötig, erzeugt Widersprüche:** Gespart wurde die teure
+  Rechnung, mitgespart die billige — und die stand sichtbar daneben.
+  Der Streifen hat jetzt eine Kennung und wird im Takt mitgezogen. **Nur die drei Zahlen, nicht die
+  Zeile:** Ein `innerHTML` auf den ganzen Kopf würde bei jedem Takt Score und Lochangabe neu bauen.
+  Die Sperrklinke aus v4.x zählt weiterhin **alle** F/M/B-Anzeigen und verlangt von jeder, dass sie
+  hinter `playTooFar` liegt — jetzt sind es vier statt drei. Sie hat den Zuwachs sofort gemeldet;
+  genau dafür ist sie da.
+
 - **v5.86.0 · 2026-09-03** — **Kopfzeile sagt Driver, ausgeklappt sagt 3 Wood — ein
   Kategorienfehler.** Gemeldet zu Loch 10 Nordplatz.
   **Nachgemessen:** Das Ziel liegt **197 m** entfernt; bei 5 m/s Gegenwind und 2,2 m bergauf spielt es

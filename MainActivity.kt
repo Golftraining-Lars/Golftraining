@@ -391,7 +391,9 @@ import kotlin.math.sqrt
  *  ------------------------------------------------------------------------
  *  CHANGELOG (neueste zuerst — bei JEDER Änderung ergänzen: Datum · was · wo)
  *  ------------------------------------------------------------------------
- *  2026-12-28 (60) · KEINE AENDERUNG AN DER UHR — Vermerk zu PWA v6.28.1/v6.29.0.
+ *  2026-12-28 (60) · KEINE AENDERUNG AN DER UHR — Vermerk zu PWA v6.28.1/v6.29.0/v6.30.0.
+ *     v6.30.0: Spielweisen sicher/normal/offensiv unterscheiden sich im Caddy
+ *     am Handy. Die Uhr kennt keine Spielweise.
  *     v6.29.0: Der Caddy am Handy zielt nicht mehr in Wald, Wasser, Aus oder
  *     Bunker, wertet den Abschlag als gute Lage und plant nur erreichbare
  *     Gruens. Die Rechenlogik liegt im Handy, die Uhr zeigt keinen Caddy.

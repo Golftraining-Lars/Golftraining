@@ -21979,6 +21979,109 @@ group("Caddy — Ziele, Abschlagslage und erreichbare Grüns");
   }
 }
 
+/* ============ 24bz. Spielweisen, die sich unterscheiden (v6.30) ============ */
+group("Spielweise — sicher, normal und offensiv sind drei Antworten");
+{
+  /* GEMELDET am 28.12., Fehmarn 1: „Legt unnötig vor und unterscheidet nicht
+     zwischen sicher, normal und offensiv." */
+  const S = G("STRAT"), SW = G("SPIELWEISE"), DB0 = live("DB"), P0 = live("PLAY");
+  const mLat = 110540, mLng = 111320 * Math.cos(54 * Math.PI / 180);
+  const at = (n, e = 0) => [54.0 + n / mLat, 10.0 + e / mLng];
+  const box = (a, b, hb, e0 = 0) => [at(a, e0 - hb), at(a, e0 + hb), at(b, e0 + hb), at(b, e0 - hb), at(a, e0 - hb)];
+  const dist = G("geoDist"), MODI = ["safe", "bal", "aggr"];
+  const sich = { cd: DB0.clubDistances, co: DB0.courses, wm: DB0.wedgeMatrix, g: DB0.gpsShots, l: DB0.lmSessions, pc: P0.course };
+  try {
+    DB0.clubDistances = [["Driver",225,240],["3 Wood",196,204],["7 Wood",180,186],["5 Iron",167,172],
+      ["6 Iron",158,162],["7 Iron",147,151],["8 Iron",136,140],["9 Iron",123,128],["Pitching Wedge",112,114],
+      ["Gap Wedge",102,105],["Sand Wedge",82,84],["Lob Wedge",68,70]]
+      .map((c, i) => ({ id: "c" + i, club: c[0], carry: c[1], total: c[2] }));
+    DB0.wedgeMatrix = []; DB0.gpsShots = []; DB0.lmSessions = [];
+    let nr = 0;
+    const loch = (ziel, f, line) => { const nm = "M" + (nr++);
+      const geo = { holes: { 1: { tee: at(0), green: ziel, line: line || [at(0), ziel] } }, features: f };
+      DB0.courses = [{ name: nm, geo }]; P0.course = nm; return { geo, nm, g: S.grid(geo, nm, 1) }; };
+    const gruen = (n, e = 0) => ({ kind: "green", ring: box(n - 13, n + 13, 13, e) });
+
+    /* ---------- (1) Fast-Gleichstand: die Haltung entscheidet ---------- */
+    {
+      const L = loch(at(380), [gruen(380), { kind: "fairway", ring: box(80, 365, 30) }]);
+      const k = (name, score, rest, fw, pen, wald) => ({ club: { name }, score, es: score, ziel: at(380 - rest),
+        frac: { 1: fw, 2: 100 - fw - pen - wald, 5: pen, 7: wald } });
+      const wahl = m => S.sicherheitsWahl([k("5 Iron", 4.85, 205, 70, 0, 2), k("Driver", 4.88, 140, 55, 1, 4)], 100, m, L.g)[0].club.name;
+      eq("normal geht bei Gleichstand nach vorn", wahl("bal"), "Driver");
+      eq("offensiv auch", wahl("aggr"), "Driver");
+      const s2 = m => S.sicherheitsWahl([k("Driver", 4.85, 140, 40, 5, 9), k("5 Iron", 4.93, 205, 70, 0, 2)], 100, m, L.g)[0].club.name;
+      eq("sicher nimmt den ruhigeren Schlag", s2("safe"), "5 Iron");
+      eq("normal bezahlt dafür nicht", s2("bal"), "Driver");
+      const risk = m => S.sicherheitsWahl([k("6 Iron", 4.90, 200, 75, 1, 1), k("Driver", 4.99, 130, 45, 10, 2)], 100, m, L.g)[0].club.name;
+      eq("offensiv kauft Länge mit Risiko", risk("aggr"), "Driver");
+      eq("normal nicht", risk("bal"), "6 Iron");
+      /* Sicherheit hat einen Preisdeckel. */
+      const teuer = [k("Driver", 4.60, 140, 40, 5, 9), k("6 Iron", 4.70, 215, 75, 0, 0)]; teuer[1].es = 4.95;
+      eq("aber nicht um jeden Preis", S.sicherheitsWahl(teuer, 100, "safe", L.g)[0].club.name, "Driver");
+      /* Die Engstelle vom 26.08. bleibt: echter Gleichstand, viel mehr Fairway. */
+      const eng = S.sicherheitsWahl([k("Driver", 4.88, 145, 37, 0, 0), k("5 Wood", 4.90, 195, 92, 0, 0)], 100, "bal", L.g)[0];
+      eq("normal weicht der Engstelle aus", eng.club.name, "5 Wood");
+      ok("die Haltung steht in der gemeinsamen Tabelle", MODI.every(m => SW[m].wahl && SW[m].wahl.tol > 0));
+      ok("offensiv darf mehr kosten als normal", SW.aggr.wahl.tol > SW.bal.wahl.tol && SW.aggr.wahl.mehr > SW.bal.wahl.mehr);
+    }
+
+    /* ---------- (2) Auf freier Bahn hat der zweite Zug nichts zu sagen ---------- */
+    {
+      const ring = []; for (let i = 0; i <= 32; i++) ring.push(at(500 + 13 * Math.cos(i * Math.PI / 16), 13 * Math.sin(i * Math.PI / 16)));
+      const L = loch(at(500), [{ kind: "green", ring }, { kind: "fairway", ring: box(-40, 540, 90) }]);
+      let max = 0; for (let r = 80; r <= 260; r += 10) { const z = S.zweiterZugKorrektur(L.g, at(500 - r), 20, "bal"); if (z) max = Math.max(max, Math.abs(z.korr)); }
+      ok("keine Korrektur ohne Gelände (vorher bis 0,35)", max < 0.05, max.toFixed(3));
+      const o = S.offenesRaster(L.g);
+      ok("die Vergleichsbahn ist frei und wird einmal gebaut", o.blockers.length === 0 && S.offenesRaster(L.g) === o);
+    }
+
+    /* ---------- (3) Offenes Par 4: kein Vorlegen ---------- */
+    {
+      const L = loch(at(355), [gruen(355), { kind: "fairway", ring: box(90, 340, 22) }]);
+      ["bal", "aggr"].forEach(m => eq("355 m offen, " + m, S.tee(L.geo, L.nm, 1, m, 20).best.club.name, "Driver"));
+      const t = S.tee(L.geo, L.nm, 1, "bal", 20)._top.map(c => c.club.name);
+      eq("jeder Schläger tritt einmal an", new Set(t).size, t.length);
+    }
+
+    /* ---------- (4) Gefahr in der Driver-Zone: die Antworten gehen auseinander ---------- */
+    {
+      const L = loch(at(370), [gruen(370), { kind: "fairway", ring: box(90, 355, 24) },
+        { kind: "water", ring: box(205, 262, 14, 42) }]);
+      const rest = m => dist(S.tee(L.geo, L.nm, 1, m, 20).target, at(370));
+      const [s, b, a] = MODI.map(rest);
+      ok("offensiv nie kürzer als normal, normal nie kürzer als sicher", a <= b + 10 && b <= s + 10,
+        [s, b, a].map(Math.round).join(" / "));
+      ok("sicher und offensiv unterscheiden sich", s - a > 25, Math.round(s) + " / " + Math.round(a));
+    }
+
+    /* ---------- (5) Die Regel gegen Stummel kennt Wind und Lage ---------- */
+    {
+      const lp = G("leitplanken"), c = [{ name: "7 Wood", carry: 180, dist: 186 }];
+      ok("ohne Verlust greift sie", lp(c, { vomTee: false, rest: 202, weitererSchlagFolgt: true }).aufschlag["7 Wood"] > 0);
+      ok("mit 85 % Traglänge bleibt genug Rest", !lp(c, { vomTee: false, rest: 202, weitererSchlagFolgt: true, tragF: 0.80 }).aufschlag["7 Wood"]);
+      ok("offensiv gilt sie nicht", SW.aggr.stummel === 0 && SW.safe.stummel === 1);
+    }
+
+    /* ---------- (6) Der Fächer reicht um den Knick ---------- */
+    {
+      /* Rechter Winkel nach 280 m: Das Grün liegt von hier aus 45 Grad rechts,
+         die Bahn geradeaus. Dazwischen Bäume. */
+      const ziel = at(285, 190);
+      const L = loch(ziel, [{ kind: "green", ring: box(272, 298, 13, 190) }, { kind: "fairway", ring: box(80, 305, 20) },
+        { kind: "fairway", ring: box(262, 308, 80, 95) }, { kind: "wood", ring: box(130, 235, 55, 95) }], [at(0), at(285), ziel]);
+      const n = S.nextShot(L.geo, L.nm, 1, at(95), "bal", 20);
+      ok("die Linie darf weiter als zehn Grad ausweichen", Math.abs(n.best.lineDeg) > 10, n.best.club.name + " " + n.best.lineDeg);
+      ok("und es wird kein Wedge daraus", !/wedge/i.test(n.best.club.name), n.best.club.name);
+      const d = S.nextShot(L.geo, L.nm, 1, at(285, 60), "bal", 20);
+      ok("beim Angriff bleibt er eng", !d || Math.abs(d.best.lineDeg) <= 10);
+    }
+  } finally {
+    DB0.clubDistances = sich.cd; DB0.courses = sich.co; DB0.wedgeMatrix = sich.wm;
+    DB0.gpsShots = sich.g; DB0.lmSessions = sich.l; P0.course = sich.pc;
+  }
+}
+
 /* ============ 24bv. Audit-Behebungen N1–N3, K6, ohne Viertel (v6.23) ============ */
 group("Caddy-Audit — Sync, Uhr, Handposition, R10-Datum");
 {
@@ -24012,9 +24115,9 @@ group("Caddy — zweiter Zug und die Gewichte, die ihn tragen");
     const _ti = src.indexOf("  tee(geo,courseName,holeNo,mode,hcp,von,nurClub,stbl)");
     const _te2 = src.indexOf("\n  nextShot(", _ti);
     const te = src.slice(_ti, _te2 > _ti ? _te2 : _ti + 40000);
-    ok("zweite Ebene nur für die Spitze", /Math\.min\(5,cands\.length\)/.test(te));
+    ok("zweite Ebene nur für die Spitze", /\[\.\.\.jeS\.values\(\)\]\.slice\(0,6\)/.test(te));
     ok("Korrektur gedämpft (Mittelpunkt statt Verteilung)", /0\.7\s*\*\s*c\.ply2/.test(te));
-    ok("Korrektur ist Gelände minus Tabelle", /p2\.sc\s*-\s*generisch/.test(S.zweiterZugKorrektur.toString()) && /zweiterZugKorrektur\(g, c\.ziel/.test(te));
+    ok("Korrektur ist Gelände minus offene Bahn", /p2\.sc-ref\.sc/.test(S.zweiterZugKorrektur.toString()) && /zweiterZugKorrektur\(g, c\.ziel/.test(te));
     ok("eine Vorlege-Option unter 140 m ist zugelassen", /c\.dist<140/.test(te));
     /* Der zweite Zug darf die erste Ebene nicht ersetzen: ohne Bewertung
        bleibt der Einzug-Wert stehen, sonst fiele ein Kandidat komplett aus. */
@@ -24023,7 +24126,7 @@ group("Caddy — zweiter Zug und die Gewichte, die ihn tragen");
        der feine Fächer aufrufen kann — sonst gäbe es zwei Rechnungen. */
     ok("und ist als Funktion aufrufbar", /const zweiterZug=\(c\)=>\{/.test(te));
     ok("der feine Fächer nutzt dieselbe Bewertung",
-      /const c=bewerte\(best\.club, best\.sg,/.test(te));
+      /const c=bewerte\(b0\.club, b0\.sg,/.test(te));
     ok("und die Sicherheitswahl läuft zuletzt",
       te.indexOf("this.sicherheitsWahl(spitze") > te.indexOf("spitze.forEach(zweiterZug)"));
 
