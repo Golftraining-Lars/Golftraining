@@ -16843,7 +16843,7 @@ group("Caddy — Wetter, eigene Lage, verlorener Ball, Dogleg");
   /* (4) VERLORENER BALL: Im dichten Wald gilt Schlag und Distanz wie beim Aus —
      die Recovery-Kurve allein ist zu günstig. */
   ok("verlorener Ball modelliert", /VERLORENER BALL IM WALD/.test(src));
-  ok("Wahrscheinlichkeit benannt", /VERLOREN_P:0\.25/.test(src));
+  ok("Wahrscheinlichkeit benannt", /VERLOREN_P:0\.5,/.test(src));
   ok("wie Aus gerechnet", /const verloren=this\.lookup\(rest,"fairway",hcp\)\+2;/.test(src));
   if (S && typeof S.lookup === "function") {
     const fw = S.lookup(150, "fairway", 20), rec = S.lookup(150, "recovery", 20);
@@ -16917,7 +16917,7 @@ group("Flugkurve — kommt der Schläger über den Baum?");
   ok("Flugkurve vorhanden", /FLUGKURVE — FLIEGT DER BALL UEBERHAUPT DRUEBER\?/.test(src));
   ok("Scheitel je Loftklasse", /APEX_ANTEIL:\{ driver:0\.11/.test(src));
   ok("Sicherheitszuschlag benannt", /flugHoehe\(club, dist\) >= hoehe \+ 2/.test(src));
-  ok("Schläger wird durchgereicht", /this\.blocked\(g,teeP,aim,cl\)/.test(src));
+  ok("Schläger wird durchgereicht", /this\.baumRisiko\(g,teeP,brg,carry,cl,sgW\)/.test(src));
 
   if (S && typeof S.apexKlasse === "function") {
     /* Die Einordnung entscheidet alles — und „2 Driving Iron" fiel beim ersten
@@ -17398,7 +17398,10 @@ group("Spielweise — der Schalter muss wirken oder sich erklären");
      lag der Zuschlag unter der HÄLFTE davon, und ein Schläger mit 25 m mehr
      Länge gewann immer, auch bei 45 % Fairwayquote. */
   if (SW) {
-    ok("sicher wertet Rough nahe den echten Kosten", SW.safe.lie.rough >= 0.2,
+    /* v6.32 GEMESSEN statt gesetzt: 0,22 kostete im Turnier rund 0,6 Schläge je
+       Runde und sparte keinen Doppelbogey — der kurze Abschlag macht den
+       zweiten Schlag gefährlicher. */
+    ok("sicher wertet Rough spürbar", SW.safe.lie.rough >= 0.1 && SW.safe.lie.rough <= 0.2,
       String(SW.safe.lie.rough));
     ok("offensiv trägt es nicht extra", SW.aggr.lie.rough === 0);
     ok("Reihenfolge bleibt stimmig",
@@ -21897,6 +21900,10 @@ group("Caddy — Ziele, Abschlagslage und erreichbare Grüns");
         ok("Ziel des Folgeschlags spielbar (" + m + ")", !S.zielTabu(g, n.target), String(lage(g, n.target)));
       });
       ok("Wald ist tabu", S.zielTabu(g, at(230)));
+      /* v6.32, Curau 18: 94 m neben der Bahn liegt ein Nachbarfairway. */
+      eq("Abstand zur eigenen Spiellinie", Math.round(S.bahnAbstand(g, at(120, 90))), 90);
+      ok("eine fremde Bahn ist kein Ziel", S.zielTabu(g, at(120, 90)) && !S.zielTabu(g, at(120, 40)));
+      ok("außer der Ball kommt der eigenen Bahn näher", !S.zielTabu(g, at(120, 90), at(20, 140)));
       ok("Fairway nicht", !S.zielTabu(g, at(120)));
       const zp = S.zielPunkt(g, at(0), 0, 180, { carry: 180, dist: 190 });
       ok("der Zielpunkt liegt bei Traglänge plus 70 % Auslauf", Math.abs(G("geoDist")(at(0), zp) - 187) < 1.5, G("geoDist")(at(0), zp).toFixed(1));
@@ -22021,7 +22028,7 @@ group("Spielweise — sicher, normal und offensiv sind drei Antworten");
       const wahl = m => S.sicherheitsWahl([k("5 Iron", 4.85, 205, 70, 0, 2), k("Driver", 4.88, 140, 55, 1, 4)], 100, m, L.g)[0].club.name;
       eq("normal geht bei Gleichstand nach vorn", wahl("bal"), "Driver");
       eq("offensiv auch", wahl("aggr"), "Driver");
-      const s2 = m => S.sicherheitsWahl([k("Driver", 4.85, 140, 40, 5, 9), k("5 Iron", 4.93, 205, 70, 0, 2)], 100, m, L.g)[0].club.name;
+      const s2 = m => S.sicherheitsWahl([k("Driver", 4.85, 140, 40, 5, 9), k("5 Iron", 4.89, 205, 70, 0, 2)], 100, m, L.g)[0].club.name;
       eq("sicher nimmt den ruhigeren Schlag", s2("safe"), "5 Iron");
       eq("normal bezahlt dafür nicht", s2("bal"), "Driver");
       const risk = m => S.sicherheitsWahl([k("6 Iron", 4.90, 200, 75, 1, 1), k("Driver", 4.99, 130, 45, 10, 2)], 100, m, L.g)[0].club.name;
@@ -22058,7 +22065,7 @@ group("Spielweise — sicher, normal und offensiv sind drei Antworten");
     /* ---------- (4) Gefahr in der Driver-Zone: die Antworten gehen auseinander ---------- */
     {
       const L = loch(at(370), [gruen(370), { kind: "fairway", ring: box(90, 355, 24) },
-        { kind: "water", ring: box(205, 262, 14, 42) }]);
+        { kind: "water", ring: box(205, 262, 20, 46) }, { kind: "water", ring: box(205, 262, 20, -46) }]);
       const rest = m => dist(S.tee(L.geo, L.nm, 1, m, 20).target, at(370));
       const [s, b, a] = MODI.map(rest);
       ok("offensiv nie kürzer als normal, normal nie kürzer als sicher", a <= b + 10 && b <= s + 10,
@@ -22066,12 +22073,42 @@ group("Spielweise — sicher, normal und offensiv sind drei Antworten");
       ok("sicher und offensiv unterscheiden sich", s - a > 25, Math.round(s) + " / " + Math.round(a));
     }
 
+    /* ---------- (4b) Bäume: Risiko über den Fächer, nicht Abstand zum Rand (v6.32) ---------- */
+    {
+      const C = { name: "Driver", carry: 225, dist: 240 }, sg = { sigL: 22, sigD: 16, biasL: 0 };
+      const f = (...w) => loch(at(380), [gruen(380), { kind: "fairway", ring: box(90, 365, 24) }].concat(w)).g;
+      const frei = S.baumRisiko(f(), at(0), 0, 225, C, sg), nah = S.baumRisiko(f({ kind: "wood", ring: box(40, 60, 5, 16) }), at(0), 0, 225, C, sg);
+      const mitten = S.baumRisiko(f({ kind: "wood", ring: box(40, 60, 12) }), at(0), 0, 225, C, sg);
+      eq("freie Bahn kostet nichts", frei, 0);
+      ok("Bäume 11 m neben der Linie kosten wenig", nah < 0.1, nah.toFixed(3));
+      ok("mitten hindurch kostet viel", mitten > 0.4, mitten.toFixed(3));
+    }
+    /* ---------- (4c) Hohes Rough ---------- */
+    {
+      const L = loch(at(420), [gruen(420), { kind: "fairway", ring: box(90, 405, 18) }, { kind: "highrough", ring: box(150, 260, 15, 40) }]);
+      const p = at(200, 40), lo = S.LIE, rest = 220;
+      eq("im Raster bleibt es Rough", S.lieCode(L.g, p[0], p[1]), lo.rough);
+      ok("aber die Fläche ist bekannt", S.istHoch(L.g, p[0], p[1]) && !S.istHoch(L.g, ...at(200)));
+      eq("gespielt wird aus eigener Lage", S.lageVon(L.g, p), S.HOCH);
+      ok("kürzer als aus normalem Rough", S.lageFaktor(L.g, p) < S.LAGE_FAKTOR[lo.rough]);
+      ok("eine Landung dort ist teurer", S.pointES(L.g, p[0], p[1], 20) > S.pointES(L.g, ...at(200, -40), 20) + 0.2);
+      ok("und kein Holz von dort", !/wood|driver/i.test(S.nextShot(L.geo, L.nm, 1, p, "aggr", 20).best.club.name));
+    }
+    /* ---------- (4d) Der Fächer am Abschlag enthält das Grün ---------- */
+    {
+      /* Kurzes Dogleg wie Grömitz 16: Knick rechts, Grün 24 Grad links davon. */
+      const kn = at(170, 80), z = at(250);
+      const L = loch(z, [gruen(250), { kind: "fairway", ring: box(90, 235, 30, 50) }], [at(0), kn, z]);
+      const t = S.tee(L.geo, L.nm, 1, "bal", 20);
+      ok("die Linie über die Ecke steht zur Wahl und gewinnt", dist(t.target, z) < 45, Math.round(dist(t.target, z)) + " m, " + t.best.club.name);
+    }
+
     /* ---------- (5) Die Regel gegen Stummel kennt Wind und Lage ---------- */
     {
       const lp = G("leitplanken"), c = [{ name: "7 Wood", carry: 180, dist: 186 }];
       ok("ohne Verlust greift sie", lp(c, { vomTee: false, rest: 202, weitererSchlagFolgt: true }).aufschlag["7 Wood"] > 0);
       ok("mit 85 % Traglänge bleibt genug Rest", !lp(c, { vomTee: false, rest: 202, weitererSchlagFolgt: true, tragF: 0.80 }).aufschlag["7 Wood"]);
-      ok("offensiv gilt sie nicht", SW.aggr.stummel === 0 && SW.safe.stummel === 1);
+      ok("seit v6.32 abgeschaltet: sie kostete in jeder Spielweise", MODI.every(m => SW[m].stummel === 0));
     }
 
     /* ---------- (6) Der Fächer reicht um den Knick ---------- */
@@ -22118,6 +22155,8 @@ group("Caddy-Prüfung — der virtuelle Spieler rechnet selbst");
     ok("ins Wasser zielen kostet", schlecht > gut + 0.4, schlecht.toFixed(2));
     eq("gleicher Same, gleiche Runde", JSON.stringify(C.spiele(B, rat([0, 150]), 5)), JSON.stringify(C.spiele(B, rat([0, 150]), 5)));
   }
+  { const mu = JSON.parse(lies("caddy-muster.json") || "{}").muster || [];
+    ok("18 von Lars bestätigte Musterlösungen", mu.length === 18 && mu.every(m => m.platz && m.hole && m.club && m.ziel.length === 2)); }
   const pr = lies("caddy-pruefung.js");
   ok("jede Regel hat eine Grenze", /const GRENZEN=\{/.test(pr) && /const TURNIER_GRENZE=0\.\d+/.test(pr));
   ok("der gemerkte Stand gehört zu dieser Fassung", da("caddy-stand.json") && JSON.parse(lies("caddy-stand.json")).version === (/const APP_VERSION="([^"]+)"/.exec(fs.readFileSync(FILE, "utf8")) || [])[1],
@@ -23366,9 +23405,9 @@ group("Caddy — Wind, Streuform, Lage, Stableford");
   }
 
   /* ---------- (8) feiner Fächer · (9) die letzten Meter ---------- */
-  ok("der grobe Fächer bleibt der Rahmen", /for\(let dl=-12; dl<=12; dl\+=4\)\{/.test(code) && /cands\.push\(bewerte\(cl,sg,carryRoh,roll,/.test(code));
+  ok("der grobe Fächer bleibt der Rahmen", /for\(let dl=_von; dl<=_bis; dl\+=4\)\{/.test(code) && /_von=Math\.min\(-12,/.test(code) && /cands\.push\(bewerte\(cl,sg,carryRoh,roll,/.test(code));
   ok("und ein feiner Durchgang folgt", /for\(let d=-3; d<=3; d\+\+\)/.test(code));
-  ok("er bleibt im Rahmen", /if\(Math\.abs\(dlF\)>15\) continue;/.test(code));
+  ok("er bleibt im Rahmen", /if\(dlF<_von-3 \|\| dlF>_bis\+3\) continue;/.test(code));
   /* `blocked` darf die Landung nicht mehr auslassen — dort ist der Ball tief. */
   ok("blocked() lässt nur den eigenen Stand aus", /if\(t<25\/L \|\| t>1\) continue;/.test(code));
   ok("die alte Ausnahme ist weg", !/t>1-20\/L/.test(code));

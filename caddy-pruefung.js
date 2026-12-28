@@ -3,7 +3,7 @@
    -----------------------------------------------------------------------------
    ANLASS 28.12.2026: 5.361 gruene Tests, und der Caddy zielte trotzdem in den
    Wald und legte auf offenen Bahnen vor. Gefunden hat es der Spieler.
-   DREI TEILE:
+   VIER TEILE:
      1 REGELN     node caddy-pruefung.js
                   fragt den Caddy von vielen Stellen aller Bahnen, in allen
                   Spielweisen, mit und ohne Wind. Verstoesse duerfen je Regel
@@ -14,9 +14,14 @@
                   den besten Abschlag durch Ausprobieren.
      3 VERGLEICH  laeuft bei 1 mit: Was raet die Fassung anders als die
                   gemerkte in `caddy-stand.json`?  --merken schreibt sie neu.
+     4 MUSTER     laeuft immer mit: `caddy-muster.json`, von Lars bestaetigt.
    SCHALTER: --platz Fehmarn · --laeufe 400 · --bericht datei.html ·
              --app ordner (andere index.html pruefen) · --echt (Abgleich mit
              den gespielten Runden) · --wind (Turnier bei 6,5 m/s aus West)
+   ZUM EINSTELLEN: --setze "SPIELWEISE.safe.lie.rough=0.1;…" probiert Werte aus,
+             ohne index.html anzufassen · --nur safe,bal spielt nur diese,
+             ohne Abschlagssuche (eine Minute je Spielweise) · --same 5000
+             nimmt andere Zufallsfolgen (Gegenprobe gegen Glueckstreffer).
    EXITCODE 0 nur, wenn keine Regel ueber ihrer Grenze liegt. Das Turnier hat
    eine eigene Grenze (TURNIER_GRENZE).
    ============================================================================= */
@@ -27,12 +32,12 @@ const HIER=__dirname, APP=path.resolve(String(arg("app",HIER))), MODI=["safe","b
 const WIND={temp:9,windMs:6.5,windDir:270,gustMs:11};
 
 /* Verstoesse je 1.000 Fragen. NUR SENKEN. */
-const GRENZEN={stumm:0, ziel:0.5, weit:8, baeume:35, stummel:0.5, rueckwaerts:0.2, uneinig:0, haltung:0.5, par3:0, umweg:0.5};
-const REGEL={stumm:"keine Empfehlung", ziel:"Ziel in Wald, Wasser, Aus oder Bunker", weit:"Schläger trägt nicht bis zum Ziel",
-  baeume:"Linie mitten durch Bäume", stummel:"Vorlegen auf unter 25 m (nicht vom Abschlag)", rueckwaerts:"Schlag bringt nicht näher ans Grün",
+const GRENZEN={stumm:0, ziel:0.5, fremd:0.2, weit:6.5, baeume:30, stummel:0.5, rueckwaerts:0.2, uneinig:0, haltung:0.5, par3:0, umweg:0.5};
+const REGEL={stumm:"keine Empfehlung", ziel:"Ziel in Wald, Wasser, Aus oder Bunker", fremd:"Ziel auf einer fremden Bahn (über 75 m neben der Spiellinie)", weit:"Schläger trägt nicht bis zum Ziel",
+  baeume:"Linie mitten durch Bäume", stummel:"Vorlegen auf unter 25 m, obwohl das Grün erreichbar ist", rueckwaerts:"Schlag bringt nicht näher ans Grün",
   uneinig:"Karte und Caddy-Zeile nennen verschiedene Schläger", haltung:"offensiv kürzer als normal oder normal kürzer als sicher",
   par3:"Par 3 nicht direkt aufs Grün", umweg:"normal/offensiv planen einen Schlag mehr als nötig"};
-const TURNIER_GRENZE=0.08;      // so viele Schlaege je Bahn darf „normal" im Schnitt hinter dem besten Abschlag liegen
+const TURNIER_GRENZE=0.06;      // so viele Schlaege je Bahn darf „normal" im Schnitt hinter dem besten Abschlag liegen
 
 /* ---------- App laden und befragen ---------- */
 function app(){
@@ -54,6 +59,7 @@ function app(){
     return {zeile:c&&c.club||null, legs:ch.legs.map(l=>({club:l.club,dist:Math.round(l.dist),to:l.to}))}; }
   function __bag(){ return caddyClubs(null,true).map(c=>{ const s=STRAT.sigmaFor(c)||{}; return {name:c.name,carry:c.carry||c.dist,total:c.dist,sigL:s.sigL||9,sigD:s.sigD||8}; }); }
   "ok"`);
+  if(typeof arg("setze",null)==="string"){ const e=h.R(arg("setze")+';"ok"'); if(e!=="ok") throw new Error("--setze: "+JSON.stringify(e)); }
   const rat=(P,n,m,p,w)=>{ h.sandbox.__a=[P.name,P.tee,n,m,p,w||null]; const r=h.R("__rat(...__a)"); if(r&&r.FEHLER) throw new Error(r.FEHLER); return r; };
   return {bahnen:h.G("__bahnen()"),bag:h.G("__bag()"),rat,version:h.G("APP_VERSION"),h};
 }
@@ -75,10 +81,11 @@ function regeln(A,P){
           /* Ziel: eigenes Raster, mit den Nachbarn — ein halber Meter Baumrand zaehlt nicht. */
           const boese=q=>[3,4,5].indexOf(b.lage(q[0],q[1]))>=0||b.aus(q[0],q[1]);
           if(!gr&&boese(zi)&&[[3,0],[-3,0],[0,3],[0,-3]].filter(d=>boese([zi[0]+d[0],zi[1]+d[1]])).length>=3) melde("ziel",txt);
+          { const z0=b.naechster(zi[0],zi[1])[0]; if(!gr&&z0>75&&z0>b.naechster(p[0],p[1])[0]-15) melde("fremd",Math.round(z0)+" m daneben, "+txt); }
           const lf=S.lageWerte(lg,am)[0], dx=(zi[0]-p[0])/(e.dist||1),dy=(zi[1]-p[1])/(e.dist||1), wl=w?6.5*dx:0;
           if(c&&e.dist>c.total*lf*(1+(wl<0?.014:.009)*wl)+18) melde("weit",txt);
           if(c&&e.dist>60){ let tief=0; const cc=Math.min(c.carry*lf,e.dist); for(let d=12;d<cc;d+=2){ const t=b.baum(p[0]+dx*d,p[1]+dy*d); if(t&&t[0]>4&&S.hoeheBei(c.carry*lf,d)<t[0]-3) tief++; } if(tief>=4) melde("baeume",txt); }
-          if(!am&&a.legs.slice(0,-1).some(l=>b.rest(b.xy(l.to))<25)) melde("stummel",txt);
+          if(!am&&!w&&a.legs.slice(0,-1).some((l,i)=>{ const v=i?b.xy(a.legs[i-1].to):p,k=A.bag.find(x=>x.name===l.club); return b.rest(b.xy(l.to))<25&&k&&b.rest(v)<=k.total*(i?S.lageWerte(b.lage(v[0],v[1]),false)[0]:lf); })) melde("stummel",txt);
           if(b.rest(zi)>r0-15&&!gr) melde("rueckwaerts",txt);
           if(kurz(a.zeile)!==kurz(e.club)) melde("uneinig",a.zeile+" / "+e.club);
           if(am&&h.par===3&&a.legs.length>1) melde("par3",txt);
@@ -112,9 +119,11 @@ function turnier(A,P,laeufe,wind){
       const c=c0||rest; return {club:c,ziel:d<c.total*f?b.gruen:b.voraus(p,c.total*f)}; };
     const laengster=l=>l.reduce((a,c)=>c.total>a.total?c:a), e6=boden.find(c=>/^6/.test(c.name))||boden[Math.floor(boden.length/2)];
     const str={safe:caddy("safe"),bal:caddy("bal"),aggr:caddy("aggr"),lang:linie(laengster(tee),laengster(boden)),kurz:linie(e6,e6)};
-    const N=laeufe, erg={}; for(const s in str){ const v=[]; for(let i=0;i<N;i++) v.push(S.spiele(b,str[s],i+1,wv)); erg[s]=v; }
+    const NUR=typeof arg("nur",null)==="string"?arg("nur").split(","):null, s0=+arg("same",0);
+    const N=laeufe, erg={}; for(const s in str){ if(NUR&&NUR.indexOf(s)<0) continue; const v=[]; for(let i=0;i<N;i++) v.push(S.spiele(b,str[s],s0+i+1,wv)); erg[s]=v; }
     const mw=v=>v.reduce((a,x)=>a+x.n,0)/v.length, r={platz:P.name,hole:h.hole,par:h.par,len:Math.round(b.rest([0,0]))};
     for(const s in erg){ const v=erg[s]; r[s]={m:mw(v),dbl:v.filter(x=>x.n>=h.par+2).length/N,straf:v.reduce((a,x)=>a+x.straf,0)/N,putts:v.reduce((a,x)=>a+x.putts,0)/N}; }
+    if(NUR){ aus.push(r); return; }
     /* Bester Abschlag durch Ausprobieren: danach spielen alle wie „normal". Auswahl und Wertung mit VERSCHIEDENEN Samen, sonst gewinnt das Glueck. */
     const erst=memo["bal|T"], nz=[Math.max(120,Math.floor(N*0.3)),N*2];
     const teste=(c,ziel,n,s0)=>{ let s=0; const v=[]; for(let i=0;i<n;i++){ const q=S.spiele(b,(p,nr,lg)=>nr===0?{club:c,ziel}:str.bal(p,nr,lg),s0+i,wv).n; s+=q; v.push(q); } teste.v=v; return s/n; };
@@ -131,6 +140,16 @@ function turnier(A,P,laeufe,wind){
     r.verschenkt=(eig-fin[0].w)<=0?Math.min(0,eig2-ende):eig2-ende; aus.push(r); });
   return aus;
 }
+
+/* ---------- 4 · Musterloesungen ----------
+   Von Lars bestaetigte Abschlaege (`caddy-muster.json`), Spielweise normal, ohne
+   Wind. Erfuellt, wenn der Caddy hoechstens 25 m neben den bestaetigten Punkt
+   zielt — ein Schlaeger mehr oder weniger ist damit in Ordnung. */
+const MUSTER_GRENZE=5;      // so viele duerfen hoechstens verfehlt werden. NUR SENKEN.
+function muster(A){ return JSON.parse(fs.readFileSync(path.join(HIER,"caddy-muster.json"),"utf8")).muster.map(m=>{
+    const P=A.bahnen.find(p=>p.name===m.platz),h=P&&P.holes.find(x=>x.hole===m.hole); if(!h) return {m,ab:999,txt:"Bahn fehlt"};
+    const b=S.bahn({...h,features:[]}),a=A.rat(P,m.hole,"bal",b.grad([0,0]),null),z=a?b.xy(a.legs[0].to):[0,0];
+    return {m,ab:Math.hypot(z[0]-m.ziel[0],z[1]-m.ziel[1]),txt:a?kurz(a.legs[0].club)+" ["+z.map(Math.round)+"]":"—"}; }); }
 
 /* ---------- Arbeit auf die Kerne verteilen ---------- */
 if(process.send){ const A=app(); const tu=j=>{ const P=A.bahnen.find(p=>p.name===j.platz), Q={...P,holes:P.holes.filter(h=>j.holes.indexOf(h.hole)>=0)};
@@ -168,11 +187,17 @@ async function haupt(){
       if(d.length>12&&!arg("alles",false)) console.log("  … alle mit --alles oder --bericht datei.html"); bericht.vergleich={version:alt.version,liste:d.map(k=>[k,alt.rat[k],neu[k]])}; }
   }
 
+  if(!arg("merken",false)&&!nur){ const M=muster(A), ver=M.filter(x=>x.ab>25), schlecht=ver.length>MUSTER_GRENZE; if(schlecht)rot++;
+    console.log(`\n── 4 · Musterlösungen: ${M.length-ver.length} von ${M.length} getroffen ${schlecht?"✗":"✓"} (höchstens ${MUSTER_GRENZE} verfehlt)`);
+    if(!arg("nur",false)||arg("alles",false)) ver.forEach(x=>console.log(`  ${x.m.nr}. ${x.m.platz} · Loch ${x.m.hole}: Muster ${x.m.club} [${x.m.ziel}] · Caddy ${x.txt}, ${Math.round(x.ab)} m daneben`)); }
+
   if(arg("turnier",false)||arg("echt",false)){
     const N=+arg("laeufe",400), T=(await verteile(jobs("turnier",{laeufe:N,wind:!!arg("wind",false)}))).flat();
     const NM={safe:"Caddy sicher",bal:"Caddy normal",aggr:"Caddy offensiv",lang:"immer lang",kurz:"immer Eisen 6"}, mw=(l,f)=>l.reduce((a,x)=>a+f(x),0)/l.length;
     console.log(`\n── 2 · Turnier (${T.length} Bahnen × ${N} Runden${arg("wind",false)?", Wind 6,5 m/s aus West":""}, ${dauer()})\n  je 18 Löcher           Schläge ü. Par   Doppelbogey+   Strafen   Putts`);
-    for(const s in NM) console.log(`  ${NM[s].padEnd(22)} ${("+"+(18*mw(T,x=>x[s].m-x.par)).toFixed(1)).padStart(8)} ${(18*mw(T,x=>x[s].dbl)).toFixed(1).padStart(14)} ${(18*mw(T,x=>x[s].straf)).toFixed(1).padStart(11)} ${(18*mw(T,x=>x[s].putts)).toFixed(1).padStart(8)}`);
+    for(const s in NM) if(T[0][s]) console.log(`  ${NM[s].padEnd(22)} ${("+"+(18*mw(T,x=>x[s].m-x.par)).toFixed(2)).padStart(8)} ${(18*mw(T,x=>x[s].dbl)).toFixed(2).padStart(14)} ${(18*mw(T,x=>x[s].straf)).toFixed(2).padStart(11)} ${(18*mw(T,x=>x[s].putts)).toFixed(1).padStart(8)}`);
+    if(typeof arg("daten",null)==="string") fs.writeFileSync(arg("daten"),JSON.stringify({...bericht,turnier:T}));
+    if(arg("nur",false)){ console.log("  (Teillauf, keine Bewertung)"); process.exit(0); }
     const P45=T.filter(x=>x.par>3), v=mw(T,x=>Math.max(0,x.verschenkt)), schlecht=v>TURNIER_GRENZE; if(schlecht)rot++;
     console.log(`\n  ${schlecht?"✗":"✓"} Abschlag „normal" gegen den besten ausprobierten: ${v.toFixed(3)} Schläge je Bahn verschenkt (erlaubt ${TURNIER_GRENZE}); Par 4/5 ${mw(P45,x=>Math.max(0,x.verschenkt)).toFixed(3)}`);
     { const so=k=>18*mw(T,x=>x[k].m-x.par), vor=Math.min(so("lang"),so("kurz"))-so("bal"); if(vor<=0&&!nur)rot++;

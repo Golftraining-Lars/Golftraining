@@ -479,7 +479,13 @@ kopf("draft.json — Handy → Uhr");
              Nach Broadie ist naeher fast immer besser; 49 m sind ein normaler
              Schlag. Eine Invariante, die strenger ist als die Regel, meldet
              deshalb Absicht als Fehler. */
-          if(k<pts.length-2 && restDanach<35)
+          /* v6.32: Ein Stumpf ist es nur, wenn der Schlaeger das Gruen erreicht
+             haette. Bleibt ein 3 Wood aus 225 m 20 m davor liegen, ist das der
+             beste Schlag, den es gibt (im Turnier gemessen), kein Vorlegen. */
+          var bein=ch.legs[k], bc=caddyClubs().filter(function(c){return bein&&c.name===bein.club;})[0];
+          var gS=STRAT.grid(geo,PLAY.course,h.hole), lS=gS?STRAT.lageFaktor(gS,pts[k]):1;
+          var haette=bc && geoDist(pts[k],hr.green)<=(bc.dist||bc.carry)*lS;
+          if(k<pts.length-2 && restDanach<35 && haette)
             merke("layupStumpf", wo+": nur "+Math.round(restDanach)+" m Rest nach Schlag "+(k+1));
         }
         /* 8 — DIE BEDINGUNGSZEILE STEHT IMMER (PWA v3.97/v4.2).
@@ -705,7 +711,11 @@ kopf("draft.json — Handy → Uhr");
        · Der Aufschlag wird ueberhaupt angewandt (sonst ist die Tabelle Zierde).
        · Er kippt keine deutliche Differenz (sonst waere er ein Veto).
        · Er traegt einen nachlesbaren Grund. */
-  pruef("Aufschläge werden angewandt", lp.aufschlaege>0, lp.aufschlaege+" Fälle");
+  /* v6.32: Das Turnier hat dem Kommentar oben recht gegeben — der Aufschlag kostet
+     in jeder Spielweise Schlaege. `SPIELWEISE.*.stummel` steht auf 0; geprueft
+     wird, dass die Tabelle gilt: abgeschaltet heisst abgeschaltet. */
+  const stAn=G("SPIELWEISE.safe.stummel")>0;
+  pruef(stAn?"Aufschläge werden angewandt":"abgeschalteter Aufschlag wirkt nirgends", stAn?lp.aufschlaege>0:lp.aufschlaege===0, lp.aufschlaege+" Fälle");
   pruef("Aufschlag kippt keine klare Rechnung", lp.kippt===0,
     lp.kippt?`${lp.kippt}× · ${(lp.liste||[]).join(" | ")}`:"");
   pruef("vom Boden nie ein Driving Iron", lp.teeIron===0, String(lp.teeIron));

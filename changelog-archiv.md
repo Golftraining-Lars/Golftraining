@@ -13,6 +13,25 @@
 
 ---
 
+- **v5.89.0 · 2026-09-03** — **Gemessen und neutral stehen jetzt nebeneinander.** Gewünscht: auf der
+  Seite Schlag-GPS die Länge vor und nach der Umrechnung zu sehen, samt der Bedingungen.
+  So sieht eine Zeile jetzt aus: **„241 m → 239 m neutral"**, darunter **„22 °C · 1,5 m/s ↑ Rücken"**.
+  **Die Zahlen lagen schon da:** `dist` ist die gemessene Strecke, `distNeutral` dieselbe auf
+  Standardbedingungen zurückgerechnet, `wx` trägt Temperatur, Wind und Richtung — alles seit v4.88
+  gespeichert. **Angezeigt wurde nur die erste.**
+  **Warum beide zählen:** Die gemessene Zahl sagt, was an *diesem* Tag passiert ist — die neutrale,
+  was der Schläger *kann*. Für die Bag ist die zweite richtig, für die Erinnerung an die Runde die
+  erste. **Wer nur eine sieht, hält sie für beides.**
+  **Nur bei echtem Unterschied** (ab 1 m): Bei Windstille sind sie gleich, und dann wäre die zweite
+  Zahl bloßes Rauschen.
+  Neu dafür `windPfeil()`: Aus Windrichtung und Spielrichtung wird die einzige Angabe, die beim
+  Schlag zählt — **Rücken, Gegen, von links, von rechts**. Zwei Gradzahlen nebeneinander sagen
+  niemandem etwas; der Unterschied ist die Auskunft. **Vier Stufen reichen** — feiner wäre
+  Genauigkeit vorgetäuscht, denn die Richtung stammt aus einer Vorhersage fürs Gebiet, nicht aus
+  einer Messung auf der Bahn.
+  **Am eigenen Bestand:** 21 Schläge zeigen eine neutrale Länge, 6 davon auch die Bedingungen — die
+  übrigen stammen aus der Zeit vor v4.88, und dort ist nichts nachzuholen.
+
 - **v5.88.0 · 2026-09-03** — **Der Annäherungs-Zweig sah anders aus, weil er die Umstellung von
   v5.20 nie mitgemacht hat.** Gefragt: „Warum unterscheidet sich diese Caddy-Anzeige so stark im
   Aufbau von der üblichen?"
