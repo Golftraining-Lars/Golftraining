@@ -13,6 +13,20 @@
 
 ---
 
+- **v5.85.0 · 2026-09-03** — **Der Knopf war da — bei 96 % der Blattlänge.** Gemeldet zum zweiten
+  Mal: „Ich finde es nicht."
+  **Diesmal nachgemessen statt behauptet:** Der Knopf stand hinter der kompletten Karte, allen
+  Loch-Knöpfen und sämtlichen Zeichenwerkzeugen — auf dem Handy mehrere Bildschirmlängen Scrollen.
+  **Ein Knopf, den man suchen muss, ist kein Knopf.**
+  **Mein Denkfehler in v5.84:** Ich hatte ihn in die Kartentafel gesetzt, weil „ein Knopf gehört
+  dorthin, wo die Zahl steht" — **und übersehen, dass die Tafel selbst ganz unten steht.** Die Größe
+  steht aber seit je in der **Kopfzeile** („~2158 KB"). Dorthin gehört er: erster Bildschirm, direkt
+  unter die Zahl, die er verändert.
+  Der zweite Knopf unten ist entfallen. **Zwei Knöpfe für dieselbe Handlung sind einer zu viel** — man
+  fragt sich beim zweiten, ob er etwas anderes tut.
+  Neue Sperrklinke: genau **ein** Verschlanken-Knopf in der Kartenansicht, und er muss **vor** der
+  Karte stehen.
+
 - **v5.84.0 · 2026-09-03** — **Den Knopf, den ich empfohlen habe, gab es nie.** Gemeldet: „Ich finde
   Daten → Karten nicht."
   **Zu Recht.** `geoAbspeckenLauf()` ist seit **v5.06** fertig, die Doku beschreibt ihn wörtlich

@@ -371,7 +371,7 @@ try {
                  "unwetterUrteil","istGewitterCode","unwetterBannerHtml","wakeAppAn",
                  "neueFassungAnzeigen","watchFassungPruefen","watchFassung",
                  "renderComp","renderPlanung","$","rundeAlsTurnier","stampAltbestand","openTournamentEditor",
-                 "icsParse","kalHtml","kalLink","anmeldeFaellig","gpsAusreisser","gpsAlleHtml","gpsZuKlaeren","lmDispTag","lmRollTag","lmTage","lmDriverTag","lmEisenTag","kartePruefen","gruenVorschlag","gruenUebernehmen","karteDeckung","giltFuerLoch","naechsterBahnPunkt","bahnEnde","gruenBesitzer","gruenOrtPruefen","gruenPasstZurBahn","holeRef","geoDist","courseSVG","STRAT","satTileRes","satTilePx","satSrcFor","satZoomFor","SAT_SRC","trainingLuecken","trainingsplan","trainingFenster","currentPhase","trainingErledigt","gpsGegenSoll","tombAll",
+                 "icsParse","kalHtml","kalLink","anmeldeFaellig","gpsAusreisser","gpsAlleHtml","gpsZuKlaeren","lmDispTag","lmRollTag","lmTage","lmDriverTag","lmEisenTag","kartePruefen","bahnLaenge","gruenVorschlag","gruenUebernehmen","karteDeckung","giltFuerLoch","naechsterBahnPunkt","bahnEnde","gruenBesitzer","gruenOrtPruefen","gruenPasstZurBahn","holeRef","geoDist","courseSVG","STRAT","satTileRes","satTilePx","satSrcFor","satZoomFor","SAT_SRC","trainingLuecken","trainingsplan","trainingFenster","currentPhase","trainingErledigt","gpsGegenSoll","tombAll",
                  "logInfo","_logZustand","ERRLOG",
                  "_restZumGruen","_spieltWieM",
                  "pruefeDaten","pruefeRechnung",
@@ -13304,6 +13304,38 @@ group("Platzkarte — Ort statt nur Länge, und Aus nur dort, wo es gilt (v6.28)
   const frei = bau(); frei.geo.features.push({ kind: "pin", pt: [la(355), lo(0)] });
   const r = V(frei, 1);
   ok("eine freie Fahne wird weiter angeboten", r && r.neu >= 350 && r.neu <= 360, r && String(r.neu));
+  /* ---- Gemessen wird entlang der Bahn (v6.28.1) ----
+     DER FALL VOM 28.12.: Curau 5 (399 m) hat 262 m Luftlinie und wurde als
+     falsch gemeldet, obwohl die Karte stimmt. Hier 200 m nach Norden, dann
+     300 m nach Osten: 500 m Bahn, 361 m Luftlinie (28 % kuerzer). */
+  {
+    const BL = G("bahnLaenge"), nah = (x, soll) => Math.abs(x - soll) < 3;
+    const knick = (len, mehr) => ({ name: "Dogleg",
+      tees: { Gelb: { holes: [{ hole: 1, par: 5, len }] } },
+      geo: { features: [], holes: { 1: Object.assign({ tee: [la(0), lo(0)], green: [la(200), lo(300)],
+        line: [[la(0), lo(0)], [la(200), lo(0)], [la(200), lo(300)]] }, mehr || {}) } } });
+    ok("die Bahn wird um die Ecke gemessen", nah(BL(knick(500).geo, 1), 500), String(BL(knick(500).geo, 1)));
+    ok("ein richtiges Dogleg meldet nichts", K(knick(500)).length === 0, JSON.stringify(K(knick(500))));
+    const falsch = K(knick(361));
+    ok("eine Scorekarte in Luftlinienlaenge faellt jetzt auf", falsch.length === 1 && nah(falsch[0].karte, 500),
+       JSON.stringify(falsch));
+    ok("vorverlegter Abschlag: Knicke hinter ihm zaehlen nicht",
+       nah(BL(knick(0, { tee: [la(200), lo(60)] }).geo, 1), 240));
+    ok("Abschlag hinter dem Linienanfang zaehlt voll",
+       nah(BL(knick(0, { tee: [la(-40), lo(0)] }).geo, 1), 540));
+    ok("Ziel abseits der Bahn: Luftlinie, keine erfundene Weglaenge",
+       nah(BL(knick(0).geo, 1, [la(0), lo(300)]), 300));
+    ok("ohne Knick bleibt es die Luftlinie", nah(BL(c.geo, 1), 440));
+    ok("ohne Abschlag keine Zahl", BL({ holes: { 1: { green: [54, 10] } }, features: [] }, 1) === null);
+    /* Ohne die Weglaenge haette der Vorschlag hier zugegriffen: 361 m Luftlinie
+       sind 28 % zu kurz, die freie Fahne in 500 m passte „perfekt". */
+    const f2 = knick(500); f2.geo.features.push({ kind: "pin", pt: [la(500), lo(0)] });
+    ok("am richtigen Dogleg wird kein anderes Gruen angeboten", V(f2, 1) === null, JSON.stringify(V(f2, 1)));
+    ok("Pruefung und Vorschlag benutzen dieselbe Messung",
+       /bahnLaenge\(/.test(blockVon(src, "function kartePruefen(")) &&
+       /bahnLaenge\(/.test(blockVon(src, "function gruenVorschlag(")) &&
+       !/geoDist\(hr\.tee/.test(codeOhneDoku(blockVon(src, "function kartePruefen("))));
+  }
   ok("swap dreht das Bahnende", E({ holes: { 3: { swap: true, line: [[1, 1], [2, 2]] } } }, 3)[0] === 1);
   ok("ohne Bahn kein Ende", E({ holes: { 3: {} } }, 3) === null);
   {

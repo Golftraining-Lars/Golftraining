@@ -391,6 +391,12 @@ import kotlin.math.sqrt
  *  ------------------------------------------------------------------------
  *  CHANGELOG (neueste zuerst — bei JEDER Änderung ergänzen: Datum · was · wo)
  *  ------------------------------------------------------------------------
+ *  2026-12-28 (60) · KEINE AENDERUNG AN DER UHR — Vermerk zu PWA v6.28.1.
+ *     Die Laengenpruefung der Platzkarten misst am Handy jetzt entlang der
+ *     Spiellinie (`bahnLaenge`). Die Uhr liest keine Karten und rechnet keine
+ *     Entfernungen; WATCH_APP bleibt deshalb bei (60), ein neuer Bau ist
+ *     nicht noetig.
+ *
  *  2026-09-20 (60) · SCHWUNGLAENGEN KOMMEN VOM HANDY (Options.swingTypes).
  *     Der Tipp-Kreis am Aufnahmeband stand fest im Code: Voll -> 3/4 ->
  *     Halb -> Punch. Die PWA fuehrt ihre Liste in `DB.swingTypes` — beide
