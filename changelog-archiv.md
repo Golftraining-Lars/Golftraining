@@ -13,6 +13,25 @@
 
 ---
 
+- **v5.91.0 · 2026-09-03** — **Jede Verlaufskurve nennt jetzt ihre Grundlage — und zwei meiner
+  eigenen Befunde waren falsch.**
+  **Gemessen:** 22 Runden erfasst, aber nur **acht** vollständig (18 Löcher mit Score). Der
+  Strokes-Gained-Verlauf zeigt 20 Punkte — gleitend über fünf Runden, aus acht vollständigen.
+  **Benachbarte Punkte teilen sich fast dieselben Runden**; die Kurve suggeriert eine Entwicklung,
+  die so nicht belegt ist.
+  **Eine Zahl ohne ihre Grundlage ist eine Behauptung** — die Lehre dieser Woche, bei der Streuung,
+  der Baumhöhe und den Kartendaten. Unter Rundenserie, WHS-Verlauf und SG-Verlauf steht jetzt
+  *„Grundlage: 8 vollständigen Runden von 22 — für eine belastbare Entwicklung sind es noch wenige."*
+  **Nicht verstecken, sondern dazuschreiben:** Die Kurve auszublenden wäre falsch — acht Runden sind
+  besser als nichts, und die Richtung stimmt oft auch dann. Aber sie muss ihre Unsicherheit
+  mittragen.
+  **Zwei Korrekturen an meinem eigenen Befund, beide gemessen:**
+  · Ich wollte die Verläufe in einen eigenen Reiter ziehen — **sie sind bereits eingeklappt.** Das
+    hätte nichts verbessert.
+  · Sie kosten **8 ms**. Die 615 ms des Dashboards stecken in `hcpGapHtml`: **352 ms kalt, 4 ms
+    warm** — der Aufbau von acht Platzrastern, ganz oben und immer sichtbar. **Wer die Kosten nicht
+    misst, verlegt sie nur.**
+
 - **v5.90.0 · 2026-09-03** — **Nein, die Grafik war nicht korrekt — die Kurve war nie da.** Gemeldet
   mit Bildschirmfoto: Im Strokes-Gained-Verlauf lagen **alle Punkte auf einer senkrechten Linie am
   linken Rand**.
